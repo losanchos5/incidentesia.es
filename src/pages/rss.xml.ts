@@ -20,9 +20,13 @@ export const GET: APIRoute = ({ site }) => {
   const xmlItems = items.map((b) => {
     // pubDate es la última revisión: el texto aclara de cuándo es la publicación y si está pendiente de novedades.
     const contexto = `${b.tipo === 'prueba' ? 'Prueba propia publicada' : 'Publicado'} el ${fecha(b.fecha)}.${b.revisar ? ' Pendiente de novedades.' : ''}`
-    const link = `${origin}/incidente/${b.slug}/`
-    const titulo = escapar(b.titulo)
-    const descripcion = escapar(`${b.nombre} · gravedad ${b.gravedad.toLowerCase()}. ${b.resumen}`)
+    const ficha = `${origin}/incidente/${b.slug}/`
+    // Si la última revisión añadió un cambio, la entrada es una novedad con su propio guid para que los lectores la muestren como nueva.
+    const [dia, nota] = b.cambios.at(-1) ?? []
+    const novedad = dia === b.revision
+    const link = novedad ? `${ficha}#cambio-${dia}` : ficha
+    const titulo = escapar(novedad ? `Actualización: ${b.titulo}` : b.titulo)
+    const descripcion = escapar(`${novedad ? nota + ' ' : ''}${b.nombre} · gravedad ${b.gravedad.toLowerCase()}. ${b.resumen}`)
     return `    <item>
       <title>${titulo}</title>
       <link>${link}</link>

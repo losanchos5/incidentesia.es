@@ -25,6 +25,7 @@ const multa = { autoridad: 'AEPD', tipo: 'multa', estado: 'pagada', importe: 100
 // Los casos llegan en propuestas de desconocidos: lo que pasa el validador acaba publicado.
 test('el caso de referencia es válido', () => {
   expect(erroresDe([caso({ sancion: multa }), caso({ fecha: '2026-11-11', sancion: { ...multa, tipo: 'cautelar', estado: null } })])).toEqual([])
+  expect(erroresDe([caso({ cambios: [['2026-11-10', 'Anula la multa.'], ['2026-12-22', 'Recurre la sentencia.']] })])).toEqual([])
 })
 
 test.each([
@@ -42,6 +43,13 @@ test.each([
   ['un caso sin revisión', { revision: undefined }, 'revision no válida'],
   ['los daños como texto', { danos: 'invento' }, 'danos no válidos'],
   ['gran_empresa distinto de 0 y 1', { entidad: { ...caso().entidad, gran_empresa: 2 } }, 'gran_empresa'],
+  ['un cambio anterior a la publicación', { cambios: [['2026-11-09', 'Anula la multa.']] }, 'cambios no válidos'],
+  ['un cambio posterior a la revisión', { cambios: [['2026-12-23', 'Anula la multa.']] }, 'cambios no válidos'],
+  ['dos cambios el mismo día', { cambios: [['2026-12-01', 'Anula la multa.'], ['2026-12-01', 'Recurre.']] }, 'cambios no válidos'],
+  ['una nota sin punto final', { cambios: [['2026-12-01', 'Anula la multa']] }, 'cambios no válidos'],
+  ['los cambios como texto', { cambios: 'Anula la multa.' }, 'cambios no válidos'],
+  ['una lista de cambios vacía', { cambios: [] }, 'cambios no válidos'],
+  ['un cambio que no es un par', { cambios: [null] }, 'cambios no válidos'],
   ['un texto con caracteres de control', { hechos: 'Línea\u001b[2J oculta' }, 'caracteres de control'],
   ['un texto con caracteres invisibles', { hechos: 'Según El País,\u200b no.' }, 'caracteres de control'],
 ])('rechaza %s', (_, cambios, mensaje) => {

@@ -186,6 +186,18 @@ const anio = b.fecha.slice(0, 4)
     <a class="history" href={url}>
       {generica ? `Casos agrupados en ${nombre}` : `Historial de incidentes · ${nombre}`} · {count}&nbsp;{count === 1 ? 'caso' : 'casos'} <Icon name="arrow" />
     </a>
+    {b.cambios.length > 0 && (
+      <>
+        <h2>Cambios en la ficha</h2>
+        <ul class="sources">
+          {b.cambios.toReversed().map(([dia, nota]) => (
+            <li id={`cambio-${dia}`}>
+              <time datetime={dia}>{fecha(dia)}</time>: {nota}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
     <p class="note">Última revisión de la ficha: <time datetime={b.revision}>{fecha(b.revision)}</time>.</p>
     <p class="note">
       <a href="/avisar/">Solicitar una corrección</a>. Respondemos en 7 días.

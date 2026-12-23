@@ -76,6 +76,7 @@ function registroEstaticoPlugin() {
             sancion: sancionPorSlug.get(s) ?? null,
             slug: s,
             fuentes: fuentesPorSlug.get(s) ?? [],
+            cambios: b.cambios,
           }
         })
         const indiceEntidad = new Map(entidadesRaw.map((e, i) => [e.id, i]))

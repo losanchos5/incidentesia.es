@@ -76,6 +76,18 @@ export function erroresDe(casos) {
       const [titulo, url] = Array.isArray(fuente) ? fuente : []
       if (!esTexto(titulo) || !titulo || !esTexto(url) || !(esHttps(url) || (url === '' && titulo === sinEnlace))) mal('fuente no válida: ' + url)
     }
+    if (c.cambios !== undefined) {
+      // Un cambio por día y en orden: el día es el ancla de la ficha y el guid del RSS.
+      let previo = null
+      const valido = (par) => {
+        const [dia, nota] = par
+        const bien = par.length === 2 && esDia(dia) && (previo === null ? dia >= c.fecha : dia > previo) && dia <= c.revision &&
+          esTexto(nota) && nota.length <= 200 && nota === nota.trim() && nota.endsWith('.')
+        previo = dia
+        return bien
+      }
+      if (!Array.isArray(c.cambios) || !c.cambios.length || !c.cambios.every((par) => Array.isArray(par) && valido(par))) mal('cambios no válidos')
+    }
     if (![undefined, 'incidente', 'prueba'].includes(c.tipo)) mal('tipo no válido')
     if (![undefined, 0, 1].includes(c.dudosa_ia)) mal('dudosa_ia no válido')
     if (!esDia(c.revision) || c.revision < c.fecha) mal('revision no válida')

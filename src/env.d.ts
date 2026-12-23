@@ -31,6 +31,8 @@ declare module 'virtual:registro-estatico' {
     ambito: import('./data/registro').Ambito
     privacidad: string | null
     sancion: import('./data/registro').Sancion | null
+    /** Novedades y correcciones de la ficha, de la más antigua a la más reciente. */
+    cambios: [dia: string, nota: string][]
   }
   export type EntidadEstatica = import('./data/registro').Distintivos & {
     id: string

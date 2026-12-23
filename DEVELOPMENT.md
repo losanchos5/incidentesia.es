@@ -27,6 +27,12 @@ Los tests de `e2e/` usan `bun test` y happy-dom. Compila antes con `bun run buil
 
 Una prueba propia es un caso con `tipo` `prueba`: lleva la etiqueta «Prueba propia» y no cuenta como incidente en las cifras.
 
+## Actualizar un caso
+
+1. Edita la ficha en `datos/casos/` y pon `revision` al día.
+2. Si la novedad o la corrección altera lo que dice la ficha, añade la nota a `cambios` con el mismo día que `revision`: `"cambios": [["2027-01-20", "La Audiencia Nacional anuló la multa el 15 de enero."]]`. Con otro día, el canal RSS no avisa. Criterios en [docs/ESPEC.md](docs/ESPEC.md).
+3. Valida, comprueba y publica con los mismos pasos que un caso nuevo. Las fichas se generan al compilar: hacen falta los datos (`bun run datos --remoto`) y un despliegue.
+
 ## Proponer un caso sin credenciales
 
 No hace falta cuenta de Cloudflare ni claves. Con `bun install`, `bun run datos` y `bun run dev` se compila la web entera con los casos de `datos/casos/`. Para proponer uno, añade su ficha al JSON, ejecuta `node scripts/validar-casos.mjs --enlaces` y abre una propuesta de cambio con la fuente pública. Quien prefiera no tocar el código puede abrir una incidencia con la plantilla «Proponer un incidente». Los cambios de cada ficha quedan en el historial de Git.

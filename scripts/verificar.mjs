@@ -354,7 +354,8 @@ if (host) {
       const enlaces = propias.filter((fuente) => fuente.url).map((fuente) => fuente.url)
       assert.deepEqual(page.citation ?? [], enlaces, 'Fuentes citadas en ' + path)
       assert.equal(html.includes(`<li>${sinEnlace}</li>`), propias.length > enlaces.length, path)
-      const { fecha, revision } = incidentes.find((b) => path === `/incidente/${slug(b)}/`)
+      const { fecha, revision, cambios } = incidentes.find((b) => path === `/incidente/${slug(b)}/`)
+      assert.deepEqual([...html.matchAll(/id="cambio-([\d-]+)"/g)].map(([, dia]) => dia), cambios.map(([dia]) => dia).reverse(), 'Cambios en ' + path)
       assert(html.includes(`Publicado el <time datetime="${fecha}"`), 'Fecha de publicación en ' + path)
       assert(html.includes(`<time datetime="${revision}"`), 'Fecha de revisión en ' + path)
     }

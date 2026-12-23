@@ -43,6 +43,9 @@ artificial. Si se filtran datos sin que intervenga una IA, es una brecha de segu
   basta por sí sola. Se publica si (a) hay un documento de la propia entidad (carta, correo, respuesta a una
   reclamación) o (b) el registro reproduce el error, y entonces es una prueba propia. En las fuentes figura como
   «Documento aportado por una persona afectada», sin enlace: no se publica el documento ni quién lo aportó.
+- **Cambios en la ficha.** Se anota un cambio cuando una novedad o una corrección altera lo que la ficha dice del caso
+  (recurso, sentencia, pago, retirada del sistema, un dato corregido). No se anotan erratas ni enlaces. Una nota no nombra
+  a personas.
 - **Rectificación.** Cualquier entidad o persona puede pedir una corrección. Se responde en 7 días, se corrige lo que
   no se sostenga con la fuente y la ficha recoge la versión de la entidad si la envía.
 
@@ -124,6 +127,12 @@ En los casos de una genérica, un icono del primer daño sustituye a la inicial.
 | `respaldo` | nueva | Qué sostiene el caso, el más fuerte que tenga. Obligatorio. No mide la gravedad ni dice que la decisión sea firme. Siete valores y rótulos: `sentencia` «Sentencia» (un tribunal juzgó los hechos o confirmó la decisión de una autoridad), `resolucion` «Resolución» (una autoridad, o un tribunal o el Poder Judicial que sanciona, resolvió), `auditoria` «Auditoría» (un informe de control o auditoría constató el problema), `policial` «Investigación policial» (un cuerpo policial investigó y lo comunicó; no es una condena), `reconocido` «Reconocido por la entidad», `periodistica` «Investigación periodística» (un medio lo comprobó y publicó sus pruebas), `abierta` «Investigación abierta» (una autoridad investiga y no ha resuelto). Regla del rótulo: si `respaldo = resolucion` y la sanción del caso es una `multa`, el rótulo es «Multa» (`rotuloRespaldo` en `registro.ts`). La ficha lo muestra junto a la gravedad y la ficha de cada entidad, en cada caso; las listas, no |
 
 Desaparecen `deteccion`, `aviso` y `proveedor_anonimo`.
+
+**`cambios`** no es una columna: está solo en el JSON de `datos/casos/` y en la descarga, no en D1. Es opcional. Lista de
+pares `[día, nota]` con las novedades y correcciones de la ficha. El día es el de la revisión que publica el cambio, no el
+del hecho, que se dice en la nota si importa. Van en orden creciente y sin repetir, entre `fecha` y `revision`. La nota
+tiene de 1 a 200 caracteres, sin espacios en los extremos, y acaba en punto. El canal RSS da como novedad el cambio cuyo día
+coincide con `revision`.
 
 ### `danos` (categorías, de más a menos delicada; cada una tiene guía)
 | Clave | Nombre | Ruta |

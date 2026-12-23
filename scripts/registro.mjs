@@ -19,10 +19,14 @@ export function leerRegistro() {
     .sort())
     db.exec(readFileSync('migrations/' + archivo, 'utf8'))
   try {
-    db.exec(generarSql(leerCasos()))
-    const [incidentes, entidades, fuentes, sistemas, sanciones] = consultas.map((sql) =>
+    const casos = leerCasos()
+    db.exec(generarSql(casos))
+    const [filas, entidades, fuentes, sistemas, sanciones] = consultas.map((sql) =>
       db.prepare(sql).all(),
     )
+    // `cambios` no está en D1: las fichas, el RSS y la descarga se prerenderizan desde aquí y en ejecución nadie los consulta.
+    const cambios = new Map(casos.map((c) => [c.entidad.id + '-' + c.fecha, c.cambios ?? []]))
+    const incidentes = filas.map((b) => ({ ...b, cambios: cambios.get(b.entidad + '-' + b.fecha) }))
     return {
       incidentes,
       entidades,

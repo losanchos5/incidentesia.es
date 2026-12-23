@@ -9,6 +9,7 @@ type Ficha = Incidente & {
   supuesto: string | null
   ambito: string
   sancion: Sancion | null
+  cambios: [dia: string, nota: string][]
 }
 
 export const licencia = { nombre: 'MIT', url: 'https://opensource.org/license/mit' }
@@ -37,4 +38,5 @@ export const datosAbiertos = (b: Ficha) => ({
   revision: b.revision,
   sancion: b.sancion,
   fuentes: b.fuentes.map(([titulo, url]) => ({ titulo, url: url || null })),
+  cambios: b.cambios.map(([dia, nota]) => ({ dia, nota })),
 })
