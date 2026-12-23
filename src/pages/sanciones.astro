@@ -23,7 +23,7 @@ const autoridades: Record<string, string> = {
 const rotulo = (url: string, expediente?: string | null) => {
   const { hostname, pathname } = new URL(url)
   const en = (dominio: string) => hostname === dominio || hostname.endsWith('.' + dominio)
-  if ((en('aepd.es') && pathname.startsWith('/documento')) || en('boe.es') || (en('poderjudicial.es') && pathname.startsWith('/search')))
+  if ((en('aepd.es') && pathname.startsWith('/documento')) || en('boe.es') || (en('poderjudicial.es') && /^\/(search|stfls)\//.test(pathname)))
     return 'Resolución' + (expediente ? ' ' + expediente : '')
   return en('poderjudicial.es') || en('tribunalconstitucional.es') ? 'Nota de prensa' : 'Fuente'
 }

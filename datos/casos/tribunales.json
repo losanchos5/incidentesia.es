@@ -14,9 +14,9 @@
     "gravedad": "Media",
     "resumen": "48 citas falsas en un recurso de apelación",
     "titulo": "El TSJ de Canarias multa con 420 euros a un abogado por 48 citas falsas de una IA",
-    "hechos": "Según el CGPJ, la Sala de lo Penal del TSJ de Canarias comprobó que 48 de las 52 citas de un recurso de apelación eran inexistentes o erróneas. El abogado usó una herramienta de IA generalista, según la prensa. El tribunal señaló que no hubo revisión ni verificación de las citas. El auto es del 10 de febrero de 2026.",
+    "hechos": "Según el auto de la Sala de lo Penal del TSJ de Canarias, del 10 de febrero de 2026, solo 4 de las 52 citas de un recurso de apelación eran correctas. El recurso citaba también un informe del CGPJ que no existía. El abogado reconoció que usó una herramienta de IA generalista. El tribunal señaló que no revisó ni verificó las citas.",
     "afectados": "El tribunal, que tuvo que contrastar las citas, y el cliente del abogado, cuyo recurso se apoyaba en ellas.",
-    "respuesta": "El TSJ de Canarias impuso una multa de 420 euros, que fijó como la mitad del coste de una herramienta de IA jurídica. Dio traslado al Colegio de Abogados, según el CGPJ.",
+    "respuesta": "El TSJ de Canarias impuso una multa de 420 euros, que fijó como la mitad del coste anual de una herramienta de IA jurídica, porque el abogado admitió los hechos y pidió disculpas. Dio traslado al Colegio de Abogados. No consta si el abogado recurrió.",
     "consejo": "Comprueba en CENDOJ que cada resolución citada existe y dice lo que se le atribuye antes de presentar un escrito.",
     "danos": [
       "invento"
@@ -32,12 +32,16 @@
       "tipo": "multa",
       "importe": 420,
       "pagado": null,
-      "nota": "Auto de la Sala de lo Penal de 10 de febrero de 2026.",
+      "nota": "Auto de la Sala de lo Penal de 10 de febrero de 2026, en la pieza separada del recurso de apelación 140/2025.",
       "expediente": null,
-      "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA",
+      "url": "https://www.poderjudicial.es/stfls/TRIBUNALES%20SUPERIORES%20DE%20JUSTICIA/TSJ%20Canarias/DOCUMENTOS%20DE%20INTERES/TSJC%20CP%20AU%2010feb2026.pdf",
       "estado": "noconsta"
     },
     "fuentes": [
+      [
+        "TSJ de Canarias · Auto de 10 de febrero de 2026 (PDF)",
+        "https://www.poderjudicial.es/stfls/TRIBUNALES%20SUPERIORES%20DE%20JUSTICIA/TSJ%20Canarias/DOCUMENTOS%20DE%20INTERES/TSJC%20CP%20AU%2010feb2026.pdf"
+      ],
       [
         "CGPJ · El TSJ de Canarias multa a un abogado por citar hasta 48 sentencias falsas sugeridas por IA",
         "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA"
@@ -47,8 +51,14 @@
         "https://www.elespanol.com/espana/tribunales/20260213/multa-euros-abogado-citar-escrito-sentencias-falsas-generadas-inteligencia-artificial/1003744129079_0.html"
       ]
     ],
-    "revision": "2026-12-22",
-    "respaldo": "resolucion"
+    "revision": "2026-12-23",
+    "respaldo": "resolucion",
+    "cambios": [
+      [
+        "2026-12-23",
+        "Precisa, con el auto del tribunal, que el abogado reconoció haber usado una IA generalista."
+      ]
+    ]
   },
   {
     "entidad": {
@@ -65,9 +75,9 @@
     "gravedad": "Media",
     "resumen": "24 citas inexistentes o ajenas al caso",
     "titulo": "El TSJ de Galicia multa a un abogado por 24 citas inexistentes o ajenas al caso",
-    "hechos": "Según Confilegal, la Sala de lo Social del TSJ de Galicia detectó 24 referencias jurisprudenciales inexistentes o ajenas al caso en un recurso de suplicación, y abrió una pieza separada por mala fe procesal. La sentencia es del 26 de mayo de 2026. Según Galiciapress, el tribunal multó después al abogado con 1.800 euros. La prensa recoge que la Sala atribuye el escrito a IA generativa sin verificación.",
+    "hechos": "Según el TSJ de Galicia, un recurso de suplicación llevaba 24 citas de jurisprudencia falsas o ajenas al caso. La Sala de lo Social lo señaló en su sentencia del 26 de mayo de 2026 y abrió una pieza separada por mala fe procesal. El auto del 7 de julio da por hecho que el recurso se redactó con IA y que las citas no se comprobaron. El abogado reconoció los hechos y pidió disculpas, pero no explicó qué herramienta usó.",
     "afectados": "El tribunal, que tuvo que revisar las citas, y el cliente del abogado, que reclamaba una enfermedad profesional.",
-    "respuesta": "El TSJ de Galicia impuso la multa y acordó dar traslado al Colegio de Abogados de A Coruña, según el CGPJ. La prensa añade que informó a la Fiscalía. La fecha exacta de la resolución de la multa no consta en las fuentes. No consta si el abogado recurrió.",
+    "respuesta": "El TSJ de Galicia impuso una multa de 1.800 euros en el auto 61/2026, del 7 de julio, y dio traslado al Colegio de Abogados de A Coruña. La prensa añade que informó a la Fiscalía. No consta si el abogado recurrió.",
     "consejo": "Quien use IA para redactar escritos debe verificar cada cita en bases públicas. Un error de este tipo puede acabar en multa y en un expediente disciplinario.",
     "danos": [
       "invento"
@@ -83,12 +93,16 @@
       "tipo": "multa",
       "importe": 1800,
       "pagado": null,
-      "nota": "Sala de lo Social; sentencia 2408/2026 de 26 de mayo en el recurso de suplicación 5472/2025.",
-      "expediente": null,
-      "url": null,
+      "nota": "Auto de la Sala de lo Social de 7 de julio de 2026, en la pieza separada del recurso de suplicación 5472/2025.",
+      "expediente": "61/2026",
+      "url": "https://www.poderjudicial.es/stfls/TRIBUNALES%20SUPERIORES%20DE%20JUSTICIA/TSJ%20Galicia/DOCUMENTOS%20DE%20INTERES/Auto%20PMU%205472-2025_anonimizado.pdf",
       "estado": "noconsta"
     },
     "fuentes": [
+      [
+        "TSJ de Galicia · Auto 61/2026, de 7 de julio de 2026 (PDF)",
+        "https://www.poderjudicial.es/stfls/TRIBUNALES%20SUPERIORES%20DE%20JUSTICIA/TSJ%20Galicia/DOCUMENTOS%20DE%20INTERES/Auto%20PMU%205472-2025_anonimizado.pdf"
+      ],
       [
         "CGPJ · El TSXG multa a un abogado con 1.800 euros por el uso sin verificar de IA en un recurso",
         "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunales-Superiores-de-Justicia/TSJ-Galicia/Noticias-Judiciales-TSJ-Galicia/El-TSXG-multa-a-un-abogado-con-1-800-euros-por-el-uso-sin-verificar-de-IA-en-un-recurso"
@@ -102,8 +116,14 @@
         "https://www.galiciapress.es/articulo/movimientos/2026-07-15/5954388-tsxg-multa-1800-euros-abogado-gallego-recurso-lleno-sentencias-inventadas-ia"
       ]
     ],
-    "revision": "2026-12-22",
-    "respaldo": "resolucion"
+    "revision": "2026-12-23",
+    "respaldo": "resolucion",
+    "cambios": [
+      [
+        "2026-12-23",
+        "Añade la fecha y el número del auto que impuso la multa, y que el abogado reconoció los hechos."
+      ]
+    ]
   },
   {
     "entidad": {
