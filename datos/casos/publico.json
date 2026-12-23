@@ -1,0 +1,494 @@
+[
+  {
+    "entidad": {
+      "id": "miteco",
+      "nombre": "Ministerio para la Transición Ecológica",
+      "sector": "Administración",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "organismo",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2019-05-16",
+    "gravedad": "Alta",
+    "resumen": "Denegaciones erróneas del bono social",
+    "titulo": "BOSCO denegó el bono social a personas con derecho y decide sin intervención humana",
+    "hechos": "BOSCO es la aplicación del Ministerio que comprueba quién cumple los requisitos del bono social eléctrico. En mayo de 2019, Civio publicó que respondía «imposibilidad de cálculo» a pensionistas que cumplían el requisito de renta, y citó el caso de las viudas. Un informe posterior del Defensor del Pueblo recoge que se denegaron solicitudes de personas que cumplían todos los requisitos. Según la AEPD, BOSCO consulta la renta, hace los cálculos y decide de forma automática, sin intervención humana; las comercializadoras se limitan a trasladar el resultado.",
+    "afectados": "Solicitantes del bono social con derecho a él que recibieron una denegación. Civio no cifra cuántos. Sí indica que en enero de 2019 había 1.111.958 beneficiarios, frente a más de 5,5 millones de posibles, por varias causas.",
+    "respuesta": "El 6 de noviembre de 2024, la AEPD declaró que el Ministerio infringió los artículos 22, 35 y 13 del RGPD. Le ordenó informar de que hay una decisión automatizada y hacer una evaluación de impacto en 6 meses, y garantizar la intervención humana en 9, desde que la resolución sea firme. El Ministerio sostiene que BOSCO es una herramienta de consulta, que deciden las comercializadoras y que no incorpora inteligencia artificial. No consta si recurrió. En otro proceso, el Tribunal Supremo reconoció a Civio en septiembre de 2025 el acceso al código fuente; en mayo de 2026, Civio dijo que seguía sin recibirlo.",
+    "consejo": "Si te deniegan el bono social y crees que cumples los requisitos, pide a la comercializadora el motivo por escrito y reclama ante la oficina de consumo. También puedes pedir al Ministerio que una persona revise la decisión.",
+    "danos": [
+      "decision"
+    ],
+    "sistema": {
+      "id": "bosco",
+      "nombre": "BOSCO",
+      "proveedor": null,
+      "descripcion": "Aplicación que el Ministerio pone a disposición de las comercializadoras para decidir si un consumidor tiene derecho al bono social eléctrico."
+    },
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 1,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "infraccion",
+      "importe": null,
+      "pagado": null,
+      "nota": "Artículos 22, 35 y 13 del RGPD, sin multa. Resolución del 6 de noviembre de 2024. No consta si se recurrió.",
+      "expediente": "PS/00324/2023",
+      "url": "https://www.aepd.es/documento/ps-00324-2023.pdf",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00324/2023 (PDF)",
+        "https://www.aepd.es/documento/ps-00324-2023.pdf"
+      ],
+      [
+        "Civio · La aplicación del bono social niega la ayuda a personas con derecho a ella",
+        "https://civio.es/transparencia/2019/05/16/la-aplicacion-del-bono-social-del-gobierno-niega-la-ayuda-a-personas-que-tienen-derecho-a-ella/"
+      ],
+      [
+        "65 y más · El Defensor del Pueblo denuncia problemas con el bono social",
+        "https://www.65ymas.com/economia/consumo/defensor-pueblo-denuncia-problemas-bono-social-electrico-pide-gas_48816_102.html"
+      ],
+      [
+        "Iustel · El Supremo ordena facilitar el código fuente de BOSCO",
+        "https://www.iustel.com/diario_del_derecho/noticia.asp?ref_iustel=1262852"
+      ],
+      [
+        "Civio · Ocho meses después de la sentencia, seguimos sin acceso al código",
+        "https://civio.es/novedades/2026/05/14/ocho-meses-desde-la-sentencia-de-bosco-y-seguimos-sin-tener-acceso-al-codigo/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "viu",
+      "nombre": "Universitat Internacional Valenciana (VIU)",
+      "sector": "Educación",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-06-03",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial obligado en exámenes",
+    "titulo": "La AEPD multa a la VIU por el reconocimiento facial en exámenes y la multa está suspendida",
+    "hechos": "Según la AEPD, la Universitat Internacional Valenciana impuso un sistema de vigilancia de exámenes a distancia con reconocimiento facial mediante IA y doble cámara, sin una alternativa válida para el alumnado. La AEPD no aceptó el consentimiento como base, porque negarse suponía perder el derecho a la evaluación, y rechazó el interés público esencial por falta de una ley que lo habilite. Según Confilegal, la universidad recurrió y la Audiencia Nacional ha suspendido la multa de forma cautelar hasta que dicte sentencia.",
+    "afectados": "Alumnado de la VIU obligado a usar el sistema en exámenes en línea. Infobae habla de miles de estudiantes.",
+    "respuesta": "La AEPD impuso 300.000 euros por tratar datos biométricos sin una excepción que lo permita (artículo 9 del RGPD) y 350.000 euros por un sistema que considera excesivo (artículo 5.1.c). La universidad llevó el caso a la Audiencia Nacional. La sanción no es firme.",
+    "consejo": "Si una universidad exige biometría para examinarte sin ofrecer una alternativa real, puedes reclamar ante su delegado de protección de datos y denunciar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 650000,
+      "pagado": null,
+      "nota": "Recurrida. La Audiencia Nacional la suspendió de forma cautelar, según Confilegal (17 de mayo de 2026).",
+      "expediente": "PS/00067/2024",
+      "url": "https://www.aepd.es/documento/ps-00067-2024.pdf",
+      "estado": "suspendida"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00067/2024 (PDF)",
+        "https://www.aepd.es/documento/ps-00067-2024.pdf"
+      ],
+      [
+        "AEPD · Sanciona el tratamiento de datos biométricos con IA en la evaluación universitaria online",
+        "https://www.aepd.es/informes-y-resoluciones/criterios-juridicos-aepd/aepd-sanciona-tratamiento-datos-biometricos-ia"
+      ],
+      [
+        "Confilegal · La Audiencia Nacional estudiará si es lícito el control biométrico en exámenes",
+        "https://confilegal.com/20260517-la-an-estudiara-si-es-licito-el-control-biometrico-de-los-alumnos-en-los-examenes-de-la-universidad-para-evitar-la-suplantacion/"
+      ],
+      [
+        "Infobae · La Universidad Internacional de Valencia, multada con 650.000 euros",
+        "https://www.infobae.com/espana/2026/02/08/la-universidad-internacional-de-valencia-multada-con-650000-euros-por-obligar-a-sus-alumnos-a-identificarse-con-reconocimiento-facial-en-los-examenes-online/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "uev",
+      "nombre": "Universidad Europea de Valencia",
+      "sector": "Educación",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-02-03",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial en exámenes online",
+    "titulo": "La AEPD sanciona a la Universidad Europea de Valencia por reconocimiento facial",
+    "hechos": "Según la resolución de la AEPD, la Universidad Europea de Valencia implantó en enero de 2024 un programa de vigilancia de exámenes con reconocimiento facial y lo usó en las pruebas del 6 y 7 de abril de ese año, en un curso en línea. La AEPD aprecia dos infracciones: tratar datos biométricos sin una excepción que lo permita (artículo 9 del RGPD) y no hacer a tiempo la evaluación de impacto (artículo 35).",
+    "afectados": "153 estudiantes de un curso en línea, según los hechos probados de la resolución.",
+    "respuesta": "La universidad dejó de usar el programa después de esas pruebas. La AEPD fijó 200.000 euros y la universidad pagó 160.000 de forma voluntaria, con una reducción del 20 %.",
+    "consejo": "Si te ofrecen examinarte con biometría o aplazar el examen, puedes reclamar por escrito a la universidad y denunciar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 200000,
+      "pagado": 160000,
+      "nota": "50.000 euros por el artículo 9 del RGPD y 150.000 por el artículo 35.",
+      "expediente": "PS/00447/2025",
+      "url": "https://www.aepd.es/documento/ps-00447-2025.pdf",
+      "estado": "pagada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00447/2025 (PDF)",
+        "https://www.aepd.es/documento/ps-00447-2025.pdf"
+      ],
+      [
+        "thedpo.eu · Resumen de la resolución PS/00447/2025",
+        "https://thedpo.eu/en/decisions/907b4043-64ac-4ba4-9093-445b896b9aec"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "uoc",
+      "nombre": "Universitat Oberta de Catalunya (UOC)",
+      "sector": "Educación",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2023-04-05",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial en exámenes finales",
+    "titulo": "La autoridad catalana multa a la UOC con 20.000 euros por reconocimiento facial",
+    "hechos": "Según El Nacional, la Autoridad Catalana de Protección de Datos sancionó a la UOC con 20.000 euros por implantar reconocimiento facial en los exámenes finales, tras la denuncia de varios alumnos. Según la resolución, el tratamiento de los datos biométricos no entra en ninguna de las excepciones que el reglamento de protección de datos prevé para datos de categoría especial. La universidad defiende que el uso es proporcional y adecuado.",
+    "afectados": "Más de 31.000 universitarios habrían usado el sistema en los exámenes del primer semestre del curso anterior, según El Nacional.",
+    "respuesta": "La UOC defendió el uso de la tecnología y recurrió. En julio de 2024, un juzgado de lo contencioso de Barcelona rechazó el recurso y confirmó la multa, según Ara y La Ciutat. Las fuentes no indican si hubo más recursos.",
+    "consejo": "Si tu universidad exige reconocimiento facial para examinarte, puedes preguntar por la base legal y la alternativa, y reclamar ante la autoridad de protección de datos.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "Autoridad Catalana de Protección de Datos",
+      "tipo": "multa",
+      "importe": 20000,
+      "pagado": null,
+      "nota": "Un juzgado de Barcelona rechazó el recurso de la UOC en 2024. No consta si hubo más recursos.",
+      "expediente": null,
+      "url": null,
+      "estado": "confirmada"
+    },
+    "fuentes": [
+      [
+        "El Nacional · Multa de 20.000 euros a la UOC por utilizar el reconocimiento facial en exámenes",
+        "https://www.elnacional.cat/es/sociedad/multa-20-000-euros-uoc-utilizar-reconocimiento-facial-alumnos-examenes_1002318_102.html"
+      ],
+      [
+        "Ara · Un juzgado de Barcelona confirma la multa a la UOC",
+        "https://www.ara.cat/societat/justicia/jutjat-barcelona-confirma-multa-uoc-l-us-reconeixement-facial-examens_25_5104580.html"
+      ],
+      [
+        "La Ciutat · La multa a la UOC por el reconocimiento facial",
+        "https://laciutat.cat/es/cataluna/sancionen-uoc-reconeixement-facial-examens_678073_102.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "aemps",
+      "nombre": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "sector": "Sanidad",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "organismo",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-05-15",
+    "gravedad": "Media",
+    "resumen": "Asistente sobre medicamentos suspendido",
+    "titulo": "La AEMPS suspende a los dos días su asistente de IA sobre medicamentos por errores",
+    "hechos": "El Ministerio de Sanidad presentó el 13 de mayo de 2025 MeQA, una herramienta de IA para consultar dudas sobre medicamentos en lenguaje no técnico. El 15 de mayo, la AEMPS anunció que dejaba de estar disponible de forma temporal. Según la AEMPS, las consultas de la ciudadanía permitieron detectar errores, aunque la mayoría de las respuestas eran correctas. The Objective añade que los usuarios señalaron errores que podrían afectar a la seguridad del paciente.",
+    "afectados": "Personas que consultaron la herramienta en sus dos días de servicio. No constan cifras de afectados ni casos de daño.",
+    "respuesta": "La AEMPS retiró temporalmente el servicio y dijo que lo habilitaría lo antes posible.",
+    "consejo": "Ante una duda sobre dosis o interacciones, consulta el prospecto, a tu farmacia o a tu médico antes de fiarte de la respuesta de un asistente de IA.",
+    "danos": [
+      "invento"
+    ],
+    "sistema": {
+      "id": "meqa",
+      "nombre": "MeQA",
+      "proveedor": null,
+      "descripcion": "Asistente de IA del Ministerio de Sanidad y la AEMPS para consultas sobre medicamentos en lenguaje no técnico."
+    },
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "transparencia",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "The Objective · Sanidad retira su herramienta de IA sobre medicamentos",
+        "https://theobjective.com/sanidad/2025-05-19/sanidad-retira-herramienta-ia-medicamentos/"
+      ],
+      [
+        "La Marea (Civio) · Cuando tu médica es una IA",
+        "https://www.lamarea.com/2025/10/09/civio-cuando-tu-medica-es-una-ia/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "reconocido"
+  },
+  {
+    "entidad": {
+      "id": "gestiocabrera",
+      "nombre": "Gestió Iniciatives Cabrera",
+      "sector": "Administración",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "empresa",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-07-24",
+    "gravedad": "Alta",
+    "resumen": "Fichaje facial en una empresa municipal",
+    "titulo": "Multa a una empresa municipal de Cabrera de Mar por fichar con reconocimiento facial",
+    "hechos": "Según la Autoridad Catalana de Protección de Datos, esta empresa municipal de Cabrera de Mar controló la jornada con reconocimiento facial desde enero de 2023 sin una base legal que lo permitiera. Tampoco hizo la evaluación de impacto antes de empezar. Un trabajador presentó la denuncia.",
+    "afectados": "22 personas usaron el sistema, según la empresa, que tuvo una plantilla media de 32 en 2023.",
+    "respuesta": "La autoridad fijó dos sanciones, de 21.000 y 10.100 euros. La empresa reconoció su responsabilidad y pagó 18.660 euros, con una reducción del 40 %. Ya no usaba el sistema cuando se dictó la resolución, el 8 de abril de 2025. Según Capgròs, el Ayuntamiento revisa los controles horarios de su personal.",
+    "consejo": "Si te hacen fichar con la cara, pide la base legal y otra forma de fichar: tu consentimiento no suele bastar en el trabajo. Puedes reclamar ante la AEPD o, si es una entidad pública catalana, ante la autoridad catalana.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "Autoridad Catalana de Protección de Datos",
+      "tipo": "multa",
+      "importe": 31100,
+      "pagado": 18660,
+      "nota": "21.000 euros por el artículo 5.1.a del RGPD y 10.100 por el artículo 35. Reducción del 40 % por reconocer la responsabilidad y pagar antes.",
+      "expediente": "PS 113/2024",
+      "url": "https://seu.apdcat.cat/ca/documentPublic/download/7756",
+      "estado": "pagada"
+    },
+    "fuentes": [
+      [
+        "Autoridad Catalana de Protección de Datos · Resolución PS 113/2024 (PDF, en catalán)",
+        "https://seu.apdcat.cat/ca/documentPublic/download/7756"
+      ],
+      [
+        "Capgròs · Cabrera revisa el control de los trabajadores después de ser multada",
+        "https://capgros.elnacional.cat/es/maresme/cabrera-revisa-control-trabajadores-despues-ser-multada-usar-reconocimiento-facial_816218_102.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "interior",
+      "nombre": "Ministerio del Interior",
+      "sector": "Policía y seguridad",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "organismo",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2021-12-24",
+    "gravedad": "Muy alta",
+    "resumen": "Protección insuficiente de dos menores",
+    "titulo": "Interior reconoció que su valoración del riesgo no tenía en cuenta a los menores",
+    "hechos": "En 2018, una mujer denunció las amenazas del padre de sus dos hijas y pidió protección para ellas. La policía la valoró con riesgo bajo en VioGén y el juzgado denegó la orden de protección, según elDiario.es. Meses después, el padre mató a las dos niñas. Interior reconoció que el protocolo de valoración era insuficiente porque no tenía en cuenta a los menores, según el dictamen 661/2021 del Consejo de Estado. El dictamen aprecia una relación de causalidad entre la falta de medidas de protección, «por la insuficiente valoración del riesgo», y las muertes.",
+    "afectados": "Dos menores y su familia. El dictamen señala al padre como autor y atribuye el daño a la actuación conjunta de servicios de Interior y de Justicia, no a un fallo concreto. No nombra a VioGén ni examina su cálculo: no consta que el programa calculara mal, sino que el protocolo no contaba con los menores.",
+    "respuesta": "El Estado resolvió indemnizar a la familia, a partes iguales entre Interior y Justicia, según el Defensor del Pueblo. El dictamen se aprobó por mayoría, con dos votos particulares. Desde marzo de 2019, los formularios de valoración tienen en cuenta a los menores. En diciembre de 2026, Interior preparaba otra actualización del protocolo, según elDiario.es.",
+    "consejo": "Un riesgo bajo no significa que no haya peligro, y el nivel puede cambiar: se revisa y la policía puede subirlo. Al denunciar, explica también la situación de tus hijos. Si algo cambia o tienes miedo, vuelve a contarlo. El 016 informa y asesora las 24 horas, también por WhatsApp (600 000 016). En una emergencia, llama al 112.",
+    "danos": [
+      "decision"
+    ],
+    "sistema": {
+      "id": "viogen",
+      "nombre": "VioGén",
+      "proveedor": null,
+      "descripcion": "Sistema del Ministerio del Interior que asigna un nivel de riesgo a las víctimas de violencia de género a partir de un cuestionario y orienta su protección policial."
+    },
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "alto",
+    "dudosa_ia": 1,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "BOE · Dictamen 661/2021 del Consejo de Estado",
+        "https://www.boe.es/buscar/doc.php?id=CE-D-2021-661"
+      ],
+      [
+        "Defensor del Pueblo · La Administración reconoce un mal funcionamiento y resuelve indemnizar a la familia",
+        "https://www.defensordelpueblo.es/noticias/defensor-del-pueblo-inicio-2018-una-actuacion-oficio-raiz-del-asesinato-dos-menores/"
+      ],
+      [
+        "elDiario.es · El Estado asume su responsabilidad por no proteger a dos niñas",
+        "https://www.eldiario.es/sociedad/reconoce-fallo-global-asume-responsabilidad-no-proteger-ninas-asesinadas-padre_1_8609029.html"
+      ],
+      [
+        "AlgorithmWatch · El algoritmo VioGén intenta predecir la violencia de género (en inglés)",
+        "https://algorithmwatch.org/en/viogen-algorithm-gender-violence/"
+      ],
+      [
+        "elDiario.es · Interior ultima nuevos factores de riesgo para VioGén",
+        "https://www.eldiario.es/sociedad/gobierno-ultima-nuevos-factores-riesgo-viogen-analizar-decenas-asesinatos-tentativas-machistas_1_13713506.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "dipusevilla",
+      "nombre": "Diputación Provincial de Sevilla",
+      "sector": "Administración",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "organismo",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2024-06-13",
+    "gravedad": "Alta",
+    "resumen": "Fichaje obligatorio con la cara o la palma",
+    "titulo": "Declaran dos infracciones de la Diputación de Sevilla por el fichaje facial de su personal",
+    "hechos": "Según el Consejo de Transparencia y Protección de Datos de Andalucía, la Diputación controló el horario de su personal con reconocimiento facial y de la palma de la mano desde el 9 de diciembre de 2021 hasta el 16 de febrero de 2024. Al principio se podía fichar también con tarjeta, pero del 1 de marzo de 2023 al 22 de enero de 2024 fue el único sistema. El Consejo concluye que ninguna norma permitía usar esos datos para fichar y que la evaluación de impacto se hizo después de empezar a recogerlos.",
+    "afectados": "El personal de la Diputación. La resolución no dice cuántas personas usaron el sistema.",
+    "respuesta": "El Consejo declaró dos infracciones, sin multa. Ordenó avisar en un mes a cada persona afectada de que sus datos biométricos se habían borrado, y corregir en el mismo plazo el registro de tratamientos. La Diputación alegó que había actuado conforme a derecho y que retiró el sistema por decisión propia tras una nueva guía de la AEPD. Cabía recurso; no consta si lo presentó.",
+    "consejo": "Si trabajas en una administración y te hacen fichar con la cara o la mano, pide la base legal y otra forma de fichar. Puedes reclamar ante la AEPD o, en Andalucía, Cataluña y el País Vasco, ante la autoridad autonómica.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": "2021-12-09",
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "Consejo de Transparencia y Protección de Datos de Andalucía",
+      "tipo": "infraccion",
+      "importe": null,
+      "pagado": null,
+      "nota": "Artículos 9 y 35 del RGPD. La ley no prevé multas para las administraciones locales en estos casos.",
+      "expediente": "RPS-2024/018",
+      "url": "https://www.ctpdandalucia.es/sites/default/files/resoluciones-pd/rps-2024-018.pdf",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "Consejo de Transparencia y Protección de Datos de Andalucía · Resolución RPS-2024/018 (PDF)",
+        "https://www.ctpdandalucia.es/sites/default/files/resoluciones-pd/rps-2024-018.pdf"
+      ],
+      [
+        "Consejo de Transparencia y Protección de Datos de Andalucía · Resumen de la resolución",
+        "https://www.ctpdandalucia.es/area-de-proteccion-de-datos/resoluciones-mas-destacadas-consejo-materia-proteccion-datos/rps-2024018"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "telde",
+      "nombre": "Ayuntamiento de Telde",
+      "sector": "Administración",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": "organismo",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2024-06-21",
+    "gravedad": "Alta",
+    "resumen": "Fichaje facial de la plantilla municipal",
+    "titulo": "La AEPD prohíbe al Ayuntamiento de Telde fichar con reconocimiento facial",
+    "hechos": "Según la AEPD, el Ayuntamiento empezó en noviembre de 2021 a controlar el horario de su plantilla con reconocimiento facial. No hizo una evaluación de impacto, no consultó a su delegado de protección de datos y no justificó ninguna excepción que le permitiera usar datos biométricos. La resolución prohíbe además otro sistema distinto, que no es de reconocimiento facial: una aplicación de móvil que registraba la ubicación al fichar.",
+    "afectados": "Empleados municipales. La resolución no indica cuántos.",
+    "respuesta": "La AEPD declaró tres infracciones, sin multa, y prohibió los dos sistemas. El Ayuntamiento debía acreditar que había dejado de usarlos en diez días hábiles desde que la resolución fuera firme. No presentó alegaciones al procedimiento. Cabía recurso; no consta si lo presentó ni si retiró los sistemas.",
+    "consejo": "Si tu ayuntamiento te hace fichar con la cara, pide por escrito la evaluación de impacto y otra forma de fichar. Puedes dirigirte a su delegado de protección de datos y reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "ocurrido": "2021-11-02",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "infraccion",
+      "importe": null,
+      "pagado": null,
+      "nota": "Artículos 9, 35 y 38 del RGPD, sin multa. Prohibición del fichaje biométrico y de la aplicación con geolocalización.",
+      "expediente": "PS/00074/2024",
+      "url": "https://www.aepd.es/documento/ps-00074-2024.pdf",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00074/2024 (PDF)",
+        "https://www.aepd.es/documento/ps-00074-2024.pdf"
+      ],
+      [
+        "Derecho Local · Sanción a un ayuntamiento por implantar el fichaje con reconocimiento facial",
+        "https://derecholocal.es/criterio-novedoso/sancion-a-ayuntamiento-por-la-implantacion-de-un-sistema-de-fichaje-mediante-reconocimiento-facial"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  }
+]

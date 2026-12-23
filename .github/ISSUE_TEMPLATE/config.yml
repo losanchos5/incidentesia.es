@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Información confidencial
+    url: https://incidentesia.es/avisar/
+    about: Formulario cifrado, sin cuenta ni nombre. Lo escrito en GitHub es público.

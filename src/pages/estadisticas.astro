@@ -1,0 +1,118 @@
+---
+import { incidentes as todos } from 'virtual:registro-estatico'
+import Layout from '../components/Layout.astro'
+import '../styles/cifras.css'
+import '../styles/estadisticas.css'
+import Barras from '../components/Barras.astro'
+import Columnas from '../components/Columnas.astro'
+import { estadisticas, sectorVisible } from '../data/estadisticas'
+import { licencia } from '../data/descargas'
+import { numero } from '../data/formato'
+
+export const prerender = true
+
+const c = estadisticas(todos.map((b) => ({ ...b, sector: sectorVisible(b.entidad, b.sector) })))
+const hay = c.total > 0
+---
+
+<Layout
+  title="Estadísticas del registro de incidentes de IA"
+  dataset={{
+    periodo: (todos.at(-1)?.fecha ?? '') + '/' + (todos[0]?.fecha ?? ''),
+    fuentes: [],
+    licencia: licencia.url,
+    archivos: [
+      ['text/csv', '/datos/incidentes.csv'],
+      ['application/json', '/datos/incidentes.json'],
+    ],
+  }}
+  description={`Cifras de los ${c.total} incidentes de IA documentados en España: por año, daño, gravedad, sector y ámbito del Reglamento. Solo son los casos del registro.`}
+>
+  <div class="cifras estadisticas">
+    <h1>El registro, en cifras</h1>
+    <p class="entradilla">
+      Son los casos documentados aquí, no todos los que ocurren. En España no hay una estadística oficial
+      pública de incidentes de IA, así que estas cifras solo describen la selección del registro. Las pruebas
+      propias no cuentan como incidentes{c.pruebas ? ` (hay ${c.pruebas} en el registro)` : ''}.
+    </p>
+
+    {hay ? (
+      <>
+        <section aria-labelledby="evolucion">
+          <h2 id="evolucion">Incidentes por año</h2>
+          <figure class="grafica">
+            <p class="aclaracion">
+              {numero(c.total)} incidentes documentados. La fecha es la de publicación o resolución, no la
+              del hecho.
+            </p>
+            <Barras datos={c.porAnio} total={c.total} />
+          </figure>
+          {c.mensual.length > 1 && (
+            <figure class="grafica">
+              <h3>Evolución mensual</h3>
+              <Columnas
+                serie={{ mensual: c.mensual, anual: [] }}
+                etiqueta="Incidentes publicados al mes"
+                unidad="incidentes"
+                formato={numero}
+              />
+            </figure>
+          )}
+        </section>
+
+        <section aria-labelledby="detalle">
+          <h2 id="detalle">Qué ocurrió</h2>
+          <div class="pareja">
+            <figure class="grafica">
+              <h3>Tipo de daño</h3>
+              <p class="aclaracion">Un incidente puede causar más de un daño.</p>
+              <Barras datos={c.porDano} total={c.total} />
+            </figure>
+            <figure class="grafica">
+              <h3>Gravedad</h3>
+              <p class="aclaracion">Valoración editorial, no una cifra oficial.</p>
+              <Barras
+                datos={c.porGravedad}
+                total={c.total}
+                clase={(_, i) => 'nivel' + i}
+              />
+            </figure>
+            <figure class="grafica">
+              <h3>Sector de la entidad</h3>
+              <Barras datos={c.porSector} total={c.total} />
+            </figure>
+            <figure class="grafica">
+              <h3>Ámbito del Reglamento de IA</h3>
+              <p class="aclaracion">
+                Lectura editorial, no oficial. <a href="/calendario/">Qué obliga ya el Reglamento</a>.
+              </p>
+              <Barras datos={c.porAmbito} total={c.total} />
+            </figure>
+          </div>
+        </section>
+      </>
+    ) : (
+      <p>Todavía no hay incidentes en el registro.</p>
+    )}
+
+    <section aria-labelledby="lectura">
+      <h2 id="lectura">Cómo leer estas cifras</h2>
+      <ul class="lectura">
+        <li>
+          <strong>El registro es parcial.</strong> Que haya más casos de un tipo no significa que ese
+          tipo ocurra más: depende de lo que se publica y de lo que se ha podido documentar.
+        </li>
+        <li>
+          Las cifras se calculan al compilar la web a partir de los mismos datos abiertos que se pueden descargar
+          en <a href="/datos/incidentes.csv">CSV</a> o <a href="/datos/incidentes.json">JSON</a>, con licencia{' '}
+          <a href={licencia.url}>{licencia.nombre}</a>.
+        </li>
+        <li>
+          Una misma persona puede estar afectada por varios incidentes y un incidente puede afectar a
+          muchas personas: se cuentan incidentes, no personas.
+        </li>
+      </ul>
+    </section>
+  </div>
+  <script src="../graficas.ts"></script>
+</Layout>

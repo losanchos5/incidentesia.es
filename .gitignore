@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+dist/
+.cloudflare/
+.env*
+.dev.vars*
+.DS_Store
+*.pem
+*.key
+config.local.json
+migrations/9999_registro_*.sql
+*.local.mjs
+.wrangler/

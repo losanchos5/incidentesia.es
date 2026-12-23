@@ -1,0 +1,41 @@
+---
+import '../styles/cifras.css'
+import Barras from './Barras.astro'
+import Icon from './Icon.astro'
+import type { estadisticas } from '../data/estadisticas'
+
+interface Props {
+  cifras: Pick<ReturnType<typeof estadisticas>, 'total' | 'porDano' | 'porGravedad'>
+}
+const { cifras } = Astro.props
+const { total, porDano, porGravedad } = cifras
+---
+
+{total > 0 && (
+  <section class="cifras contexto" aria-labelledby="contexto">
+    <h2 id="contexto">El registro, en cifras</h2>
+    <p class="entradilla">
+      Son los casos documentados aquí, no todos los que ocurren: en España no hay una estadística oficial
+      pública de incidentes de IA.
+    </p>
+    <div class="pareja">
+      <figure class="grafica">
+        <h3>Qué daño causaron</h3>
+        <p class="aclaracion">Un incidente puede causar más de un daño, así que los porcentajes suman más de 100.</p>
+        <Barras datos={porDano} total={total} />
+      </figure>
+      <figure class="grafica">
+        <h3>Gravedad</h3>
+        <p class="aclaracion">Valoración editorial, no una cifra oficial.</p>
+        <Barras
+          datos={porGravedad}
+          total={total}
+          clase={(_, i) => 'nivel' + i}
+        />
+      </figure>
+    </div>
+    <a class="mas" href="/estadisticas/">
+      Ver todas las estadísticas <Icon name="arrow" size={17} />
+    </a>
+  </section>
+)}

@@ -1,0 +1,8 @@
+---
+import { codigoTransiciones } from '../data/transiciones'
+// Al pasar de una lista a la ficha (o volver), el logo de la fila o tarjeta que se pulsó
+// comparte nombre con el de la cabecera de la ficha y viaja entre las dos páginas.
+// Va dentro del HTML y en <head> para que «pagereveal» llegue a tiempo sin retrasar la primera pintura.
+---
+
+<script is:inline set:html={codigoTransiciones} />

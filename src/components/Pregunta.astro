@@ -1,0 +1,92 @@
+---
+import Externo from './Externo.astro'
+import Icon from './Icon.astro'
+import {
+  asuntoSupresion,
+  correo,
+  modeloAepd,
+  modeloSupresion,
+  solicitud,
+  supresion,
+  tituloSolicitud,
+} from '../data/pregunta'
+
+interface Props {
+  nombre?: string
+  /** Correo de protección de datos de la entidad, si lo conocemos. */
+  privacidad?: string | null
+  /** Fecha de publicación del caso. */
+  publicado?: string
+  /** Con `organismo` no se ofrece pedir el borrado como cliente. */
+  publica?: 'empresa' | 'organismo' | null
+}
+const { nombre, privacidad, publicado, publica } = Astro.props
+const organismo = publica === 'organismo'
+const texto = solicitud(nombre, publicado)
+const textoSupresion = supresion(nombre, publicado)
+---
+
+<section class="pregunta" id="preguntar" aria-labelledby="preguntar-titulo">
+  <h2 id="preguntar-titulo">{tituloSolicitud(nombre, publica)}</h2>
+  <p>
+    Tienes derecho a saber si una entidad toma decisiones sobre ti de forma automatizada, qué lógica
+    sigue y qué consecuencias puede tener para ti (artículo 15.1.h del RGPD). Si una decisión se basa solo
+    en un tratamiento automatizado y te afecta de forma significativa, puedes pedir que la revise una
+    persona e impugnarla (artículo 22). La respuesta es gratis y, por norma general, debe llegar en un
+    mes.
+  </p>
+  <div class="botones">
+    {privacidad && (
+      <a class="boton" href={correo(privacidad, texto)}>
+        <Icon name="mail" size={17} /> Escribir a {privacidad}
+      </a>
+    )}
+    <button class:list={['boton', privacidad && 'secundario']} type="button" data-copiar="solicitud" hidden>
+      Copiar la solicitud
+    </button>
+  </div>
+  {!privacidad && (
+    <p class="nota">
+      {nombre ? 'No tenemos el correo de su responsable de protección de datos.' : ''} Busca el correo en
+      la política de privacidad de su web. Suele empezar por «dpd», «dpo», «privacidad» o «protección de
+      datos».
+    </p>
+  )}
+  <details>
+    <summary>Ver el texto</summary>
+    <pre id="solicitud">{texto}</pre>
+  </details>
+  <p class="nota">
+    Es un resumen del <Externo href={modeloAepd}>modelo de la AEPD</Externo>, adaptado a las decisiones
+    automatizadas. Escribe desde el correo con el que te conoce la entidad y pon tu nombre antes de enviarlo. No mandes una copia de tu DNI si no te
+    la pide con un motivo. Si no contesta en un mes, puedes reclamar ante la autoridad de protección de datos que corresponda, en general la{' '}
+    <Externo href="https://sedeaepd.gob.es/">AEPD</Externo>.
+  </p>
+
+  {!organismo && (
+    <>
+      <h3>Si ya no tienes relación con la entidad, pide que borren tus datos</h3>
+      <p>
+        Si ya no los necesita, tiene que borrarlos. Si la ley le obliga a guardar alguno, como las facturas,
+        debe decirte cuál y bloquearlo para que nadie lo use mientras tanto.
+      </p>
+      <div class="botones">
+        {privacidad && (
+          <a class="boton secundario" href={correo(privacidad, textoSupresion, asuntoSupresion)}>
+            <Icon name="mail" size={17} /> Pedir que borren mis datos
+          </a>
+        )}
+        <button class="boton secundario" type="button" data-copiar="supresion" hidden>Copiar la petición de borrado</button>
+      </div>
+      <details>
+        <summary>Ver el texto</summary>
+        <pre id="supresion">{textoSupresion}</pre>
+      </details>
+      <p class="nota">
+        Es un resumen del <Externo href={modeloSupresion}>modelo de la AEPD</Externo>. Si aún mantienes la relación,
+        primero tendrás que darte de baja.
+      </p>
+    </>
+  )}
+  <p class="sr" role="status" id="estado-copia"></p>
+</section>

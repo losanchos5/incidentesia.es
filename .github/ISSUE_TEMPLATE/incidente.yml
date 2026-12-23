@@ -1,0 +1,51 @@
+name: Proponer un incidente
+description: Propón un incidente de IA ya público para que se estudie su inclusión en el registro.
+title: "Incidente: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lo que escribas en GitHub es público. No incluyas nombres ni datos de personas. Para información confidencial usa el [formulario cifrado](https://incidentesia.es/avisar/).
+        Un incidente de IA es un daño causado por el funcionamiento o el uso de un sistema de IA. Se incluye si ya ocurrió, el sistema tuvo un papel determinante, afectó a personas en España (o una autoridad española actuó) y hay una fuente pública abierta. Una filtración de datos sin más es una brecha de seguridad y no entra. Los [criterios](https://incidentesia.es/criterios/) lo explican.
+  - type: input
+    id: entidad
+    attributes:
+      label: Entidad
+      description: Empresa u organismo que usa u ofrece el sistema.
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema
+      description: Nombre del sistema o aplicación, si consta.
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha de publicación
+      description: Día en que se hizo público, según la fuente.
+      placeholder: AAAA-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: que-ocurrio
+    attributes:
+      label: Qué ocurrió
+      description: Hechos comprobables, atribuidos a la fuente. Sin nombres de personas.
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Enlace a la fuente pública
+      description: Resolución, comunicado de la entidad o medio de comunicación.
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: personas
+    attributes:
+      label: Privacidad
+      options:
+        - label: No he incluido nombres ni datos de personas.
+          required: true

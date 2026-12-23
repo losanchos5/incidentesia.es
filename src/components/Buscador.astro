@@ -1,0 +1,185 @@
+---
+import Icon from './Icon.astro'
+import { clave, claveSector, pestanas, ruta, type Filtros, type Vista } from '../data/filtros'
+import type { IconName } from '../data/iconos'
+import { danos, danosConGuia } from '../data/guias'
+import { gravedades, type Conteos } from '../data/registro'
+
+interface Props {
+  vista: Vista
+  anios: string[]
+  sectores: string[]
+  conteos: Conteos
+  filtros?: Filtros
+}
+const { vista, anios, sectores, conteos, filtros = {} } = Astro.props
+const { anio, gravedad, dano, sector, reiteradas, grupo, q, orden } = filtros
+const activos = !!(anio || gravedad || dano || sector || reiteradas)
+
+interface Grupo {
+  /** id del desplegable, que también enlaza su fila de fichas. */
+  id: string
+  name: string
+  titulo: string
+  icono: IconName
+  todos: string
+  elegido: string
+  opciones: { valor: string; texto: string; nivel?: number }[]
+}
+// Cada filtro se pinta dos veces: como desplegable (escritorio) y como fila de fichas (móvil).
+const grupos: Grupo[] = [
+  {
+    id: 'year',
+    name: 'anio',
+    titulo: 'Año',
+    icono: 'calendar',
+    todos: 'Todos los años',
+    elegido: anio ?? '',
+    opciones: anios.map((a) => ({ valor: a, texto: a })),
+  },
+  {
+    id: 'risk',
+    name: 'gravedad',
+    titulo: 'Gravedad',
+    icono: 'risk',
+    todos: 'Todas las gravedades',
+    elegido: gravedad ? clave(gravedad) : '',
+    opciones: gravedades.map((r, i) => ({ valor: clave(r), texto: r, nivel: i })),
+  },
+  {
+    id: 'dano',
+    name: 'dano',
+    titulo: 'Daño',
+    icono: 'risk',
+    todos: 'Todos los daños',
+    elegido: dano ?? '',
+    opciones: danos.map((d) => ({ valor: d, texto: danosConGuia[d].nombre })),
+  },
+  {
+    id: 'sector',
+    name: 'sector',
+    titulo: 'Sector',
+    icono: 'sector',
+    todos: 'Todos los sectores',
+    elegido: sector ?? '',
+    opciones: sectores.map((s) => ({ valor: claveSector(s), texto: s })),
+  },
+]
+const nivel = (o: Grupo['opciones'][number]) => o.nivel !== undefined && 'level' + o.nivel
+---
+
+{/* El grupo va en la acción y no en un campo: así también vale sin JavaScript. */}
+<form id="buscador" action={ruta(vista, { grupo })}>
+  {orden && <input type="hidden" name="orden" value={orden} />}
+  <div class="toolbar">
+    <nav id="vistas" aria-label="Vista del registro" set:html={pestanas(vista, filtros, conteos)} />
+    <div class="tools">
+      <div class="search" role="search">
+        <label for="buscar">
+          <span class="sr">Buscar entidad o caso</span>
+          <svg
+            width="26"
+            height="26"
+            aria-hidden="true"
+            viewBox="0 0 28 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+          >
+            <circle cx="11.5" cy="11.5" r="9" stroke-width="1.5" />
+            <path d="M18 18l7 7" stroke-width="2.4" />
+          </svg>
+        </label>
+        <input
+          id="buscar"
+          name="q"
+          type="search"
+          value={q}
+          maxlength="100"
+          placeholder="Buscar entidad o caso…"
+          aria-keyshortcuts="/"
+          enterkeyhint="search"
+          autocomplete="off"
+        />
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" id="borrar" aria-label="Borrar búsqueda">
+          <Icon name="close" />
+        </button>
+      </div>
+      <button
+        type="button"
+        id="filtrar"
+        class:list={{ active: activos }}
+        aria-expanded={activos ? 'true' : 'false'}
+        aria-controls="filtros"
+      >
+        <Icon name="sliders" />
+        Filtros
+      </button>
+    </div>
+  </div>
+  <div id="filtros" hidden={!activos}>
+    {/* En el móvil el panel es una hoja que sube desde abajo: esta cabecera solo se ve ahí. */}
+    <div class="cajon-cabecera">
+      <strong id="filtros-titulo">Filtros</strong>
+      <button type="button" id="cerrar-filtros" aria-label="Cerrar filtros">
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="campos">
+      <div class="selects">
+        {grupos.map((g) => (
+          <label>
+            <Icon name={g.icono} />
+            <select id={g.id} name={g.name} aria-label={g.titulo}>
+              <option value="">{g.todos}</option>
+              {g.opciones.map((o) => (
+                <option class={nivel(o) || undefined} value={o.valor} selected={o.valor === g.elegido}>
+                  {nivel(o) && <span class="nivel" aria-hidden="true" />}
+                  {o.texto}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron" size={16} />
+          </label>
+        ))}
+      </div>
+      {/* En el móvil, los desplegables se eligen con fichas en filas deslizables. Cada ficha cambia el
+          desplegable oculto, que es el que se envía, así que las URL y la búsqueda no cambian. */}
+      {grupos.map((g) => (
+        <div class="chips-grupo" role="group" aria-label={g.titulo}>
+          <span class="chips-titulo" aria-hidden="true">
+            {g.titulo}
+          </span>
+          <div class="chips" data-campo={g.id}>
+            <button type="button" class="chip" data-valor="" aria-pressed={g.elegido ? 'false' : 'true'}>
+              Todos
+            </button>
+            {g.opciones.map((o) => (
+              <button
+                type="button"
+                class:list={['chip', nivel(o)]}
+                data-valor={o.valor}
+                aria-pressed={o.valor === g.elegido ? 'true' : 'false'}
+              >
+                {nivel(o) && <span class={'nivel ' + nivel(o)} aria-hidden="true" />}
+                {o.texto}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <label class="opcion">
+        <input id="repite" name="reiteradas" type="checkbox" value="1" checked={reiteradas} /> Con más de
+        un incidente
+      </label>
+      <div class="cajon-pie">
+        <button type="button" class="reset" id="limpiar">
+          Limpiar filtros
+        </button>
+        <button type="button" class="cajon-listo" id="listo-filtros">Ver resultados</button>
+      </div>
+    </div>
+  </div>
+  <div class="cajon-velo" id="velo-filtros"></div>
+</form>

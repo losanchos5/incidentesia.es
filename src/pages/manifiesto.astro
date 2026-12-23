@@ -1,0 +1,107 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import Externo from '../components/Externo.astro'
+import Icon from '../components/Icon.astro'
+import { autor } from '../data/autor'
+import { sitio } from '../data/sitio'
+const compromisos = [
+  ['Contar lo que consta', 'Cada caso lleva su fuente. Lo que está probado se separa de lo que solo se ha denunciado y de lo que está recurrido.'],
+  ['No señalar de más', 'Que una entidad aparezca aquí no significa que haya incumplido la ley. Puede pedir una corrección, y la ficha recogerá su versión.'],
+  ['Proteger a las personas', 'Aquí no se nombra a víctimas, a menores ni a particulares.'],
+  ['Ser útil', 'Cada tipo de daño tiene una guía con los pasos que se pueden dar y dónde pedir ayuda.'],
+  ['Trabajar a la vista', 'El código y los datos son abiertos. No hay patrocinadores, y nadie paga por aparecer ni por no aparecer.'],
+]
+---
+
+<Layout
+  title={`Manifiesto de ${sitio.nombre}`}
+  description="Por qué existe este registro de incidentes de inteligencia artificial, a qué se compromete y qué pedimos a las administraciones y a las empresas."
+>
+  <article class="letter">
+    <div class="letterhead">
+      <svg
+        width="50"
+        height="54"
+        viewBox="0 0 72 76"
+        aria-hidden="true"
+        fill="none"
+        stroke="#c9201f"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+      >
+        <use href="#marca-g" />
+      </svg>
+      <h1>Manifiesto</h1>
+    </div>
+    <p>La inteligencia artificial ya decide, responde y crea imágenes en España. Muchas veces ayuda.</p>
+    <p>
+      Otras veces, una persona se queda sin una ayuda a la que tenía derecho. A unas alumnas les hacen
+      desnudos falsos. Alguien transfiere dinero porque ha oído la voz de su hija, y no era su hija. El caso
+      sale un día en la prensa y se pierde.
+    </p>
+    <p>
+      Después cuesta saber qué se comprobó, qué acabó en multa y qué se recurrió. Y a quien le pasa algo
+      parecido le cuesta saber qué puede hacer.
+    </p>
+    <p>
+      {sitio.nombre} existe para que quede escrito en un solo sitio, con sus fuentes, y para que le sirva a
+      quien lo necesite.
+    </p>
+    <h2>A qué se compromete {sitio.nombre}</h2>
+    <ol>
+      {compromisos.map(([titulo, texto]) => (
+        <li>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </li>
+      ))}
+    </ol>
+    <h2>Qué pedimos</h2>
+    <ol>
+      <li>
+        <h3>Que nos lo digan</h3>
+        <p>Que cuando un sistema automático decida algo importante sobre una persona, esa persona lo sepa y pueda reclamar.</p>
+      </li>
+      <li>
+        <h3>Que las administraciones den ejemplo</h3>
+        <p>Que publiquen qué sistemas usan para decidir sobre la ciudadanía, para qué y quién responde de ellos.</p>
+      </li>
+      <li>
+        <h3>Que los incidentes graves se conozcan</h3>
+        <p>
+          La ley europea obliga a notificar algunos <a href="/calendario/">a la autoridad</a>, pero no a
+          publicarlos. Que se publiquen, sin datos personales.
+        </p>
+      </li>
+    </ol>
+    <p class="closing">No estamos en contra de la inteligencia artificial. Queremos que se aprenda de sus errores.</p>
+    <div class="firma">
+      <p>
+        Soy {autor.nombre}, <span lang="en">{autor.profesion}</span>, y he creado {sitio.nombre}. Me inspiró{' '}
+        <Externo href="https://brechas.es/">brechas.es</Externo>, de Miguel Ángel Durán, midudev, y este
+        registro parte de su código. También es abierto: cualquiera puede revisarlo o corregirlo.
+      </p>
+      <p class="enlaces">
+        {autor.linkedin && (
+          <Externo href={autor.linkedin}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="#0a66c2"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" /></svg>
+            LinkedIn
+          </Externo>
+        )}
+        {autor.github && (
+          <Externo href={autor.github}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+            GitHub
+          </Externo>
+        )}
+        {sitio.repositorio && <Externo href={sitio.repositorio}>Código fuente</Externo>}
+        <a href="/criterios/">Criterios y privacidad</a>
+      </p>
+    </div>
+    <a class="history" href="/incidentes/">
+      Consultar el registro de incidentes <Icon name="arrow" />
+    </a>
+  </article>
+</Layout>

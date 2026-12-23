@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro'
+import type { Distintivos } from '../data/registro'
+
+interface Props {
+  entidad?: Distintivos & { nombre: string }
+  /** Hay un recurso, una investigación o un dato por aclarar. */
+  porConfirmar?: boolean
+  /** Prueba propia del registro: no es un incidente ocurrido a terceros. */
+  prueba?: boolean
+  /** Puede no ser IA según el artículo 3.1 del Reglamento. */
+  dudosa?: boolean
+  /** Enlaza cada etiqueta con los criterios. No sirve dentro de otro enlace. */
+  enlaces?: boolean
+  /** Muestra solo iconos, con el detalle al pasar el cursor. Para las listas. */
+  iconos?: boolean
+  /** Usa el sprite SVG de la página en lugar de repetir los trazados. */
+  sprite?: boolean
+}
+const { entidad, porConfirmar, prueba, dudosa, enlaces, iconos, sprite } = Astro.props
+const { nombre, ibex35, gran_empresa, publica, participacion_publica } = entidad ?? {}
+const etiquetas = [
+  porConfirmar && {
+    clase: 'pendiente' as const,
+    fija: 'pendiente',
+    texto: 'Pendiente de novedades',
+    detalle: 'Pendiente de novedades: hay un recurso, una investigación o un dato por aclarar',
+  },
+  prueba && {
+    clase: 'prueba' as const,
+    fija: 'prueba',
+    texto: 'Prueba propia',
+    detalle: 'Prueba propia: el registro reprodujo el error, no es un caso denunciado por terceros',
+  },
+  dudosa && {
+    clase: 'dudosa' as const,
+    fija: 'dudosa',
+    texto: 'Puede no ser IA',
+    detalle: 'Puede no ser IA: según el artículo 3.1 del Reglamento, el sistema podría no contar como inteligencia artificial',
+  },
+  ibex35 && {
+    clase: 'ibex' as const,
+    fija: ibex35 === nombre ? 'ibex-propia' : undefined,
+    texto: (ibex35 === nombre ? '' : ibex35 + ' · ') + 'IBEX 35',
+    detalle:
+      ibex35 === nombre
+        ? 'Forma parte del IBEX 35'
+        : `Pertenece al grupo ${ibex35}, que forma parte del IBEX 35`,
+  },
+  publica && {
+    clase: 'publica' as const,
+    fija: publica === 'empresa' ? 'publica-empresa' : 'publica-organismo',
+    texto: publica === 'empresa' ? 'Empresa pública' : 'Organismo público',
+    detalle:
+      publica === 'empresa'
+        ? 'Empresa pública: más de la mitad de su capital es público'
+        : 'Organismo público: forma parte de una administración pública o depende de ella',
+  },
+  gran_empresa && {
+    clase: 'factura' as const,
+    fija: 'factura',
+    texto: 'Factura +1.000 M€',
+    detalle: 'Factura más de 1.000 millones de euros al año',
+  },
+  participacion_publica && {
+    clase: 'participada' as const,
+    fija: undefined,
+    texto: 'Participación pública: ' + participacion_publica,
+    detalle: 'Participación pública: ' + participacion_publica,
+  },
+].filter((e) => !!e)
+const Etiqueta = enlaces ? 'a' : 'span'
+---
+
+{etiquetas.length > 0 && (
+  <span class="etiquetas">
+    {etiquetas.map(({ clase, fija, texto, detalle }) =>
+      iconos ? (
+        <span
+          class:list={['icono', fija]}
+          role="img"
+          aria-label={fija ? texto : detalle}
+          data-d={fija ? undefined : detalle}
+        >
+          <Icon name={clase} size={17} {sprite} />
+        </span>
+      ) : (
+        <Etiqueta
+          class:list={['etiqueta', clase]}
+          title={detalle}
+          href={enlaces ? '/criterios/#etiquetas' : undefined}
+        >
+          {texto}
+        </Etiqueta>
+      ),
+    )}
+  </span>
+)}

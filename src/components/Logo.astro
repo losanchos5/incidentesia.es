@@ -1,0 +1,35 @@
+---
+import { logos } from 'virtual:logos'
+import { iconoDano } from '../data/iconos-dano'
+import type { Dano } from '../data/guias'
+import { esGenerica, logoInicial, miniatura, original } from '../data/registro'
+
+interface Props {
+  id: string
+  /** Nombre de la entidad: de él sale la inicial cuando falta el icono. */
+  nombre: string
+  size: number
+  /** Daño del caso: las entidades genéricas lo muestran en lugar de la inicial. */
+  dano?: Dano
+  loading?: 'eager' | 'lazy'
+  fetchpriority?: 'low'
+}
+const { id, nombre, size, dano, ...resto } = Astro.props
+// Las miniaturas AVIF se generan al construir el sitio. En desarrollo se usa el original.
+const { PROD } = import.meta.env
+const hay = logos.includes(id)
+const cuadro = dano && esGenerica(id) ? iconoDano(dano, size) : hay ? '' : logoInicial(nombre, size)
+---
+
+{!cuadro ? (
+  <img
+    src={PROD ? miniatura(id) : original(id)}
+    width={size}
+    height={size}
+    decoding="async"
+    {...resto}
+    alt=""
+  />
+) : (
+  <Fragment set:html={cuadro} />
+)}

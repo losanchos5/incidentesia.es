@@ -1,0 +1,390 @@
+---
+import '../styles/global.css'
+import Externo from './Externo.astro'
+import Icon from './Icon.astro'
+import Marca from './Marca.astro'
+import Transiciones from './Transiciones.astro'
+import { autor } from '../data/autor'
+import { partesNombre, sitio } from '../data/sitio'
+import { iconosLista, icons } from '../data/iconos'
+import { fecha } from '../data/registro'
+import { conMarca } from '../data/textos'
+import serif from '../fonts/RegistroSerif.woff2?url'
+import sans from '../fonts/RegistroSans.woff2?url'
+
+interface Props {
+  title: string
+  description: string
+  noindex?: boolean
+  article?: { headline: string; company: string; url: string; sources: string[] }
+  items?: string[]
+  revision?: string
+  modified?: string
+  company?: string
+  /** Entidad genérica: no se nombra como Organization ni como paso del breadcrumb. */
+  generica?: boolean
+  imagePath?: string
+  dataset?: { periodo: string; fuentes: string[]; licencia: string; archivos: [string, string][] }
+  /** Incluye el script de transición del logo en listas y portada. */
+  transiciones?: boolean
+  /** Define el sprite SVG compartido para los iconos repetidos en listas. */
+  sprite?: boolean
+}
+
+const { title, description, noindex, article, items, revision, dataset, transiciones, sprite } = Astro.props
+const { company, generica, modified = revision, imagePath } = Astro.props
+const [antes, ia, despues] = partesNombre
+const origin = Astro.site!.origin
+const home = Astro.url.pathname === '/'
+const absolute = (path: string) => origin + path
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/'
+const canonical = absolute(path)
+const image = absolute(home ? '/registro.png' : '/og' + (imagePath ?? path).slice(0, -1) + '.png')
+const imageAlt = home
+  ? sitio.nombre + ' · ' + sitio.descripcion
+  : article
+    ? article.company + ' · ' + article.headline
+    : title
+const publisher = {
+  '@type': 'Organization',
+  '@id': absolute('/#organizacion'),
+  name: sitio.nombre,
+  url: absolute('/'),
+  logo: absolute('/icon.svg'),
+  founder: {
+    '@type': 'Person',
+    name: autor.nombre,
+    sameAs: [autor.linkedin, autor.github].filter(Boolean),
+  },
+}
+const organization = generica ? undefined : (article?.company ?? company)
+const guia = path.startsWith('/guias/') && path !== '/guias/'
+const parent = guia
+  ? { name: 'Guías', item: absolute('/guias/') }
+  : article || company || path.startsWith('/entidades/')
+      ? { name: 'Entidades', item: absolute('/entidades/') }
+      : { name: 'Incidentes', item: absolute('/incidentes/') }
+const nested =
+  guia ||
+  article ||
+  company ||
+  (path.startsWith('/incidentes/') && path !== '/incidentes/') ||
+  (path.startsWith('/entidades/') && path !== '/entidades/')
+const site = {
+  '@type': 'WebSite',
+  '@id': absolute('/#website'),
+  name: sitio.nombre,
+  url: absolute('/'),
+  inLanguage: 'es-ES',
+  publisher: { '@id': publisher['@id'] },
+}
+const page = {
+  '@type': article ? 'Article' : items ? 'CollectionPage' : 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': site['@id'] },
+  publisher: { '@id': publisher['@id'] },
+  ...(modified && { dateModified: modified }),
+  ...(organization && { about: { '@type': 'Organization', name: organization } }),
+  ...(!home && !article && { breadcrumb: { '@id': canonical + '#breadcrumb' } }),
+  ...(!article && {
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+  }),
+  ...(article && {
+    '@id': canonical + '#article',
+    headline: article.headline,
+    author: { '@id': publisher['@id'] },
+    articleSection: 'Incidentes de inteligencia artificial',
+    ...(article.sources.length && { citation: article.sources }),
+    mainEntityOfPage: canonical,
+    image,
+  }),
+  ...(items && {
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((url, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absolute(url),
+      })),
+    },
+  }),
+  ...(dataset && {
+    mainEntity: {
+      '@type': 'Dataset',
+      '@id': canonical + '#dataset',
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'es-ES',
+      isAccessibleForFree: true,
+      license: dataset.licencia,
+      creator: { '@id': publisher['@id'] },
+      spatialCoverage: 'España',
+      temporalCoverage: dataset.periodo,
+      isBasedOn: dataset.fuentes,
+      distribution: dataset.archivos.map(([encodingFormat, url]) => ({
+        '@type': 'DataDownload',
+        encodingFormat,
+        contentUrl: absolute(url),
+      })),
+    },
+  }),
+}
+const trail = [
+  { name: site.name, item: site.url },
+  ...(nested ? [parent] : []),
+  ...(article && !generica ? [{ name: article.company, item: absolute(article.url) }] : []),
+  { name: article?.headline ?? title, item: canonical },
+]
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  '@id': canonical + '#breadcrumb',
+  itemListElement: trail.map((entry, i) => ({ '@type': 'ListItem', position: i + 1, ...entry })),
+}
+const schema = noindex
+  ? undefined
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        site,
+        page,
+        publisher,
+        ...(!home ? [breadcrumbs] : []),
+        ...(article
+          ? [
+              {
+                '@type': 'WebPage',
+                '@id': canonical,
+                url: canonical,
+                name: title,
+                breadcrumb: { '@id': canonical + '#breadcrumb' },
+                mainEntity: { '@id': canonical + '#article' },
+              },
+            ]
+          : []),
+      ],
+    }
+const pie: [string, [string, string][]][] = [
+  [
+    'Registro',
+    [
+      ['Incidentes', '/incidentes/'],
+      ['Entidades', '/entidades/'],
+      ['Sistemas', '/sistemas/'],
+      ['Sanciones', '/sanciones/'],
+      ['Estadísticas', '/estadisticas/'],
+    ],
+  ],
+  [
+    'Para ti',
+    [
+      ['Guías', '/guias/'],
+      ['Presentar una denuncia', '/denunciar/'],
+      ['Mis entidades', '/mis-entidades/'],
+      ['Canal RSS', '/rss.xml'],
+    ],
+  ],
+  [
+    'Proyecto',
+    [
+      ['Manifiesto', '/manifiesto/'],
+      ['Criterios y privacidad', '/criterios/'],
+      ['Pruebas propias', '/pruebas/'],
+      ['Calendario del Reglamento', '/calendario/'],
+    ],
+  ],
+  [
+    'Colabora',
+    [
+      ['Comunicar un incidente', '/avisar/'],
+      ...(sitio.repositorio
+        ? [
+            ['Proponer un incidente', sitio.repositorio + '/issues/new/choose'] as [string, string],
+            ['Código fuente', sitio.repositorio] as [string, string],
+          ]
+        : []),
+      ['Cómo colaborar', '/criterios/#proyecto-abierto'],
+    ],
+  ],
+]
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {transiciones && <Transiciones />}
+    <title>{conMarca(title)}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico?v=5" sizes="48x48" />
+    <link rel="icon" href="/icon.svg?v=5" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png?v=5" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content="max-image-preview:large" />
+        <link rel="alternate" type="application/rss+xml" title={`Últimos incidentes · ${sitio.nombre}`} href={absolute('/rss.xml')} />
+        {dataset?.archivos.map(([type, url]) => (
+          <link rel="alternate" type={type} href={absolute(url)} />
+        ))}
+        {article && modified && <meta property="article:modified_time" content={modified} />}
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
+  </head>
+  <body>
+    {sprite && (
+      <svg class="sr" aria-hidden="true">
+        {iconosLista.map((name) => (
+          <symbol
+            id={'i-' + name}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d={icons[name]} />
+          </symbol>
+        ))}
+      </svg>
+    )}
+    <a class="skip" href="#contenido">
+      Saltar al contenido
+    </a>
+    <header class="frame">
+      {revision ? (
+        <span class="update">
+          <i></i>
+          <span class="longdate">Actualizado el {fecha(revision)}</span>
+          <span class="shortdate">Actualizado {fecha(revision, true)}</span>
+        </span>
+      ) : (
+        <a href="/" class="brand">
+          <Marca id="marca-g" width={36} height={38} />
+          <span>{antes}<b class="ia">{ia}</b>{despues}</span>
+        </a>
+      )}
+      <nav aria-label="Principal">
+        {path === '/mis-entidades/' ? (
+          <a href="/" class="action">
+            <Icon name="back" /> Portada
+          </a>
+        ) : (
+          <a href="/mis-entidades/" class="action">
+            <Icon name="marcador" /> Mis entidades
+          </a>
+        )}
+        {path === '/estadisticas/' ? (
+          <a href="/" class="action">
+            <Icon name="back" /> Portada
+          </a>
+        ) : (
+          <a href="/estadisticas/" class="action">
+            <Icon name="chart" /> Estadísticas
+          </a>
+        )}
+        {path === '/avisar/' ? (
+          <a href="/" class="action">
+            <Icon name="back" /> Portada
+          </a>
+        ) : (
+          <a href="/avisar/" class="action" aria-label="Comunicar un incidente">
+            <Icon name="mail" />
+            <span>
+              Comunicar<span class="resto"> un incidente</span>
+            </span>
+          </a>
+        )}
+      </nav>
+    </header>
+    <main class="frame" id="contenido">
+      <slot />
+    </main>
+    <footer>
+      <svg
+        class="marca-agua"
+        viewBox="0 0 72 76"
+        aria-hidden="true"
+        fill="none"
+        stroke="#eeedeb"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+      >
+        <use href="#marca-g" />
+      </svg>
+      <div class="frame">
+        <div class="lema">
+          <a href="/" class="brand">
+            <Marca width={36} height={38} />
+            <span>{antes}<b class="ia">{ia}</b>{despues}</span>
+          </a>
+          <p>Registro público de incidentes de inteligencia artificial en&nbsp;España</p>
+        </div>
+        <nav aria-label="Pie de página">
+          {pie.map(([titulo, enlaces]) => (
+            <div>
+              <h2>{titulo}</h2>
+              <ul>
+                {enlaces.map(([texto, href]) => (
+                  <li>
+                    {href.startsWith('/') ? (
+                      <a href={href} aria-current={path === href ? 'page' : undefined}>
+                        {texto}
+                      </a>
+                    ) : (
+                      <Externo href={href} class="source">
+                        {texto}
+                      </Externo>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <p class="credito">
+          Registro <a href="/criterios/#responsable">independiente</a>, sin patrocinadores. Esta web no usa
+          cookies, salvo <a href="/criterios/#cookies">la de seguridad del formulario de avisos</a>.
+          Basado en el código de <Externo href="https://github.com/midudev/brechas.es">brechas.es</Externo>,
+          de midudev (MIT).
+        </p>
+      </div>
+    </footer>
+    {schema && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+      />
+    )}
+  </body>
+</html>

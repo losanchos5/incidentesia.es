@@ -1,0 +1,431 @@
+[
+  {
+    "entidad": {
+      "id": "yoti",
+      "nombre": "Yoti",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-03-10",
+    "gravedad": "Alta",
+    "resumen": "Escaneo facial obligatorio en una app",
+    "titulo": "La AEPD multa a Yoti con 950.000 euros por los datos biométricos de su app de identidad",
+    "hechos": "Según la AEPD, la aplicación Digital ID de Yoti exigía escanear el rostro para crear una cuenta y no se podía usar sin dar ese dato biométrico. La Agencia apreció tres infracciones: tratar datos biométricos sin una excepción válida, no recabar un consentimiento válido y conservar los datos más de lo necesario. La multa no se refiere a los controles de edad que Yoti hace para otras empresas.",
+    "afectados": "Quienes crearon una cuenta en la aplicación. No consta cuántas personas en España. Según Yoti, entre febrero y abril de 2024 se hicieron aquí 16 controles de edad con Digital ID.",
+    "respuesta": "La AEPD dictó la resolución el 23 de noviembre de 2025 y desestimó después el recurso de reposición. Yoti rechaza la decisión y ha recurrido ante la Audiencia Nacional. Según Biometric Update, la aplicación dejó de estar en las tiendas de Apple y Android en España el 10 de septiembre de 2026, a la espera de la sentencia.",
+    "consejo": "Si una aplicación te exige escanear la cara, pregunta si hay otra forma de identificarte. Si ya la usaste, puedes pedir que supriman tus datos y, si no responden en un mes, reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": {
+      "id": "yotidigitalid",
+      "nombre": "Yoti Digital ID",
+      "proveedor": "Yoti",
+      "descripcion": "Aplicación de identidad digital que comprueba con el rostro quién usa la cuenta."
+    },
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-06-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 950000,
+      "pagado": null,
+      "nota": "500.000 euros por el artículo 9 del RGPD, 200.000 por el artículo 7 y 250.000 por el artículo 5.1.e. Recurrida ante la Audiencia Nacional, según la empresa.",
+      "expediente": "PS/00164/2025",
+      "url": "https://www.aepd.es/documento/ps-00164-2025.pdf",
+      "estado": "recurrida"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00164/2025 (PDF)",
+        "https://www.aepd.es/documento/ps-00164-2025.pdf"
+      ],
+      [
+        "AEPD · Recurso de reposición de Yoti (PDF)",
+        "https://www.aepd.es/documento/reposicion-ps-00164-2025.pdf"
+      ],
+      [
+        "Yoti · Respuesta de la empresa a la multa (en inglés)",
+        "https://www.yoti.com/blog/thoughts-from-our-ceo-march-2026/"
+      ],
+      [
+        "Biometric Update · Yoti retira su aplicación de España (en inglés)",
+        "https://www.biometricupdate.com/202609/yoti-withdrawing-id-app-from-spain-to-avoid-undermining-biometric-security"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "makepacking",
+      "nombre": "Make Packing",
+      "sector": "Industria",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-01-15",
+    "gravedad": "Alta",
+    "resumen": "Fichaje facial impuesto a la plantilla",
+    "titulo": "El TSJ de Galicia ve vulnerados los derechos de una trabajadora por el fichaje facial",
+    "hechos": "Según la sentencia del Tribunal Superior de Justicia de Galicia, Make Packing implantó el fichaje por reconocimiento facial el 9 de marzo de 2023, sin consultar a los trabajadores ni contar con su consentimiento, y lo retiró el 20 de febrero de 2025. Una trabajadora pidió extinguir su contrato por ese sistema y por el retraso en el pago de los salarios.",
+    "afectados": "La trabajadora que demandó. El sistema se aplicó a la plantilla de la empresa; no consta la cifra.",
+    "respuesta": "El 15 de enero de 2026, el tribunal mantuvo una indemnización de 7.501 euros por vulnerar derechos fundamentales, que deben pagar Make Packing y Art & Graphic Packaging, aunque descartó que se vulnerara la intimidad. También extinguió el contrato con otra indemnización, que se debe además a los retrasos salariales. La sentencia no era firme al dictarse y no consta si se recurrió ante el Tribunal Supremo.",
+    "consejo": "Si tu empresa te obliga a fichar con la cara, pide por escrito la base legal, la evaluación de impacto y otra forma de fichar. Puedes consultar a la representación de los trabajadores y reclamar ante la AEPD o el juzgado de lo social.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "Tribunal Superior de Justicia de Galicia",
+      "tipo": "infraccion",
+      "importe": null,
+      "pagado": null,
+      "nota": "Sentencia 144/2026. Fija una indemnización de 7.501 euros por vulneración de derechos fundamentales; no es una multa. No era firme al dictarse.",
+      "expediente": "Recurso 3564/2025",
+      "url": "https://www.supercontable.com/informacion/laboral/STSJ_Galicia_144-2026.Fichar_con_reconocimiento_.html",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "SuperContable · Texto de la sentencia 144/2026 del TSJ de Galicia",
+        "https://www.supercontable.com/informacion/laboral/STSJ_Galicia_144-2026.Fichar_con_reconocimiento_.html"
+      ],
+      [
+        "El Debate · Un tribunal condena a una empresa por obligar a fichar con reconocimiento facial",
+        "https://www.eldebate.com/economia/20260219/tribunal-condena-empresa-pagar-50000-euros-obligar-fichar-reconocimiento-facial-cns_387102.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "foundever",
+      "nombre": "Foundever",
+      "sector": "Empleo",
+      "ibex35": null,
+      "gran_empresa": 1,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-07-04",
+    "gravedad": "Alta",
+    "resumen": "Algoritmo de libranzas sin explicar",
+    "titulo": "La Audiencia Nacional condena a Foundever por no informar del algoritmo de libranzas",
+    "hechos": "Según un comentario de la sentencia publicado por el BOE, Foundever usa desde 2024 una herramienta que reparte las libranzas con una fórmula matemática. El sindicato CGT pidió información sobre sus reglas y la empresa respondió que no usaba algoritmos ni inteligencia artificial. La Audiencia Nacional declaró que no informar vulneró la libertad sindical. La sentencia trata de la falta de información, no de si el reparto era injusto.",
+    "afectados": "El sindicato CGT y sus delegados en Barcelona, Madrid y Sevilla. La empresa tiene más de 3.800 trabajadores, según el BOE.",
+    "respuesta": "La sentencia 101/2025, de 4 de julio, anuló la práctica de no informar, ordenó entregar la información de inmediato y fijó una indemnización de 6.250 euros para CGT. Es firme porque la empresa no la recurrió, según el BOE.",
+    "consejo": "Si un programa reparte tus turnos o descansos, pide a tu comité de empresa o delegado sindical que solicite sus reglas por escrito. El artículo 64.4.d del Estatuto de los Trabajadores les da ese derecho.",
+    "danos": [
+      "decision"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 1,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "Audiencia Nacional",
+      "tipo": "infraccion",
+      "importe": null,
+      "pagado": null,
+      "nota": "Sentencia 101/2025. Vulneración de la libertad sindical, con una indemnización de 6.250 euros a CGT; no es una multa. Firme, según el BOE.",
+      "expediente": "Procedimiento 182/2025",
+      "url": "https://www.boe.es/biblioteca_juridica/anuarios_derecho/articulo.php?id=ANU-L-2025-00000003064",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "BOE · Revista de Jurisprudencia Laboral: no informar sobre los algoritmos vulnera la libertad sindical",
+        "https://www.boe.es/biblioteca_juridica/anuarios_derecho/articulo.php?id=ANU-L-2025-00000003064"
+      ],
+      [
+        "Confilegal · Foundever Spain, condenada por ocultar los algoritmos que deciden turnos y descansos",
+        "https://confilegal.com/20250908-foundever-spain-condenada-por-ocultar-a-los-sindicatos-el-funcionamiento-de-los-algoritmos-que-deciden-turnos-y-descansos/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "glovo",
+      "nombre": "Glovo",
+      "sector": "Empleo",
+      "ibex35": null,
+      "gran_empresa": 1,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2023-03-07",
+    "gravedad": "Media",
+    "resumen": "Turnos por puntuación, sin avisar",
+    "titulo": "La AEPD apercibe a Glovo por no informar de decisiones automatizadas a sus repartidores",
+    "hechos": "Según la AEPD, Glovo puntuaba a sus repartidores con el sistema «excellence score», que daba prioridad para reservar las franjas horarias de reparto. La Agencia considera que eran decisiones automatizadas que repercutían en su trabajo y en sus ingresos, y que Glovo no informó de ello. Según la empresa, el sistema se sustituyó por otro basado en el orden de llegada.",
+    "afectados": "Repartidores de Glovo en España. La resolución cita 7.073 activos en los 30 días previos a una de las comprobaciones, pero no dice a cuántos perjudicó la puntuación.",
+    "respuesta": "Por no informar, la AEPD dirigió a Glovo un apercibimiento. La misma resolución le impuso una multa de 550.000 euros por otro motivo: la protección y los permisos de acceso a los datos de los repartidores. La AEPD desestimó el recurso de reposición y Glovo acudió a la Audiencia Nacional, según elDiario.es. No consta sentencia.",
+    "consejo": "Si una aplicación decide tus turnos o tus ingresos, pregunta por escrito si la decisión es automatizada y con qué criterios. Puedes pedir que la revise una persona y reclamar ante la AEPD si no contestan.",
+    "danos": [
+      "decision"
+    ],
+    "sistema": {
+      "id": "excellencescore",
+      "nombre": "Excellence score",
+      "proveedor": "Glovo",
+      "descripcion": "Puntuación de los repartidores que daba prioridad para reservar franjas horarias."
+    },
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 1,
+    "revisar": "2027-06-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "apercibimiento",
+      "importe": null,
+      "pagado": null,
+      "nota": "Artículo 13 del RGPD, por no informar de las decisiones automatizadas. La multa de 550.000 euros de la misma resolución es por los artículos 25 y 32 y no se debe al algoritmo.",
+      "expediente": "PS/00209/2022",
+      "url": "https://www.aepd.es/documento/ps-00209-2022.pdf",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00209/2022 (PDF)",
+        "https://www.aepd.es/documento/ps-00209-2022.pdf"
+      ],
+      [
+        "AEPD · Recurso de reposición de Glovo (PDF)",
+        "https://www.aepd.es/documento/reposicion-ps-00209-2022.pdf"
+      ],
+      [
+        "elDiario.es · Protección de Datos multa a Glovo con 550.000 euros",
+        "https://www.eldiario.es/tecnologia/proteccion-datos-multa-glovo-550-000-euros-violar-privacidad-repartidores_1_10888906.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "plasticforte",
+      "nombre": "Plastic Forte",
+      "sector": "Industria",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2023-04-26",
+    "gravedad": "Alta",
+    "resumen": "Fichaje facial sin evaluar los riesgos",
+    "titulo": "La AEPD sanciona a la fábrica Plastic Forte por fichar con reconocimiento facial",
+    "hechos": "Según la AEPD, Albero Forte Composite, propietaria de Plastic Forte, fotografiaba la cara de sus empleados en la entrada de su fábrica de Alicante para registrar la jornada, sin haber hecho una evaluación de impacto. Un trabajador presentó la reclamación. En septiembre de 2023, un juzgado de Alicante declaró que la empresa vulneró el derecho a la intimidad y a la propia imagen de un trabajador al fichar con sus datos biométricos sin su consentimiento, según Noticias Jurídicas.",
+    "afectados": "La empresa tenía unos 470 trabajadores, según elDiario.es. No consta a cuántos se aplicó el sistema.",
+    "respuesta": "La sanción era de 20.000 euros y la empresa pagó 12.000 el 28 de febrero de 2023, tras reconocer su responsabilidad. La AEPD le exigió limitar el sistema mientras no tuviera una evaluación válida. El juzgado fijó una indemnización de 6.251 euros; la empresa anunció un recurso y no consta el resultado. En una rectificación enviada a elDiario.es, la empresa sostiene que la sentencia se refiere al fichaje, no a vigilar al trabajador, y que la AEPD no la sancionó por no informar a la plantilla.",
+    "consejo": "Si tu empresa ficha con la cara, pide la evaluación de impacto y otra forma de fichar, como una tarjeta. Puedes reclamar ante la AEPD y, si se vulneraron tus derechos, pedir una indemnización en el juzgado de lo social.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 20000,
+      "pagado": 12000,
+      "nota": "Artículo 35 del RGPD. Dos reducciones, por reconocer la responsabilidad y por pago voluntario.",
+      "expediente": "PS/00597/2022",
+      "url": "https://www.aepd.es/documento/ps-00597-2022.pdf",
+      "estado": "pagada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00597/2022 (PDF)",
+        "https://www.aepd.es/documento/ps-00597-2022.pdf"
+      ],
+      [
+        "elDiario.es · Multada una fábrica de Alicante por hacer reconocimiento facial a sus empleados",
+        "https://www.eldiario.es/tecnologia/multada-fabrica-alicante-reconocimiento-facial-empleados-avisarles_1_10152700.html"
+      ],
+      [
+        "Noticias Jurídicas · Sentencia 190/2023 del Juzgado de lo Social número 2 de Alicante",
+        "https://noticias.juridicas.com/la-sentencia-de-la-semana/sentencias/18457-condenada-una-empresa-a-pagar-6-000-euros-por-utilizar-informacio/"
+      ],
+      [
+        "elDiario.es · Información sobre la sentencia y el recurso anunciado",
+        "https://www.eldiario.es/tecnologia/sentencia-pionera-obliga-empresa-indemnizar-trabajador-vigilarlo-reconocimiento-facial-permiso_1_10542328.html"
+      ],
+      [
+        "elDiario.es · Nota de rectificación de Albero Forte Composite",
+        "https://www.eldiario.es/tecnologia/nota-rectificacion-remitida-eldiario_1_10553450.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-09-14",
+    "gravedad": "Media",
+    "resumen": "Brecha de datos atribuida a una IA",
+    "titulo": "La AEPD recibe el primer aviso de una brecha de datos atribuida a un agente de IA",
+    "hechos": "Según la AEPD, una organización le notificó un ataque que habría ejecutado un agente de IA basado en un modelo de lenguaje conocido. El agente entró en el sistema con un acceso correcto y buscó vulnerabilidades de forma autónoma. Así pudo modificar datos personales y acceder a facturas. La Agencia advierte de que la información procede de la organización afectada y está pendiente de análisis.",
+    "afectados": "Personas con datos en esa organización. La AEPD no dice cuántas son, ni nombra a la organización ni el modelo. No consta que los datos se usaran para una estafa.",
+    "respuesta": "La AEPD analiza la notificación y no ha publicado conclusiones. Precisa que el uso de un modelo no implica que este o su proveedor hayan sido atacados.",
+    "consejo": "Si una entidad te avisa de una brecha, pregunta qué datos tuyos se vieron afectados, cambia la contraseña y activa la verificación en dos pasos. Desconfía de las facturas o cambios de cuenta que no esperes y confírmalos por otro canal.",
+    "danos": [
+      "datos"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "AEPD · Primera notificación de una brecha causada por un ataque ejecutado mediante un agente de IA",
+        "https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "abierta"
+  },
+  {
+    "entidad": {
+      "id": "amazon",
+      "nombre": "Amazon",
+      "sector": "Comercio",
+      "ibex35": null,
+      "gran_empresa": 1,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-06-10",
+    "gravedad": "Media",
+    "resumen": "Algoritmo de productividad sin explicar",
+    "titulo": "Cataluña multa a Amazon por no informar del algoritmo que mide la productividad",
+    "hechos": "Según elDiario.es, la Generalitat de Cataluña multó a Amazon por no informar a la representación de los trabajadores del algoritmo que mide la productividad en su centro logístico de El Prat. El artículo 64.4 del Estatuto de los Trabajadores obliga a informar de las reglas de los algoritmos que afectan a las condiciones de trabajo. La multa es por la falta de información, no por usar el algoritmo.",
+    "afectados": "En el centro trabajan más de 2.000 personas, según elDiario.es. No consta que se haya acreditado un perjuicio a un trabajador concreto.",
+    "respuesta": "La multa es de 2.451 euros. Según Ara, la autoridad laboral rechazó el recurso de la empresa y Amazon ya ha pagado. La empresa sostiene que sus herramientas cumplen la normativa y ha recurrido a los tribunales, según elDiario.es. No consta sentencia.",
+    "consejo": "Si un programa mide tu rendimiento, pide a tu comité de empresa o delegado sindical que solicite sus reglas por escrito. Si la empresa no las da, pueden acudir a la Inspección de Trabajo.",
+    "danos": [
+      "decision"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 1,
+    "revisar": "2027-06-01",
+    "sancion": {
+      "autoridad": "Inspección de Trabajo de Cataluña",
+      "tipo": "multa",
+      "importe": 2451,
+      "pagado": null,
+      "nota": "Por no informar a la representación de los trabajadores. Pagada y recurrida en los tribunales, según elDiario.es.",
+      "expediente": null,
+      "url": null,
+      "estado": "recurrida"
+    },
+    "fuentes": [
+      [
+        "elDiario.es · Catalunya multa a Amazon por ocultar los algoritmos con los que mide la productividad",
+        "https://www.eldiario.es/catalunya/economia/catalunya-multa-amazon-ocultar-algoritmos-mide-productividad-trabajadores_1_12372417.html"
+      ],
+      [
+        "Ara · Multa a Amazon por ocultar los algoritmos que controlan a sus empleados (en inglés)",
+        "https://en.ara.cat/economy/amazon-fined-for-hiding-algorithms-that-control-employees_1_5407051.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "cartonajesbaneres",
+      "nombre": "Cartonajes Bañeres",
+      "sector": "Industria",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-01-20",
+    "gravedad": "Alta",
+    "resumen": "Fichaje facial de toda la plantilla",
+    "titulo": "La AEPD multa a Cartonajes Bañeres con 200.000 euros por el fichaje facial",
+    "hechos": "Según la AEPD, la empresa controló el horario de su plantilla con un terminal de reconocimiento facial hasta el 29 de mayo de 2023, sin haber hecho una evaluación de impacto. Un trabajador denunció que no había otra forma de fichar. En octubre de 2022, el comité de protección de datos del grupo Saica, que había comprado la empresa, recomendó sustituir el sistema de inmediato.",
+    "afectados": "Toda la plantilla, 99 empleados, según la AEPD.",
+    "respuesta": "La AEPD impuso 200.000 euros por no evaluar los riesgos del sistema. En la misma resolución impuso otros 20.000 por no atender el derecho de acceso de un trabajador, que no se deben al reconocimiento facial. La empresa alegó que instaló el sistema en 2016, cuando esa evaluación no era obligatoria, y lo sustituyó por tarjetas. No consta si recurrió ni si ha pagado.",
+    "consejo": "Si tu empresa te hace fichar con la cara, pide otra forma de fichar y una copia de tus datos. Tiene un mes para responder; si no lo hace, puedes reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "ocurrido": null,
+    "dudosa_ia": 0,
+    "revisar": "2027-06-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 200000,
+      "pagado": null,
+      "nota": "Artículo 35 del RGPD. No incluye otros 20.000 euros de la misma resolución por el derecho de acceso (artículo 15), ajenos al sistema.",
+      "expediente": "PS/00361/2023",
+      "url": "https://www.aepd.es/documento/ps-00361-2023.pdf",
+      "estado": "noconsta"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00361/2023 (PDF)",
+        "https://www.aepd.es/documento/ps-00361-2023.pdf"
+      ],
+      [
+        "elDiario.es · Multas de 220.000 euros a una empresa de Alicante por usar reconocimiento facial para fichar",
+        "https://www.eldiario.es/comunitat-valenciana/multas-220-000-euros-empresa-alicante-reconocimiento-facial-trabajadores-fichar_1_11978815.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  }
+]

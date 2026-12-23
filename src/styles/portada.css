@@ -1,0 +1,96 @@
+.manifest {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  margin: 22px auto 0;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 7px;
+  border-bottom: 1px solid;
+  padding-bottom: 2px;
+}
+.manifest .ic {
+  transition: transform 0.15s;
+}
+.manifest:hover .ic {
+  transform: translateX(3px);
+}
+.intro {
+  text-align: center;
+  padding: 22px 0 52px;
+}
+.intro .ojo {
+  display: block;
+  margin: auto;
+}
+/* La marca se dibuja una vez al llegar a la portada: primero los párpados, luego el iris y al final la pupila. */
+.intro .iris {
+  --retraso: 0.2s;
+}
+.intro .pupila {
+  --retraso: 0.5s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro .ojo path {
+    stroke-dasharray: 1;
+    animation:
+      trazar 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--retraso, 0s) backwards,
+      var(--gesto, none);
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.intro h1 {
+  font-size: clamp(72px, 8vw, 100px);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.056em;
+  margin: 4px 0 0;
+  color: #101012;
+}
+.intro h1 span {
+  display: block;
+  max-width: 420px;
+  margin: 14px auto 0;
+  color: var(--ink);
+  font: 400 21px/1.4 var(--serif);
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.todas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 56px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .intro {
+    padding: 34px 0 40px;
+  }
+  .intro .ojo {
+    width: 72px;
+    height: 76px;
+  }
+  .intro h1 {
+    /* El nombre mide 6 em: así cabe entre los márgenes de .frame en cualquier ancho. */
+    font-size: min(76px, (100vw - 40px) / 6.1);
+    margin: 7px 0 0;
+  }
+  .intro h1 span {
+    font-size: 19px;
+    max-width: 340px;
+    margin: 12px auto 0;
+  }
+  .manifest {
+    margin-top: 18px;
+  }
+}

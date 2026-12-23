@@ -1,0 +1,81 @@
+.hitos {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+  border-left: 2px solid var(--line);
+}
+.hitos li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 28px 26px;
+}
+.hitos li::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: white;
+  border: 2px solid var(--muted);
+}
+.hitos li.aplica {
+  border-color: var(--acento);
+}
+.hitos li.aplica::before {
+  background: var(--acento);
+  border-color: var(--acento);
+}
+.hitos h3 {
+  font-size: 22px;
+  margin: 2px 0 6px;
+}
+.hitos time {
+  font: 600 13px/1.4 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.hitos .estado {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  font: 600 11px/1.4 var(--sans);
+  color: var(--ink);
+}
+.hitos li.aplica .estado {
+  background: var(--ink);
+  color: white;
+}
+.hitos .fuente {
+  margin-top: 6px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--muted);
+}
+.plazos-73 {
+  list-style: none;
+  padding: 0;
+}
+.plazos-73 li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.plazos-73 strong {
+  font: 500 30px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.lectura {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border: 1px dashed #9ea2e6;
+  border-radius: 8px;
+  background: #f8f8fe;
+}
+.lectura h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}

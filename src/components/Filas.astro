@@ -1,0 +1,35 @@
+---
+import Etiquetas from './Etiquetas.astro'
+import Gravedad from './Gravedad.astro'
+import Leyenda from './Leyenda.astro'
+import Logo from './Logo.astro'
+import { cabecera, type Filtros } from '../data/filtros'
+import { fecha, slug, type Resumen } from '../data/registro'
+
+interface Props {
+  incidentes: Resumen[]
+  filtros?: Filtros
+  /** Número de logos con carga prioritaria (0 cuando el listado queda debajo del primer pantallazo). */
+  eager?: number
+}
+const { incidentes, filtros = {}, eager = 6 } = Astro.props
+---
+
+<div id="incidentes">
+  <Leyenda lista={incidentes} sprite />
+  <Fragment set:html={cabecera(filtros)} />
+  {incidentes.map((b, i) => (
+    <a class="row grid" href={'/incidente/' + slug(b) + '/'}>
+      <time datetime={b.fecha}>{fecha(b.fecha, true)}</time>
+      <strong>
+        <Logo id={b.entidad} nombre={b.nombre} dano={b.danos[0]} size={28} loading={i < eager ? 'eager' : 'lazy'} fetchpriority="low" />
+        <span class="nombre">
+          {b.nombre}{' '}
+          <Etiquetas entidad={b} porConfirmar={!!b.revisar} prueba={b.tipo === 'prueba'} dudosa={!!b.dudosa_ia} iconos sprite />
+        </span>
+      </strong>
+      <span class="data">{b.resumen}</span>
+      <Gravedad nivel={b.gravedad} />
+    </a>
+  ))}
+</div>

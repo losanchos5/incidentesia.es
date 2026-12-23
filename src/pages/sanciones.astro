@@ -1,0 +1,180 @@
+---
+import { incidentes } from 'virtual:registro-estatico'
+import Layout from '../components/Layout.astro'
+import '../styles/cifras.css'
+import '../styles/registros.css'
+import Externo from '../components/Externo.astro'
+import Fila from '../components/Fila.astro'
+import Icon from '../components/Icon.astro'
+import { euros, numero } from '../data/formato'
+import { esEuropea, estados, fecha, totalesMultas } from '../data/registro'
+
+export const prerender = true
+
+const autoridades: Record<string, string> = {
+  AEPD: 'Agencia Española de Protección de Datos',
+  APDCAT: 'Autoridad Catalana de Protección de Datos',
+  CTPDA: 'Consejo de Transparencia y Protección de Datos de Andalucía',
+  AVPD: 'Autoridad Vasca de Protección de Datos',
+  CNMC: 'Comisión Nacional de los Mercados y la Competencia',
+  AESIA: 'Agencia Española de Supervisión de la Inteligencia Artificial',
+}
+// «Resolución» solo si la URL es el propio documento; las notas de prensa no llevan expediente.
+const rotulo = (url: string, expediente?: string | null) => {
+  const { hostname, pathname } = new URL(url)
+  const en = (dominio: string) => hostname === dominio || hostname.endsWith('.' + dominio)
+  if ((en('aepd.es') && pathname.startsWith('/documento')) || en('boe.es') || (en('poderjudicial.es') && pathname.startsWith('/search')))
+    return 'Resolución' + (expediente ? ' ' + expediente : '')
+  return en('poderjudicial.es') || en('tribunalconstitucional.es') ? 'Nota de prensa' : 'Fuente'
+}
+const multa = (n: number) => (n === 1 ? 'multa' : 'multas')
+const casos = incidentes.flatMap((b) => {
+  if (!b.sancion) return []
+  const { sancion: s } = b
+  const enlace = s.url && { url: s.url, texto: rotulo(s.url, s.expediente) }
+  return [{ ...b, s, enlace }]
+})
+const multas = casos
+  .filter(({ s }) => s.tipo === 'multa')
+  .sort((a, b) => b.s.importe! - a.s.importe!)
+const totales = totalesMultas(multas.map(({ s }) => s))
+const europeas = multas.filter(({ s }) => esEuropea(s)).length
+const otras = casos.filter(({ s }) => s.tipo !== 'multa')
+const resultados = {
+  infraccion: 'Infracción declarada',
+  apercibimiento: 'Apercibimiento',
+  resolucion: 'Procedimiento resuelto',
+  cautelar: 'Medida cautelar, provisional',
+} as const
+// En la cifra grande, desde 100.000 €, los millones con un decimal; el importe exacto va debajo.
+const compacto = (n: number) => (n >= 1e5 ? numero(Math.round(n / 1e5) / 10) + ' M€' : euros(n))
+---
+
+<Layout
+  title="Multas y resoluciones por incidentes de IA"
+  description={`Las multas del registro: importe, estado y enlace a la resolución si está publicada. También medidas cautelares y apercibimientos, que no son multas.`}
+>
+  <div class="cifras registros">
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <h1>Multas y resoluciones</h1>
+    <p class="entradilla">
+      Qué importe fijaron las autoridades y los tribunales, qué había pasado y enlace a la resolución cuando está publicada.
+      Solo están los casos que recoge el registro, y solo cuando una fuente documenta la sanción.
+    </p>
+    <dl class="claves">
+      <div>
+        <dt>
+          importe fijado en multas
+          <small>
+            {euros(totales.importe)} en <b>{totales.n}</b> {multa(totales.n)}, antes de las reducciones
+          </small>
+        </dt>
+        <dd>{compacto(totales.importe)}</dd>
+      </div>
+      <div>
+        <dt>
+          importe fijado en multas pagadas o confirmadas por un tribunal
+          <small>
+            {euros(totales.firmes.importe)} en <b>{totales.firmes.n}</b> {multa(totales.firmes.n)}
+          </small>
+        </dt>
+        <dd>{compacto(totales.firmes.importe)}</dd>
+      </div>
+      <div>
+        <dt>
+          importe fijado en multas recurridas, suspendidas o con recurso anunciado
+          <small>
+            {euros(totales.discutidas.importe)} en <b>{totales.discutidas.n}</b> {multa(totales.discutidas.n)}
+          </small>
+        </dt>
+        <dd>{compacto(totales.discutidas.importe)}</dd>
+      </div>
+      <div>
+        <dt>
+          importe fijado en multas sin constancia de pago ni de recurso
+          <small>
+            {euros(totales.sinConstancia.importe)} en <b>{totales.sinConstancia.n}</b> {multa(totales.sinConstancia.n)}
+          </small>
+        </dt>
+        <dd>{compacto(totales.sinConstancia.importe)}</dd>
+      </div>
+    </dl>
+
+    <section aria-labelledby="multas">
+      <h2 id="multas">De mayor a menor</h2>
+      <p class="aclaracion">
+        En las multas de protección de datos, la ley rebaja al menos un 20 % por pagar antes de la
+        resolución y otro 20 % por reconocer la responsabilidad. Muchas admiten recurso, así que el importe
+        puede haber cambiado después.
+      </p>
+      {europeas > 0 && (
+        <p class="aclaracion">
+          {europeas === 1 ? 'La multa de la Comisión Europea sanciona' : 'Las multas de la Comisión Europea sancionan'} hechos de toda la Unión Europea:
+          {europeas === 1 ? ' figura' : ' figuran'} en la lista, pero no {europeas === 1 ? 'suma' : 'suman'} en las cifras de arriba ni en el número de multas.
+        </p>
+      )}
+      <ol class="filas">
+        {multas.map(({ s, enlace, ...b }) => (
+          <Fila incidente={b}>
+            {s.nota && <p class="matiz">{s.nota}</p>}
+            <p class="pie">
+              {autoridades[s.autoridad] ? <abbr title={autoridades[s.autoridad]}>{s.autoridad}</abbr> : s.autoridad} · Publicado el {fecha(b.fecha, true)}
+              {enlace && (
+                <>
+                  {' '}
+                  · <Externo href={enlace.url}>{enlace.texto}</Externo>
+                </>
+              )}
+            </p>
+            <Fragment slot="valor">
+              <strong>{euros(s.importe!)}</strong>
+              <span>{estados[s.estado!]}</span>
+              {s.pagado && (
+                <>
+                  <br />
+                  <span>Pagó {euros(s.pagado)}</span>
+                </>
+              )}
+            </Fragment>
+          </Fila>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="sin-multa">
+      <h2 id="sin-multa">Medidas cautelares y apercibimientos</h2>
+      <p class="aclaracion">
+        No son multas. Una medida cautelar es provisional: se adopta mientras dura el procedimiento y puede
+        cambiar con la resolución final. También entran aquí las resoluciones de tribunales que no fijan
+        una multa.
+      </p>
+      <ol class="filas">
+        {otras.map(({ s, enlace, ...b }) => (
+          <Fila incidente={b}>
+            {s.nota && <p class="matiz">{s.nota}</p>}
+            <p class="pie">
+              {autoridades[s.autoridad] ? <abbr title={autoridades[s.autoridad]}>{s.autoridad}</abbr> : s.autoridad} · Publicado el {fecha(b.fecha, true)}
+              {enlace && (
+                <>
+                  {' '}
+                  · <Externo href={enlace.url}>{enlace.texto}</Externo>
+                </>
+              )}
+            </p>
+            <span slot="valor">{resultados[s.tipo as keyof typeof resultados]}</span>
+          </Fila>
+        ))}
+      </ol>
+    </section>
+    <p class="note">
+      El titular de cada caso es el de su ficha, no el fundamento jurídico de la sanción, que figura en la
+      resolución. Reducciones:{' '}
+      <Externo href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a85">
+        artículo 85 de la Ley 39/2015
+      </Externo>.
+    </p>
+  </div>
+</Layout>

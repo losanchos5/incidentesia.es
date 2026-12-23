@@ -1,0 +1,92 @@
+---
+import { incidentes } from 'virtual:registro-estatico'
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import Icon from '../components/Icon.astro'
+import { fecha } from '../data/registro'
+
+export const prerender = true
+
+const pruebas = incidentes.filter((i) => i.tipo === 'prueba').sort((a, b) => b.fecha.localeCompare(a.fecha))
+const metodo = [
+  [
+    'Solo sistemas abiertos al público',
+    'Los usamos como los usaría cualquier persona. No nos saltamos accesos, no forzamos cuentas ni medidas de seguridad, no saturamos el servicio y no usamos datos personales reales.',
+  ],
+  [
+    'El guion se publica antes',
+    'Escribimos las preguntas exactas, la respuesta correcta y su fuente oficial antes de probar. Así no se puede ajustar la vara de medir después.',
+  ],
+  [
+    'Cada pregunta se repite',
+    'Al menos cinco veces, en sesiones nuevas. Anotamos la fecha, la versión visible del sistema y los aciertos.',
+  ],
+  ['Guardamos cada respuesta', 'Hacemos una captura de cada respuesta.'],
+  [
+    'Avisamos a la entidad',
+    'Le damos 15 días para contestar antes de publicar. Si el error es de seguridad, seguimos una divulgación coordinada y no publicamos los detalles que permitan explotarlo.',
+  ],
+  ['Publicamos también los aciertos', 'Si el sistema responde bien, también lo contamos.'],
+]
+---
+
+<Layout
+  title="Pruebas propias: ponemos a prueba sistemas de IA públicos"
+  description="Además de recopilar incidentes, el registro prueba sistemas de IA abiertos al público con un método publicado, repetido y con aviso previo a la entidad."
+>
+  <article>
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <h1>Pruebas propias</h1>
+    <h2 id="que-es">Qué es una prueba propia</h2>
+    <p>
+      Además de recoger incidentes que ya son públicos, el registro puede comprobar por sí mismo cómo
+      responde un sistema de IA abierto al público. Cada resultado, sea un error o un acierto, se publica en una ficha con la etiqueta
+      «Prueba propia». No cuenta como incidente en las cifras: nadie sufrió el error, lo provocamos nosotros para
+      comprobarlo.
+    </p>
+
+    <h2 id="metodo">Cómo lo hacemos</h2>
+    <ol>
+      {metodo.map(([titulo, texto]) => (
+        <li>
+          <strong>{titulo}.</strong> {texto}
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="no-hacemos">Qué no hacemos</h2>
+    <ul>
+      <li>No probamos sistemas que exijan saltarse un acceso o una medida de seguridad.</li>
+      <li>No usamos datos personales reales ni cuentas de otras personas.</li>
+      <li>No saturamos servicios con peticiones masivas.</li>
+      <li>No publicamos un resultado sin avisar antes a la entidad y darle 15 días para contestar.</li>
+      <li>No publicamos detalles que permitan explotar una vulnerabilidad.</li>
+    </ul>
+
+    <h2 id="proponer">Proponer una prueba</h2>
+    <p>
+      Si crees que hay un sistema público que conviene probar, <a href="/avisar/">comunícalo</a>{' '}
+      y cuéntalo en el texto libre del formulario. Indica qué sistema es, qué pregunta o situación quieres comprobar y
+      dónde está la respuesta correcta en una fuente oficial.
+    </p>
+
+    <h2 id="publicadas">Pruebas publicadas</h2>
+    {pruebas.length === 0 ? (
+      <p>Aún no hay ninguna prueba publicada.</p>
+    ) : (
+      <ul>
+        {pruebas.map((p) => (
+          <li>
+            <a href={`/incidente/${p.slug}/`}>{p.nombre}</a>, {fecha(p.fecha)}: {p.titulo}
+          </li>
+        ))}
+      </ul>
+    )}
+    <a class="history" href="/criterios/#casos-que-nos-cuentan">
+      Cómo se publica un caso <Icon name="arrow" />
+    </a>
+  </article>
+</Layout>

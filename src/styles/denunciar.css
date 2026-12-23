@@ -1,0 +1,154 @@
+/* Casos del artículo 50, escrito para la autoridad y tabla de autoridades. */
+.caso {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.caso + p {
+  margin-top: 24px;
+}
+.caso h4 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.caso .art {
+  display: inline-block;
+  font: 600 13px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.caso dl {
+  margin: 0;
+  font: 400 16px/1.55 var(--sans);
+  letter-spacing: -0.015em;
+}
+.caso dt {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.caso dd {
+  margin: 2px 0 0;
+}
+.escrito {
+  margin-top: 20px;
+  padding: 28px;
+  border-radius: 12px;
+  background: #f6f6f5;
+  font: 400 15px/1.55 var(--sans);
+  letter-spacing: -0.015em;
+}
+.escrito h3 {
+  margin: 28px 0 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 21px;
+}
+.escrito .nota,
+.escrito small {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.campo {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+#formulario > .campo:first-child {
+  margin-top: 0;
+}
+.campo label {
+  font-weight: 600;
+}
+.campo :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.campo.marca {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 4px 12px;
+}
+.campo.marca input {
+  width: 22px;
+  height: 22px;
+  margin: 10px 0 0;
+}
+.campo.marca label {
+  font-weight: 400;
+  padding: 8px 0;
+}
+.fila-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.escrito pre {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.escrito #via-oficina p {
+  margin-top: 16px;
+}
+.autoridades {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  font: 400 15px/1.5 var(--sans);
+  letter-spacing: -0.015em;
+}
+.autoridades :is(th, td) {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.autoridades thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .escrito {
+    padding: 20px;
+  }
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+  .autoridades thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .autoridades :is(table, tbody, tr, td) {
+    display: block;
+  }
+  .autoridades tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .autoridades td {
+    padding: 4px 0;
+    border: 0;
+  }
+  .autoridades td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+}

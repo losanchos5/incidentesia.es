@@ -1,0 +1,76 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/registro.css'
+import '../styles/portada.css'
+import '../styles/etiquetas-iconos.css'
+import Ayuda from '../components/Ayuda.astro'
+import AyudaGravedad from '../components/AyudaGravedad.astro'
+import Buscador from '../components/Buscador.astro'
+import Contexto from '../components/Contexto.astro'
+import Filas from '../components/Filas.astro'
+import Graves from '../components/Graves.astro'
+import Icon from '../components/Icon.astro'
+import Marca from '../components/Marca.astro'
+import * as datos from '../data/consultas'
+import { partesNombre } from '../data/sitio'
+import { grupoPortada } from '../data/filtros'
+import { conteos, slug } from '../data/registro'
+
+export const prerender = false
+
+const [antes, ia, despues] = partesNombre
+
+// La portada abre en los casos con entidad: ordenar conserva la pestaña.
+const filtros = { grupo: grupoPortada }
+
+const [{ incidentes, revision }, todos, ultimas, graves, anios, sectores, cifras] = await Promise.all([
+  datos.totales(),
+  datos.filtrar({}),
+  datos.ultimas(10, grupoPortada),
+  datos.masGraves(),
+  datos.anios(),
+  datos.sectores(),
+  datos.estadisticas(),
+])
+---
+
+<Layout
+  title="Registro de incidentes de IA en España"
+  description={`Consulta ${incidentes} incidentes de inteligencia artificial documentados en España. Busca por entidad, año, daño o gravedad y revisa a quién afectaron y las fuentes.`}
+  items={ultimas.map((b) => '/incidente/' + slug(b) + '/')}
+  {revision}
+  transiciones
+  sprite
+>
+  <section class="intro">
+    <Marca id="marca-g" />
+    <h1>
+      {antes}<b class="ia">{ia}</b>{despues}{' '}
+      <span>Registro público de incidentes de inteligencia artificial en&nbsp;España</span>
+    </h1>
+    <a class="manifest" href="/manifiesto/">
+      Leer el manifiesto <Icon name="arrow" size={17} />
+    </a>
+  </section>
+  <Graves incidentes={graves} />
+  <section aria-label="Últimos incidentes" id="registro">
+    <Buscador vista="incidentes" {anios} {sectores} {filtros} conteos={conteos(todos)} />
+    <div id="resultados">
+      <Filas incidentes={ultimas} {filtros} eager={0} />
+    </div>
+    <AyudaGravedad />
+    <a class="todas" href="/incidentes/">
+      Ver los {incidentes} incidentes <Icon name="arrow" size={17} />
+    </a>
+    <p class="sr" aria-live="polite" id="total"></p>
+    <p class="note">
+      Estos son los casos que tenemos documentados. No podemos garantizar que sean todos los que existen.
+      La fecha corresponde a la publicación o la resolución citada.{' '}
+      <a href="/criterios/">Cómo seleccionamos los casos</a> ·{' '}
+      <a href="/criterios/#etiquetas">Qué significan los iconos</a>
+    </p>
+  </section>
+  <Ayuda />
+  <Contexto {cifras} />
+  <script src="../buscador-portada.ts"></script>
+</Layout>

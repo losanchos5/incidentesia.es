@@ -1,0 +1,71 @@
+---
+import { incidentes } from 'virtual:registro-estatico'
+import Layout from '../../components/Layout.astro'
+import '../../styles/articulo.css'
+import '../../styles/ayuda.css'
+import Externo from '../../components/Externo.astro'
+import Icon from '../../components/Icon.astro'
+import { danos, danosConGuia } from '../../data/guias'
+
+export const prerender = true
+
+const casos = (dano: (typeof danos)[number]) =>
+  incidentes.filter((b) => b.tipo === 'incidente' && b.danos.includes(dano)).length
+---
+
+<Layout
+  title="Guías para personas afectadas por un incidente de IA"
+  description="Guías según lo que ha ocurrido: salud, imagen o voz falsas, discriminación, decisión automatizada, vigilancia, datos, estafa o información inventada."
+>
+  <article>
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <h1>Guías para personas afectadas por un incidente de IA</h1>
+    <p>
+      Los pasos dependen del tipo de incidente. Elige el caso y sigue los pasos por orden: los primeros
+      son los más urgentes.
+    </p>
+    <ul class="lista-guias">
+      {danos.map((d) => (
+        <li>
+          <a href={danosConGuia[d].ruta}>
+            <strong>{danosConGuia[d].nombre}</strong>
+            <span>
+              {casos(d)
+                ? `Aparece en ${casos(d)} ${casos(d) === 1 ? 'incidente' : 'incidentes'} del registro`
+                : 'Sin incidentes en el registro'}
+            </span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h2>En cualquier caso</h2>
+    <ul>
+      <li>
+        <strong>Guarda las pruebas.</strong> Una captura con la fecha, la dirección web y el nombre del
+        servicio vale más que un recuerdo.
+      </li>
+      <li>
+        <strong>Escribe a la entidad.</strong> Pídele por escrito una explicación y que conserve los
+        registros. Guarda su respuesta, aunque sea una negativa.
+      </li>
+      <li>
+        <strong>Si hay un daño grave, acude a las autoridades.</strong> Cada guía indica la que
+        corresponde.
+      </li>
+      <li>
+        <strong>Pide ayuda.</strong> Llama al <a href="tel:017">017</a>, la{' '}
+        <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">
+          línea gratuita de INCIBE
+        </Externo>.
+      </li>
+    </ul>
+    <a class="history" href="/avisar/">
+      Comunicar un incidente al registro <Icon name="arrow" />
+    </a>
+  </article>
+</Layout>
+<script src="../../ficha.ts"></script>

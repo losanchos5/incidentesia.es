@@ -1,0 +1,131 @@
+---
+import { incidentes, entidades } from 'virtual:registro-estatico'
+import Layout from '../../components/Layout.astro'
+import '../../styles/articulo.css'
+import '../../styles/ayuda.css'
+import Etiquetas from '../../components/Etiquetas.astro'
+import Gravedad from '../../components/Gravedad.astro'
+import Icon from '../../components/Icon.astro'
+import Logo from '../../components/Logo.astro'
+import Mia from '../../components/Mia.astro'
+import Pregunta from '../../components/Pregunta.astro'
+import { claveSector, ruta } from '../../data/filtros'
+import { esGenerica, esPrueba, ofreceCarta, rotuloRespaldo, slug, fecha } from '../../data/registro'
+import { descripcionEntidad, porGravedad, resumirHistorial, tituloEntidad } from '../../data/textos'
+
+export const prerender = true
+
+export function getStaticPaths() {
+  const porEntidad = Map.groupBy(incidentes, (b) => b.entidad)
+  const porSector = Map.groupBy(incidentes, (b) => b.sector)
+  return entidades
+    .filter((e) => porEntidad.has(e.id))
+    .map((e) => {
+      const casos = porEntidad.get(e.id)!
+      const ref = casos[0].fechaMs
+      const casosSector = (porSector.get(e.sector) ?? []).toSorted(
+        (a, b) => Math.abs(a.fechaMs - ref) - Math.abs(b.fechaMs - ref) || (a.entidad < b.entidad ? -1 : 1),
+      )
+      return {
+        params: { id: e.id },
+        props: { entidad: { ...e, casos, casosSector } },
+      }
+    })
+}
+
+const { entidad } = Astro.props
+const { id, nombre, sector, privacidad, casos, casosSector } = entidad
+const generica = esGenerica(id)
+const [{ fecha: ultima, gravedad }] = casos
+const anio = ultima.slice(0, 4)
+// Ni las entidades genéricas ni las pruebas propias cuentan como casos del sector.
+const delSector = casosSector.filter((c) => !esGenerica(c.entidad) && !esPrueba(c))
+const otras = new Set(delSector.map((c) => c.entidad))
+const cercanos: typeof casosSector = []
+for (const c of delSector) {
+  if (c.entidad !== id && cercanos.length < 5 && !cercanos.some((o) => o.entidad === c.entidad)) cercanos.push(c)
+}
+const resumen = resumirHistorial(nombre, casos, generica)
+let modificada = ''
+for (const c of casos) if (c.revision > modificada) modificada = c.revision
+---
+
+<Layout
+  title={tituloEntidad(nombre, generica)}
+  items={casos.map((c) => '/incidente/' + slug(c) + '/')}
+  company={nombre}
+  {generica}
+  modified={modificada}
+  description={descripcionEntidad(nombre, casos, resumen)}
+>
+  <article>
+    <a class="back" href="/entidades/">
+      <Icon name="back" />
+      Todas las entidades
+    </a>
+    <div class="meta">
+      <Logo {id} {nombre} dano={casos[0].danos[0]} size={40} />
+      <a class="sector" href={ruta('incidentes', { sector: claveSector(sector) })}>
+        {sector}
+      </a>
+      <Etiquetas {entidad} enlaces />
+    </div>
+    <h1>{generica ? nombre : `Historial de incidentes · ${nombre}`}</h1>
+    {generica && (
+      <p>
+        Esta página agrupa casos en los que no hay una entidad identificada. No señala a ninguna entidad
+        concreta.
+      </p>
+    )}
+    <p>{resumen}</p>
+    {!generica && <Mia {id} />}
+    {casos.map((c) => (
+      <a class="case" href={'/incidente/' + slug(c) + '/'}>
+        <div class="meta">
+          {generica && c.danos[0] && <Logo {id} {nombre} dano={c.danos[0]} size={24} />}
+          <span>
+            Publicado el <time datetime={c.fecha}>{fecha(c.fecha)}</time>
+          </span>
+          <Gravedad nivel={c.gravedad} />
+          <span>Respaldo: {rotuloRespaldo(c.respaldo, c.sancion)}</span>
+          <Etiquetas porConfirmar={!!c.revisar} prueba={esPrueba(c)} dudosa={!!c.dudosa_ia} />
+        </div>
+        <h2>{c.titulo}</h2>
+        <p>{c.resumen}</p>
+        <p>{c.respuesta}</p>
+        <span class="action">
+          Ver ficha y fuentes <Icon name="arrow" />
+        </span>
+      </a>
+    ))}
+    {ofreceCarta(id) && <Pregunta {nombre} {privacidad} publica={entidad.publica} />}
+    {cercanos.length > 0 && (
+      <section aria-labelledby="sector">
+        <h2 id="sector">{sector} en el registro</h2>
+        <p>
+          En esta categoría hay {delSector.length} {delSector.length === 1 ? 'caso documentado' : 'casos documentados'} de{' '}
+          {otras.size} {otras.size === 1 ? 'entidad' : 'entidades'}: {porGravedad(delSector)}.{' '}
+          {cercanos.length === 1
+            ? 'Este es el caso de otra entidad más cercano en el tiempo:'
+            : 'Estos son los casos de otras entidades más cercanos en el tiempo:'}
+        </p>
+        <ul>
+          {cercanos.map((c) => (
+            <li>
+              <a href={`/entidad/${c.entidad}/`}>{c.nombre}</a> · {fecha(c.fecha)} · {c.resumen}
+            </li>
+          ))}
+        </ul>
+        <p>
+          Consulta también las <a href={ruta('entidades', { anio })}>entidades con incidentes de {anio}</a> y
+          las <a href={ruta('entidades', { gravedad })}>entidades con incidentes de gravedad {gravedad.toLowerCase()}</a>.
+        </p>
+      </section>
+    )}
+    <p class="note">
+      Este historial recoge los casos que hemos podido documentar. La existencia de varios incidentes por
+      sí sola no acredita una infracción.
+    </p>
+  </article>
+</Layout>
+<script src="../../ficha.ts"></script>

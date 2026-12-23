@@ -1,0 +1,495 @@
+[
+  {
+    "entidad": {
+      "id": "abogacia",
+      "nombre": "Abogacía",
+      "sector": "Justicia",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-02-13",
+    "gravedad": "Media",
+    "resumen": "48 citas falsas en un recurso de apelación",
+    "titulo": "El TSJ de Canarias multa con 420 euros a un abogado por 48 citas falsas de una IA",
+    "hechos": "Según el CGPJ, la Sala de lo Penal del TSJ de Canarias comprobó que 48 de las 52 citas de un recurso de apelación eran inexistentes o erróneas. El abogado usó una herramienta de IA generalista, según la prensa. El tribunal señaló que no hubo revisión ni verificación de las citas. El auto es del 10 de febrero de 2026.",
+    "afectados": "El tribunal, que tuvo que contrastar las citas, y el cliente del abogado, cuyo recurso se apoyaba en ellas.",
+    "respuesta": "El TSJ de Canarias impuso una multa de 420 euros, que fijó como la mitad del coste de una herramienta de IA jurídica. Dio traslado al Colegio de Abogados, según el CGPJ.",
+    "consejo": "Comprueba en CENDOJ que cada resolución citada existe y dice lo que se le atribuye antes de presentar un escrito.",
+    "danos": [
+      "invento"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "general",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "TSJ de Canarias",
+      "tipo": "multa",
+      "importe": 420,
+      "pagado": null,
+      "nota": "Auto de la Sala de lo Penal de 10 de febrero de 2026.",
+      "expediente": null,
+      "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA",
+      "estado": "noconsta"
+    },
+    "fuentes": [
+      [
+        "CGPJ · El TSJ de Canarias multa a un abogado por citar hasta 48 sentencias falsas sugeridas por IA",
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-TSJ-de-Canarias-multa-a-un-abogado-por-citar-hasta-48-sentencias-falsas-sugeridas-por-IA"
+      ],
+      [
+        "El Español · Multa de 420 euros a un abogado por citar 48 sentencias falsas",
+        "https://www.elespanol.com/espana/tribunales/20260213/multa-euros-abogado-citar-escrito-sentencias-falsas-generadas-inteligencia-artificial/1003744129079_0.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "abogacia",
+      "nombre": "Abogacía",
+      "sector": "Justicia",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-07-15",
+    "gravedad": "Media",
+    "resumen": "24 citas inexistentes o ajenas al caso",
+    "titulo": "El TSJ de Galicia multa a un abogado por 24 citas inexistentes o ajenas al caso",
+    "hechos": "Según Confilegal, la Sala de lo Social del TSJ de Galicia detectó 24 referencias jurisprudenciales inexistentes o ajenas al caso en un recurso de suplicación, y abrió una pieza separada por mala fe procesal. La sentencia es del 26 de mayo de 2026. Según Galiciapress, el tribunal multó después al abogado con 1.800 euros. La prensa recoge que la Sala atribuye el escrito a IA generativa sin verificación.",
+    "afectados": "El tribunal, que tuvo que revisar las citas, y el cliente del abogado, que reclamaba una enfermedad profesional.",
+    "respuesta": "El TSJ de Galicia impuso la multa y acordó dar traslado al Colegio de Abogados de A Coruña, según el CGPJ. La prensa añade que informó a la Fiscalía. La fecha exacta de la resolución de la multa no consta en las fuentes. No consta si el abogado recurrió.",
+    "consejo": "Quien use IA para redactar escritos debe verificar cada cita en bases públicas. Un error de este tipo puede acabar en multa y en un expediente disciplinario.",
+    "danos": [
+      "invento"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "general",
+    "dudosa_ia": 0,
+    "revisar": "2027-01-15",
+    "sancion": {
+      "autoridad": "TSJ de Galicia",
+      "tipo": "multa",
+      "importe": 1800,
+      "pagado": null,
+      "nota": "Sala de lo Social; sentencia 2408/2026 de 26 de mayo en el recurso de suplicación 5472/2025.",
+      "expediente": null,
+      "url": null,
+      "estado": "noconsta"
+    },
+    "fuentes": [
+      [
+        "CGPJ · El TSXG multa a un abogado con 1.800 euros por el uso sin verificar de IA en un recurso",
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunales-Superiores-de-Justicia/TSJ-Galicia/Noticias-Judiciales-TSJ-Galicia/El-TSXG-multa-a-un-abogado-con-1-800-euros-por-el-uso-sin-verificar-de-IA-en-un-recurso"
+      ],
+      [
+        "Confilegal · El TSXG abre expediente a un abogado por 24 sentencias inventadas por una IA",
+        "https://confilegal.com/20260608-tsj-galicia-citas-falsas-ia-recurso-enfermedad-profesional-cancer-pulmonar/"
+      ],
+      [
+        "Galiciapress · El TSXG multa con 1.800 euros a un abogado gallego",
+        "https://www.galiciapress.es/articulo/movimientos/2026-07-15/5954388-tsxg-multa-1800-euros-abogado-gallego-recurso-lleno-sentencias-inventadas-ia"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "aena",
+      "nombre": "Aena",
+      "sector": "Transporte",
+      "ibex35": "Aena",
+      "gran_empresa": 1,
+      "publica": "empresa",
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-11-25",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial sin evaluación",
+    "titulo": "La AEPD multa a Aena con 10 millones por un sistema de reconocimiento facial",
+    "hechos": "Según la AEPD, Aena implantó un sistema de identificación biométrica para controlar el acceso de pasajeros en aeropuertos sin una evaluación de impacto válida. Según elDiario.es, la Agencia estima que se almacenaron datos biométricos de más de 62.000 pasajeros de forma centralizada. La resolución cita el artículo 35 del RGPD.",
+    "afectados": "Más de 62.000 pasajeros, según elDiario.es.",
+    "respuesta": "La AEPD impuso una multa de 10.043.002 euros y confirmó la suspensión temporal de todo tratamiento de datos biométricos hasta que Aena haga una evaluación de impacto. Aena anunció que recurrirá, según elDiario.es.",
+    "consejo": "Si pasaste por estos controles, puedes ejercer tus derechos de acceso y supresión ante Aena y consultar su política de privacidad.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 10043002,
+      "pagado": null,
+      "nota": "Recurrible; Aena anunció que recurrirá.",
+      "expediente": "PS/00431/2024",
+      "url": "https://www.aepd.es/documento/ps-00431-2024.pdf",
+      "estado": "anunciada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00431/2024",
+        "https://www.aepd.es/documento/ps-00431-2024.pdf"
+      ],
+      [
+        "elDiario.es · Multa de 10 millones a Aena por hacer reconocimiento facial a los pasajeros",
+        "https://www.eldiario.es/tecnologia/multa-10-millones-aena-reconocimiento-facial-pasajeros-justificar-necesidad_1_12796042.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "mercadona",
+      "nombre": "Mercadona",
+      "sector": "Comercio",
+      "ibex35": null,
+      "gran_empresa": 1,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2021-07-22",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial en 48 tiendas",
+    "titulo": "La AEPD sanciona a Mercadona por usar reconocimiento facial en sus tiendas",
+    "hechos": "Según la AEPD, Mercadona usó un sistema de reconocimiento facial en sus tiendas para detectar a personas con prohibición de acceso. Según elDiario.es, el piloto se probó en 48 de sus 1.640 tiendas. Mercadona sostuvo que había autorización judicial y que descartaba los datos del resto de clientes. La AEPD le prohibió el tratamiento y le atribuyó infracciones de los artículos 5.1.c, 6, 9, 12, 13, 25.1 y 35 del RGPD.",
+    "afectados": "Clientes de las 48 tiendas del piloto. La fuente no da la cifra de personas.",
+    "respuesta": "Mercadona pagó 2,5 millones de euros con la reducción por pronto pago, según elDiario.es, y el procedimiento terminó. La AEPD prohibió todo tratamiento de reconocimiento facial en sus establecimientos.",
+    "consejo": "Si crees que una tienda trata tu imagen con reconocimiento facial, puedes pedir información al responsable y reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "alto",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 3150000,
+      "pagado": 2520000,
+      "nota": "Reducida un 20 % por pronto pago.",
+      "expediente": "PS/00120/2021",
+      "url": "https://www.aepd.es/documento/ps-00120-2021.pdf",
+      "estado": "pagada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00120/2021",
+        "https://www.aepd.es/documento/ps-00120-2021.pdf"
+      ],
+      [
+        "elDiario.es · Mercadona paga una multa de 2,5 millones por su reconocimiento facial",
+        "https://www.eldiario.es/tecnologia/mercadona-paga-multa-2-5-millones-proteccion-datos-sistema-reconocimiento-facial_1_8161764.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "worldcoin",
+      "nombre": "Worldcoin (Tools for Humanity)",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2024-03-11",
+    "gravedad": "Alta",
+    "resumen": "Escaneo de iris de unos 400.000 usuarios",
+    "titulo": "La Audiencia Nacional mantuvo la suspensión de Worldcoin por escanear el iris en España",
+    "hechos": "La AEPD ordenó a Tools for Humanity suspender de forma cautelar la recogida de datos de iris, ojos y rostro a cambio de criptomonedas, durante tres meses desde el 6 de marzo de 2024, según Protección Data. Según la prensa, había cerca de 400.000 usuarios y 13 denuncias. El 11 de marzo, la Audiencia Nacional rechazó suspender esa medida, según el CGPJ, al ponderar la protección de datos frente al interés económico de la empresa.",
+    "afectados": "Cerca de 400.000 usuarios en España, incluidos menores según la AEPD.",
+    "respuesta": "La AEPD ordenó cesar el tratamiento y bloquear los datos en 72 horas. En marzo de 2024 la Audiencia Nacional se negó a suspender la medida, que duraba tres meses. El 30 de junio de 2026 desestimó el recurso de la empresa y confirmó que la medida era legal (sentencia 304/2026), según Baylos y Protección Data. El 19 de diciembre de 2024, la autoridad de protección de datos de Baviera ordenó a la empresa facilitar la supresión de los datos y borrar algunos ya recogidos; la empresa le comunicó que recurriría y no consta sentencia. El 16 de febrero de 2026, la AEPD informó de que había advertido a la empresa ante su plan de volver a España, y esta aplazó su regreso.",
+    "consejo": "Si escaneaste tu iris, puedes pedir a la empresa la supresión de tus datos y reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "cautelar",
+      "importe": null,
+      "pagado": null,
+      "nota": "Medida cautelar del artículo 66 del RGPD, de tres meses. La Audiencia Nacional la confirmó en su sentencia 304/2026, de 30 de junio.",
+      "expediente": "ECLI:ES:AN:2026:2957",
+      "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Audiencia-Nacional/Oficina-de-Comunicacion/Notas-de-prensa/La-Audiencia-Nacional-avala-el-cese-cautelar-de-la-recopilacion-de-datos-a-traves-del-iris-de-Worldcoin-acordado-por-la-Agencia-de-Proteccion-de-datos",
+      "estado": null
+    },
+    "fuentes": [
+      [
+        "CGPJ · La Audiencia Nacional avala el cese cautelar de la recopilación de datos del iris de Worldcoin",
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Audiencia-Nacional/Oficina-de-Comunicacion/Notas-de-prensa/La-Audiencia-Nacional-avala-el-cese-cautelar-de-la-recopilacion-de-datos-a-traves-del-iris-de-Worldcoin-acordado-por-la-Agencia-de-Proteccion-de-datos"
+      ],
+      [
+        "Infobae (EFE) · La Audiencia Nacional mantiene la prohibición a Worldcoin",
+        "https://www.infobae.com/espana/agencias/2024/03/11/la-audiencia-nacional-mantiene-la-prohibicion-a-worldcoin-de-recopilar-datos-del-iris/"
+      ],
+      [
+        "Baylos · La Audiencia Nacional avala el freno de la AEPD a Worldcoin",
+        "https://baylos.com/blog/el-precio-de-un-iris-la-audiencia-nacional-avala-el-freno-de-la-aepd-a-worldcoin"
+      ],
+      [
+        "Protección Data · Caso Worldcoin",
+        "https://protecciondata.es/caso-worldcoin/"
+      ],
+      [
+        "Autoridad de protección de datos de Baviera · Resolución sobre Worldcoin (en inglés)",
+        "https://www.lda.bayern.de/media/pm/pm2024_08_en.pdf"
+      ],
+      [
+        "AEPD · Advertencia a la empresa del proyecto World ante el reinicio de su actividad",
+        "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-emite-advertencia-empresa-proyecto-world-reinicio-actividad"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "supera",
+      "nombre": "Supera (Sidecu)",
+      "sector": "Deporte",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-08-06",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial único en gimnasios",
+    "titulo": "La AEPD multa a la cadena Supera por imponer el reconocimiento facial en sus gimnasios",
+    "hechos": "Según la AEPD, Sidecu, que gestiona los gimnasios Supera, usaba el reconocimiento facial como único modo de acceso. Facua denunció los hechos en 2023, según Europa Press. La Agencia apreció tres infracciones del RGPD: los datos biométricos con fines de identificación son de categoría especial. La cadena creía que los patrones faciales no eran datos personales.",
+    "afectados": "Socios de 30 centros en 21 municipios, según Europa Press. No consta la cifra.",
+    "respuesta": "La AEPD fijó 160.000 euros y los redujo un 40% a 96.000 por pronto pago y reconocimiento de responsabilidad. Ordenó acreditar medidas correctoras.",
+    "consejo": "Si un gimnasio exige reconocimiento facial sin alternativa, puedes negarte, pedir otro sistema de acceso y reclamar ante la AEPD.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 160000,
+      "pagado": 96000,
+      "nota": "Reducida un 40 % por reconocer la responsabilidad y pagar pronto.",
+      "expediente": "PS/00289/2024",
+      "url": "https://www.aepd.es/documento/ps-00289-2024.pdf",
+      "estado": "pagada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00289/2024",
+        "https://www.aepd.es/documento/ps-00289-2024.pdf"
+      ],
+      [
+        "Telecinco (Europa Press) · Multan con 96.000 euros a una cadena de gimnasios",
+        "https://www.telecinco.es/noticias/economia/consumo/20250806/multan-cadena-gimnasios-imponer-reconocimiento-facial_18_016308524.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "osasuna",
+      "nombre": "Club Atlético Osasuna",
+      "sector": "Deporte",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-01-25",
+    "gravedad": "Alta",
+    "resumen": "Reconocimiento facial en el estadio",
+    "titulo": "La AEPD multa con 200.000 euros a Osasuna por el reconocimiento facial en El Sadar",
+    "hechos": "Según la AEPD, Osasuna instaló en abril de 2022 un acceso voluntario con reconocimiento facial en varias puertas de El Sadar. El sistema usaba redes neuronales para comparar la cara con las de los abonados registrados. La Agencia concluye que no era necesario, porque ya se podía entrar con el abono físico, el móvil o un código QR. La infracción es tratar más datos de los necesarios; la que se refería a los datos especialmente protegidos se archivó.",
+    "afectados": "Abonados que se registraron en el sistema, abierto a mayores de 14 años. La resolución oculta la cifra.",
+    "respuesta": "La AEPD impuso 200.000 euros, prohibió el sistema y ordenó borrar los registros. El club le comunicó que había dejado de usarlo al acabar la temporada 2023/2024. Osasuna defiende que era voluntario y anunció que recurriría ante la Audiencia Nacional. No consta sentencia.",
+    "consejo": "En un estadio, mantén el acceso con entrada o carné si no quieres ceder datos biométricos y pide información sobre el sistema.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": null,
+    "ocurrido": "2022-04-10",
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 200000,
+      "pagado": null,
+      "nota": "Artículo 5.1.c del RGPD. La infracción del artículo 9 se archivó. El club anunció recurso ante la Audiencia Nacional.",
+      "expediente": "PS/00482/2023",
+      "url": "https://www.aepd.es/documento/ps-00482-2023.pdf",
+      "estado": "anunciada"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución PS/00482/2023 (PDF)",
+        "https://www.aepd.es/documento/ps-00482-2023.pdf"
+      ],
+      [
+        "elDiario.es · Multan con 200.000 euros a Osasuna por el reconocimiento facial",
+        "https://www.eldiario.es/navarra/multan-200-000-euros-osasuna-utilizar-sistema-reconocimiento-facial-acceder-estadio_1_11983281.html"
+      ],
+      [
+        "Osasuna · El club anuncia recurso ante la Audiencia Nacional",
+        "https://www.osasuna.es/news/read/36281/osasuna-recurrira-ante-la-audiencia-nacional-la-propuesta-de-sancion-de-la-aepd"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "gsma",
+      "nombre": "GSMA",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2023-02-24",
+    "gravedad": "Alta",
+    "resumen": "Acceso facial sin evaluar los riesgos",
+    "titulo": "La AEPD multa con 200.000 euros a la GSMA por el reconocimiento facial del MWC 2021",
+    "hechos": "Según la AEPD, la GSMA ofreció en el Mobile World Congress de 2021, en Barcelona, un acceso con reconocimiento facial llamado BREEZ. La evaluación de impacto que presentó era «meramente nominal»: no examinaba los riesgos ni si el sistema era necesario y proporcionado.",
+    "afectados": "7.585 personas usaron el reconocimiento facial, de 17.462 asistentes registrados, según el certificado de la empresa que recoge la AEPD.",
+    "respuesta": "La AEPD impuso la multa el 24 de febrero de 2023 por infringir el artículo 35 del RGPD y desestimó después el recurso de reposición. Cabía recurrir ante la Audiencia Nacional; no consta si se hizo ni si la multa está pagada.",
+    "consejo": "Si un evento te propone entrar con la cara, puedes pedir otro acceso y preguntar cuánto tiempo guardan tus datos. Después puedes solicitar su supresión y reclamar ante la AEPD si no contestan.",
+    "danos": [
+      "vigilancia"
+    ],
+    "sistema": {
+      "id": "breez",
+      "nombre": "BREEZ",
+      "proveedor": null,
+      "descripcion": "Acceso con reconocimiento facial al Mobile World Congress."
+    },
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "minimo",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": {
+      "autoridad": "AEPD",
+      "tipo": "multa",
+      "importe": 200000,
+      "pagado": null,
+      "nota": "Artículo 35 del RGPD. Recurso de reposición desestimado.",
+      "expediente": "EXP202100603",
+      "url": "https://www.aepd.es/documento/ps-00553-2021.pdf",
+      "estado": "noconsta"
+    },
+    "fuentes": [
+      [
+        "AEPD · Resolución sobre la GSMA (PDF)",
+        "https://www.aepd.es/documento/ps-00553-2021.pdf"
+      ],
+      [
+        "AEPD · Recurso de reposición de la GSMA (PDF)",
+        "https://www.aepd.es/documento/reposicion-ps-00553-2021.pdf"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  },
+  {
+    "entidad": {
+      "id": "judicatura",
+      "nombre": "Judicatura",
+      "sector": "Justicia",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-04-27",
+    "gravedad": "Media",
+    "resumen": "Datos de un caso revelados con ChatGPT",
+    "titulo": "El CGPJ multa con 1.000 euros a un juez que usó ChatGPT en el borrador de una sentencia",
+    "hechos": "Según el CGPJ, citado por EFE, un juez usó ChatGPT para redactar el borrador de una sentencia. La Comisión Disciplinaria lo sancionó por una falta grave: revelar, fuera de los cauces establecidos, hechos o datos que conoció por su función. La sanción no es por usar IA. Según la Comisión, la usó «como auxilio y complemento, pero no en sustitución de sus funciones judiciales».",
+    "afectados": "Las personas del caso cuyos datos se revelaron. Las fuentes no dicen cuántas son ni qué datos eran.",
+    "respuesta": "La Comisión Disciplinaria acordó la multa por mayoría y descartó la falta muy grave y los quince días de suspensión que proponía el promotor. La Fiscalía había pedido archivar el expediente. No consta si hubo recurso.",
+    "consejo": "Si crees que en tu caso se usó una IA o se compartieron tus datos, consúltalo con tu abogado. Puedes presentar una queja ante el Consejo General del Poder Judicial; para cambiar la sentencia hay que recurrirla en plazo.",
+    "danos": [
+      "datos"
+    ],
+    "sistema": {
+      "id": "chatgpt",
+      "nombre": "ChatGPT",
+      "proveedor": "OpenAI",
+      "descripcion": "Asistente conversacional de propósito general."
+    },
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "general",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": {
+      "autoridad": "Consejo General del Poder Judicial",
+      "tipo": "multa",
+      "importe": 1000,
+      "pagado": null,
+      "nota": "Falta grave del artículo 418.8 de la Ley Orgánica del Poder Judicial, por revelar datos del caso. No consta si hubo recurso.",
+      "expediente": null,
+      "url": null,
+      "estado": "noconsta"
+    },
+    "fuentes": [
+      [
+        "Infobae (EFE) · Sancionan con 1.000 euros al juez que usó ChatGPT para redactar una sentencia",
+        "https://www.infobae.com/espana/agencias/2026/04/27/sancionan-con-1000-euros-al-juez-que-uso-chat-gpt-para-redactar-una-sentencia/"
+      ],
+      [
+        "20minutos · El CGPJ sanciona con 1.000 euros a un juez que usó ChatGPT",
+        "https://www.20minutos.es/nacional/cgpj-sanciona-con-1-000-euros-un-juez-que-uso-chatgpt-para-redactar-una-sentencia_6963452_0.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "resolucion"
+  }
+]

@@ -1,0 +1,31 @@
+---
+import { trazosMarca } from '../data/iconos'
+
+// La misma marca que public/marca.svg, en línea para poder animar sus trazos: al pasar el ratón, el
+// ojo parpadea (estilos en global.css). Si cambias el logo, cambia los dos.
+interface Props {
+  width?: number
+  height?: number
+  id?: string
+}
+const { width = 88, height = 93, id } = Astro.props
+---
+
+<svg
+  class="ojo"
+  {width}
+  {height}
+  viewBox="0 0 72 76"
+  aria-hidden="true"
+  fill="none"
+  stroke="#c9201f"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="3.4"
+>
+  <g {id}>
+    {trazosMarca.map(({ clase, d }) => (
+      <path pathLength="1" class={clase} {d} />
+    ))}
+  </g>
+</svg>

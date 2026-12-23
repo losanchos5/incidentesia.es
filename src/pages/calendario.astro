@@ -1,0 +1,143 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import '../styles/calendario.css'
+import Externo from '../components/Externo.astro'
+import Icon from '../components/Icon.astro'
+import { hitos, omnibus, reglamento } from '../data/calendario'
+import { fecha } from '../data/registro'
+
+export const prerender = true
+
+// El estado de cada hito se calcula al compilar: la página se vuelve a generar en cada despliegue.
+const compilado = new Date().toISOString().slice(0, 10)
+---
+
+<Layout
+  title="Calendario del Reglamento de IA: qué obliga ya y desde cuándo"
+  description="Línea de tiempo del Reglamento europeo de inteligencia artificial, con lo que ya se aplica, el artículo 73 sobre incidentes graves y el estado en España."
+  modified={compilado}
+>
+  <article>
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <h1>Calendario del Reglamento de IA</h1>
+    <p>
+      El Reglamento (UE) 2024/1689 se aplica por fases. El Reglamento (UE) 2026/1744, el Ómnibus digital
+      sobre IA, cambió algunas fechas. Esta página separa lo que dicen los textos oficiales de nuestra
+      lectura de ellos.
+    </p>
+
+    <h2 id="hechos">Qué dicen los textos</h2>
+    <p>
+      Las fechas son las del artículo 113 del <Externo href={reglamento}>Reglamento 2024/1689</Externo>,
+      con la redacción del <Externo href={omnibus}>Reglamento 2026/1744</Externo>. Marcamos como «ya se
+      aplica» lo que empezó antes del {fecha(compilado)}, la fecha en que se compiló esta página.
+    </p>
+    <ol class="hitos">
+      {hitos.map((h) => (
+        <li class:list={[h.fecha <= compilado && 'aplica']}>
+          <time datetime={h.fecha}>{fecha(h.fecha)}</time>
+          <span class="estado">{h.fecha <= compilado ? 'Ya se aplica' : 'Pendiente'}</span>
+          <h3>{h.titulo}</h3>
+          <p>{h.texto}</p>
+          <p class="fuente">
+            <Externo href={h.fuente[1]}>{h.fuente[0]}</Externo>
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="articulo-73">El artículo 73: incidentes graves</h2>
+    <p>
+      El artículo 3.49 define el incidente grave como el que, directa o indirectamente, causa la muerte
+      o un perjuicio grave para la salud, una alteración grave e irreversible de una infraestructura
+      crítica, el incumplimiento de obligaciones de derecho de la Unión que protegen los derechos
+      fundamentales, o daños graves a la propiedad o al medio ambiente. El artículo 73 regula su
+      notificación.
+    </p>
+    <ul>
+      <li>
+        <strong>Quién notifica.</strong> Los proveedores de sistemas de IA de alto riesgo introducidos en
+        el mercado de la Unión. Quien usa el sistema, el responsable del despliegue, debe avisar primero
+        al proveedor y después al importador o distribuidor y a la autoridad de vigilancia del mercado.
+        Si no consigue contactar con el proveedor, debe notificar el propio responsable del despliegue
+        (artículo 26.5).
+      </li>
+      <li>
+        <strong>A quién.</strong> A las autoridades de vigilancia del mercado de los Estados miembros
+        donde ocurrió el incidente. Estas informan de inmediato a la Comisión (artículo 73.11).
+      </li>
+      <li>
+        <strong>Cuándo.</strong> Inmediatamente después de establecer el vínculo causal con el sistema, o
+        la probabilidad razonable de que exista, y como máximo en los plazos siguientes. Se admite una
+        notificación inicial incompleta.
+      </li>
+    </ul>
+    <ul class="plazos-73">
+      <li>
+        <strong>15 días</strong>
+        <span>Plazo general desde que el proveedor o el responsable del despliegue conocen el incidente.</span>
+      </li>
+      <li>
+        <strong>10 días</strong>
+        <span>Si ha muerto una persona, desde que se conoce el incidente (artículo 73.4).</span>
+      </li>
+      <li>
+        <strong>2 días</strong>
+        <span>
+          En caso de infracción generalizada o de alteración grave de infraestructuras críticas
+          (artículo 73.3).
+        </span>
+      </li>
+    </ul>
+    <p>
+      El artículo 73 no prevé que la notificación se publique ni que se avise a las personas afectadas.
+      Si el incidente consiste en el incumplimiento de obligaciones que protegen derechos fundamentales,
+      la autoridad informa a los organismos nacionales que los protegen (artículo 73.7). Para algunos
+      productos con normas de notificación equivalentes, como los productos sanitarios, la obligación se
+      limita a ese supuesto (artículo 73.9 y 73.10).
+    </p>
+    <p>
+      La AESIA explica el procedimiento en su{' '}
+      <Externo href="https://aesia.digital.gob.es/storage/media/14-guia-gestion-de-incidentes.pdf">Guía 14, sobre la
+      notificación de incidentes graves</Externo>, que no es vinculante.
+    </p>
+
+    <h2 id="espana">Estado en España</h2>
+    <ul>
+      <li>
+        <strong>Hecho.</strong> La Agencia Española de Supervisión de la Inteligencia Artificial (AESIA)
+        existe y se presenta en su <Externo href="https://aesia.digital.gob.es/es">web</Externo> como el
+        organismo público que garantiza el uso ético y seguro de la IA.
+      </li>
+      <li>
+        <strong>Hecho.</strong> El Proyecto de Ley Orgánica para el buen uso y la gobernanza de la
+        inteligencia artificial (121/000096) se presentó en el Congreso el 28 de mayo de 2026 y figura
+        como caducado desde el 6 de octubre de 2026, según el
+        {' '}<Externo href="https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121/000096">Congreso</Externo>.
+      </li>
+      <li>
+        <strong>No comprobado.</strong> No hemos podido verificar qué autoridad concreta recibe en España
+        las notificaciones del artículo 73 ni por qué canal. Es una de las peticiones del{' '}
+        <a href="/manifiesto/">manifiesto</a>.
+      </li>
+    </ul>
+
+    <div class="lectura">
+      <h3>Nuestra lectura</h3>
+      <p>
+        Es una interpretación editorial, no una opinión jurídica. El artículo 73 no se aplazó: se aplica
+        desde el 2 de agosto de 2026. Pero obliga a los proveedores de sistemas de alto riesgo, y las
+        obligaciones del capítulo III para los del anexo III no se aplican hasta el 2 de diciembre de
+        2027. Hasta entonces, creemos que su efecto práctico es mínimo y que serán pocos los incidentes
+        que lleguen a notificarse. Por eso este registro recoge lo que ya es público.
+      </p>
+    </div>
+    <a class="history" href="/incidentes/">
+      Consultar el registro de incidentes <Icon name="arrow" />
+    </a>
+  </article>
+</Layout>

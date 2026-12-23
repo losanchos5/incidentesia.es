@@ -1,0 +1,37 @@
+---
+import '../styles/portada-ayuda.css'
+import Icon from './Icon.astro'
+import { danos, danosConGuia } from '../data/guias'
+
+const paginas = [
+  ['/denunciar/', 'Presentar una denuncia', 'Qué se puede denunciar, cómo y ante qué autoridad.'],
+  ['/mis-entidades/', 'Mis entidades', 'Marca los servicios que usas y mira qué incidentes los afectan.'],
+  ['/pruebas/', 'Pruebas propias', 'Ponemos a prueba sistemas públicos con un método abierto.'],
+  ['/sanciones/', 'Multas y resoluciones', 'Importe, qué pasó y enlace a la resolución cuando está publicada.'],
+  ['/calendario/', 'Calendario del Reglamento', 'Qué obliga ya la ley europea de IA y desde cuándo.'],
+]
+---
+
+<section class="tus-datos" aria-labelledby="tus-datos">
+  <h2 id="tus-datos">Guías para personas afectadas</h2>
+  <p>Pasos recomendados según el tipo de incidente.</p>
+  <ul class="guias-portada">
+    {danos.map((d) => (
+      <li>
+        <a href={danosConGuia[d].ruta}>{danosConGuia[d].nombre}</a>
+      </li>
+    ))}
+  </ul>
+  <ul class="paginas">
+    {paginas.map(([ruta, titulo, texto]) => (
+      <li>
+        <a href={ruta}>
+          <strong>
+            {titulo} <Icon name="arrow" size={17} />
+          </strong>
+          <span>{texto}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,704 @@
+[
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2024-07-09",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de menores con IA",
+    "titulo": "Quince menores, responsables de difundir desnudos falsos de chicas menores hechos con IA",
+    "hechos": "Según el Tribunal Superior de Justicia de Extremadura, el Juzgado de Menores de Badajoz declaró responsables a quince menores de veinte delitos de pornografía infantil y otros tantos contra la integridad moral. La sentencia, del 20 de junio de 2024 y dictada en conformidad, da por probado que usaron aplicaciones de IA para colocar los rostros de las chicas, tomados de sus redes sociales, sobre otros cuerpos. Las imágenes se compartieron en dos grupos de WhatsApp. Las fuentes consultadas no nombran la aplicación.",
+    "afectados": "Chicas menores de Almendralejo (Badajoz), caso conocido públicamente por ese nombre. La fuente no da la cifra exacta de víctimas.",
+    "respuesta": "El juzgado impuso un año de libertad vigilada a los quince responsables, con formación afectivo-sexual, uso responsable de la tecnología e igualdad. Las familias de las víctimas habían aceptado antes una propuesta de la Fiscalía.",
+    "consejo": "Si alguien difunde imágenes falsas tuyas o de un menor a tu cargo, guarda pruebas sin reenviarlas, denuncia ante la Policía o la Guardia Civil y pide la retirada a la plataforma.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "CGPJ · Libertad vigilada durante un año para los 15 menores acusados de difundir desnudos falsos",
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunales-Superiores-de-Justicia/TSJ-Extremadura/Oficina-de-Comunicacion/Archivo-de-notas-de-prensa/Imponen-la-medida-de-libertad-vigilada-durante-un-ano-a-los-15-menores-acusados-de-manipular-y-difundir-imagenes-de-menores-desnudas-en-Badajoz"
+      ],
+      [
+        "Confilegal · Un año de libertad vigilada por los desnudos falsos de Almendralejo",
+        "https://confilegal.com/20240709-un-ano-de-libertad-vigilada-para-los-chicos-de-almendralejo-que-difundieron-desnudos-falsos-de-menores-generados-con-ia/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "x",
+      "nombre": "X",
+      "sector": "Redes sociales",
+      "ibex35": null,
+      "gran_empresa": 1,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-01-07",
+    "gravedad": "Muy alta",
+    "resumen": "Grok habría generado material de menores",
+    "titulo": "La Comisión Europea e Irlanda investigan a X por las imágenes sexuales creadas con Grok",
+    "hechos": "Según el Ministerio de Juventud e Infancia, Grok, la IA de X, habría generado a petición de usuarios material de violencia sexual contra menores. El 7 de enero de 2026 el departamento pidió a la Fiscalía General del Estado que lo investigara. El 26 de enero, la Comisión Europea abrió una investigación a X por la difusión de imágenes sexuales manipuladas, que podrían incluir abusos a menores. Según la Comisión, «estos riesgos parecen haberse materializado».",
+    "afectados": "Menores y otras personas cuyas imágenes se editaron con Grok, según el Gobierno. Las fuentes no dan cifras en España.",
+    "respuesta": "La Comisión investiga si X evaluó y redujo los riesgos de Grok, como exige la Ley de Servicios Digitales. La autoridad irlandesa de protección de datos anunció el 17 de febrero de 2026 otra investigación, por el RGPD. Las dos siguen abiertas: no consta ninguna decisión. La CNMC indicó el 20 de enero que la Fiscalía analizaba el caso.",
+    "consejo": "Denuncia ante la Policía, la Guardia Civil o la AEPD, y reclama la retirada a la plataforma. La CNMC recibe reclamaciones sobre servicios digitales y las traslada a la autoridad competente.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": {
+      "id": "grok",
+      "nombre": "Grok",
+      "proveedor": "xAI",
+      "descripcion": "Asistente de IA integrado en la red social X, con edición y generación de imágenes."
+    },
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Onda Vasca · El Gobierno pide a la Fiscalía que investigue la IA de X",
+        "https://www.ondavasca.com/el-gobierno-espanol-solicita-a-la-fiscalia-que-investigue-la-ia-de-x-por-supuesta-pornografia-infantil/"
+      ],
+      [
+        "Blog de la CNMC · Desnudos creados con la IA de Grok",
+        "https://blog.cnmc.es/2026/01/20/desnudos-ia-grok/"
+      ],
+      [
+        "Comisión Europea · Investigación sobre Grok y los sistemas de recomendación de X",
+        "https://ec.europa.eu/commission/presscorner/api/files/document/print/es/ip_26_203/IP_26_203_ES.pdf"
+      ],
+      [
+        "Autoridad irlandesa de protección de datos · Investigación a X (en inglés)",
+        "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-opens-investigation-x-xiuc"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "abierta"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-04-07",
+    "gravedad": "Alta",
+    "resumen": "Presunta estafa con famosos falsos de IA",
+    "titulo": "Seis detenidos por una presunta estafa de 19 millones con vídeos de famosos hechos con IA",
+    "hechos": "Según informó Noticias Cuatro, la Guardia Civil y la Policía Nacional detuvieron en Alicante a seis personas de una organización que habría estafado más de 19 millones de euros en criptomonedas. Los anuncios usaban vídeos creados con IA en los que personas conocidas invitaban a invertir. Según la misma fuente, quien dirigía la organización operaba con 50 identidades falsas y elegía a las víctimas con algoritmos.",
+    "afectados": "208 víctimas, según la Guardia Civil y la Policía Nacional. Las fuentes no precisan cuántas viven en España.",
+    "respuesta": "Los seis detenidos pasaron a disposición del Juzgado de Instrucción de Guardia de Alicante. Según la fuente, se decretó prisión provisional para quien la dirigía. Se les imputan estafa, blanqueo y falsedad documental en organización criminal.",
+    "consejo": "Desconfía de anuncios en los que un famoso promete rentabilidad segura. Comprueba que la empresa figure en los registros de la CNMV y denuncia si has invertido.",
+    "danos": [
+      "estafa",
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "transparencia",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Noticias Cuatro · Desarticulada una red que usaba vídeos de famosos para estafar 19 millones",
+        "https://www.cuatro.com/noticias/sociedad/20250407/desarticulada-red-estafa-inversion-criptomonedas-videos-famosos-inteligencia-artificial_18_015253893.html"
+      ],
+      [
+        "Infobae (EFE) · Cae una red que estafó 19 millones de euros con vídeos manipulados por IA",
+        "https://www.infobae.com/espana/agencias/2025/04/07/cae-una-red-que-estafo-19-millones-de-euros-a-200-victimas-con-videos-manipulados-por-ia/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-08-25",
+    "gravedad": "Media",
+    "resumen": "Voz de una hija clonada con IA",
+    "titulo": "Estafa del «familiar en apuros» en La Rioja con la voz de una hija clonada con IA",
+    "hechos": "Según la Guardia Civil en La Rioja, los autores escribieron por mensaje haciéndose pasar por la hija de la víctima. Cuando esta llamó, respondió una voz generada con herramientas de IA que imitaba a la hija. La víctima transfirió 9.980,25 euros. Los agentes identificaron e investigaron al presunto autor.",
+    "afectados": "Una persona, con una transferencia de 9.980,25 euros.",
+    "respuesta": "La Guardia Civil pidió con urgencia el bloqueo de la transferencia y la inmovilización de los fondos con los bancos. Según la fuente, se recuperó la totalidad del dinero.",
+    "consejo": "Ante una petición urgente de dinero de un familiar, cuelga y llámale tú a su número habitual. Si ya has pagado, avisa al banco de inmediato y denuncia.",
+    "danos": [
+      "estafa",
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "transparencia",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "Radio Arnedo · La Guardia Civil esclarece una estafa del «familiar en apuros»",
+        "https://www.radioarnedo.com/2026/08/noticias/la-guardia-civil-esclarece-una-estafa-del-familiar-en-apuros-que-tambien-se-ha-denunciado-en-arnedo-y-calahorra/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-12-15",
+    "gravedad": "Alta",
+    "resumen": "Presunta clonación con IA de un abogado",
+    "titulo": "Operación contra una presunta trama que clonaba con IA la voz y el rostro de un abogado",
+    "hechos": "Según la Guardia Civil, citada por COPE, la operación @ESPEJISMOS26 terminó con un detenido y ocho investigados. Presuntamente ofrecían falsos trámites de regularización de extranjería y se hacían pasar por el responsable de un bufete de Barcelona. Usaban IA para replicar su voz e imagen en llamadas y videollamadas por WhatsApp.",
+    "afectados": "18 víctimas con denuncia y más de 300 posibles afectados. El perjuicio y los movimientos bancarios detectados superan los 70.000 euros, según la fuente.",
+    "respuesta": "La investigación sigue abierta. Se investiga a los nueve por estafa continuada, blanqueo, pertenencia a grupo criminal, falsedad documental y usurpación de estado civil. El caso está en manos del Tribunal de Instancia de Tudela.",
+    "consejo": "Comprueba con el despacho, por un canal que tú busques, que quien te escribe es real. Desconfía de quien pida transferencias inmediatas por trámites de extranjería.",
+    "danos": [
+      "estafa",
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": null,
+    "ambito": "transparencia",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "COPE Navarra · Así operaba la trama que clonaba la voz y el rostro de un abogado con IA",
+        "https://www.cope.es/emisoras/navarra/noticias/asi-operaba-trama-clonaba-voz-rostro-abogado-ia-enganar-inmigrantes-300-posibles-afectados-20261215_3494026.html"
+      ],
+      [
+        "Segre · Un detenido y ocho imputados por suplantar a un letrado con IA",
+        "https://www.segre.com/es/lleida/261216/detenido-ocho-imputados-suplantar-letrado-ia_1430914.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-06-03",
+    "gravedad": "Muy alta",
+    "resumen": "Imágenes sexuales falsas con IA",
+    "titulo": "Tres menores investigados por crear con IA imágenes sexuales de compañeras y profesoras",
+    "hechos": "Según un comunicado de la Policía Nacional, recogido por El Independiente, tres menores de una localidad de Ciudad Real obtenían fotos de redes sociales de profesoras y alumnas, las editaban con aplicaciones específicas de IA y repartían el resultado entre compañeros. La investigación empezó cuando la dirección del centro avisó a la Policía de contenido sexual en circulación.",
+    "afectados": "Hasta 61 víctimas, algunas sin identificar, entre alumnas y profesoras. Según la fuente, 22 eran menores. La policía recuperó más de cien archivos.",
+    "respuesta": "La Unidad de Familia y Mujer de la Policía Nacional asumió el caso con urgencia. Los tres menores quedaron investigados.",
+    "consejo": "Si descubres imágenes falsas tuyas o de un menor, no las reenvíes, guarda capturas con fecha y avisa al centro y a la Policía.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "El Independiente · Tres chicos investigados por usar la IA para «desnudar» compañeras",
+        "https://www.elindependiente.com/espana/2025/06/03/tres-menores-investigados-ia-desnudar-companeras/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-07-27",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de alumnas hechos con IA",
+    "titulo": "Un menor investigado en Valencia por difundir desnudos falsos de compañeras hechos con IA",
+    "hechos": "Según la Guardia Civil, un menor modificó con IA imágenes de compañeras de instituto para que aparecieran desnudas y las difundió en redes sociales. La investigación empezó en diciembre de 2024, cuando una de ellas denunció una cuenta creada con su nombre. También denunció una web que publicitaba las imágenes para vender ese contenido.",
+    "afectados": "16 menores de edad han denunciado, según la Guardia Civil.",
+    "respuesta": "La Guardia Civil investigó al menor por un presunto delito de corrupción de menores y entregó las diligencias al Juzgado de Menores número 1 de Valencia. No consta ninguna resolución judicial.",
+    "consejo": "Denuncia aunque el autor sea menor, conserva pruebas sin difundirlas y pide la retirada a las webs donde estén publicadas.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Guardia Civil · Investigado un menor por modificar y difundir imágenes con IA de sus compañeras",
+        "https://web.guardiacivil.es/es/destacados/noticias/Investigado-un-menor-por-modificar-y-difundir-imagenes-utilizando-IA-de-sus-companeras-de-instituto-en-Valencia/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-02-27",
+    "gravedad": "Muy alta",
+    "resumen": "Montajes sexuales de alumnas con IA",
+    "titulo": "Los Mossos investigan a cuatro menores por montajes sexuales de compañeras hechos con IA",
+    "hechos": "Según EFE, recogida por infoLibre, los Mossos d'Esquadra investigan a cuatro chicos de 15 años de un instituto de Barcelona. Habrían colocado con herramientas de IA cuerpos desnudos a fotos de caras de compañeras y compartido los montajes por mensajería. La investigación empezó cuando un alumno avisó al profesorado.",
+    "afectados": "Alumnas del centro. Los agentes localizaron una quincena de imágenes manipuladas.",
+    "respuesta": "Los Mossos investigan bajo la tutela de la Fiscalía de Menores, según la fuente.",
+    "consejo": "Avisa al centro educativo y denuncia. No reenvíes las imágenes y guarda capturas como prueba.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Mossos d'Esquadra · Investigan a cuatro menores por manipular con IA imágenes sexuales (en catalán)",
+        "https://govern.cat/salapremsa/notes-premsa/684842/mossos-desquadra-investiguen-penalment-quatre-menors-manipular-compartir-imatges-contingut-sexual-manipulades-ia-institut-barcelona"
+      ],
+      [
+        "infoLibre · Los Mossos investigan a cuatro menores por manipular con IA fotos de compañeras",
+        "https://www.infolibre.es/politica/mossos-investigan-cuatro-menores-manipular-ia-fotos-companeras-desnudas_1_1951804.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-07-14",
+    "gravedad": "Muy alta",
+    "resumen": "Deepfakes sexuales de nueve alumnas",
+    "titulo": "Investigado un joven de 14 años en Logroño por deepfakes sexuales de nueve compañeras",
+    "hechos": "Según la Guardia Civil, el joven usó herramientas de IA para desnudar digitalmente fotos que obtuvo de redes sociales de nueve compañeras. Subió el material a una web para adultos con un perfil que lo anunciaba y carpetas con datos de cada víctima. Se le investiga por revelación de secretos, corrupción de menores y pornografía infantil.",
+    "afectados": "Nueve menores. Las imágenes alcanzaron cerca de 40.000 visualizaciones antes de retirarse, según la Guardia Civil.",
+    "respuesta": "Las diligencias pasaron a la Fiscalía de Menores. El investigado se enfrenta a medidas penales y educativas, y sus padres, a indemnizaciones por responsabilidad civil.",
+    "consejo": "Si ves imágenes falsas de alguien conocido, no las compartas. Denuncia y pide su retirada a la web donde estén publicadas.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Guardia Civil · Investigado un menor por crear y difundir deepfakes pornográficos",
+        "https://web.guardiacivil.es/en/destacados/noticias/Investigado-un-menor-por-crear-y-difundir-deepfakes-pornograficos-de-nueve-companeras-de-instituto/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-10-08",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de tres jóvenes con IA",
+    "titulo": "Tres condenados en Sevilla por simular con IA desnudos de tres antiguas compañeras",
+    "hechos": "Según el CGPJ, tres hombres y un menor tomaron imágenes de los perfiles abiertos de Instagram de tres antiguas compañeras de colegio. Los tres condenados las manipularon con una aplicación de IA de Telegram para simular que estaban desnudas. Las compartieron en grupos de WhatsApp y Discord, y después se difundieron más allá de esos grupos. En septiembre de 2023, una de las jóvenes recibió las imágenes desde un perfil no identificado.",
+    "afectados": "Tres jóvenes. El CGPJ no indica su edad y dice que se desconoce el alcance de los reenvíos.",
+    "respuesta": "La sentencia, del 1 de octubre de 2026, es firme tras un acuerdo entre las partes. Condena a cada uno a nueve meses de prisión por tres delitos contra la integridad moral, con agravante de género, y le prohíbe usar Telegram, WhatsApp, Instagram y Discord durante tres años y nueve meses. La prisión quedó suspendida con condiciones, entre ellas un programa de educación sexual. Los condenados abonaron la responsabilidad civil.",
+    "consejo": "Guarda capturas con la dirección, el perfil y la fecha, sin reenviar las imágenes, y denuncia ante la Policía o la Guardia Civil. Para pedir su retirada urgente puedes usar el canal prioritario de la AEPD.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "CGPJ · Primera sentencia condenatoria en Sevilla por simular desnudos con IA",
+        "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/Un-juez-dicta-la-primera-sentencia-condenatoria-en-Sevilla-por-el-uso-de-inteligencia-artificial-para-manipular-imagenes-de-varias-jovenes-y-simular-que-estaban-desnudas"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-10-01",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de dos alumnas con IA",
+    "titulo": "Sentencia firme contra tres menores de Pontevedra por desnudos falsos de dos compañeras",
+    "hechos": "Según Diario de Pontevedra, tres menores usaron en enero de 2024 una aplicación de IA para crear desnudos falsos de dos compañeras a partir de fotos de Instagram. Después enseñaron las imágenes a otros alumnos. El 1 de febrero, uno de ellos hizo dos montajes más.",
+    "afectados": "Dos alumnas menores de edad, según el diario.",
+    "respuesta": "La Audiencia Provincial de Pontevedra dictó sentencia firme por delitos contra la integridad moral. Según el diario, a cada menor se le impusieron dos medidas de cinco meses de tareas socioeducativas, y deben indemnizar con 1.000 euros a cada víctima por daños morales. El centro los expulsó 15, 21 y 30 días.",
+    "consejo": "Si te pasa en clase, cuéntaselo a una persona adulta y pide al centro que actúe. Denuncia aunque los autores sean menores, guarda pruebas sin reenviarlas y usa el canal prioritario de la AEPD para pedir la retirada.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "Diario de Pontevedra · Condenan a tres menores por crear desnudos de compañeras con IA",
+        "https://www.diariodepontevedra.es/articulo/pontevedra/condenan-tres-menores-pontevedra-crear-desnudos-companeras-clase-ia/202610011859211470177.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-07-16",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de 22 mujeres con IA",
+    "titulo": "Investigados dos hombres en Pontevedra por desnudos falsos con IA de 22 mujeres",
+    "hechos": "Según la Guardia Civil, citada por Diario de Santiago, dos hombres son los presuntos responsables de crear y difundir imágenes sexuales falsas de 22 mujeres de la provincia de Pontevedra. Las imágenes se hicieron con aplicaciones de IA a partir de fotos de sus redes sociales. La investigación comenzó en junio de 2026, tras varias denuncias.",
+    "afectados": "22 mujeres de la provincia de Pontevedra, según la Guardia Civil.",
+    "respuesta": "Investigación abierta. La Guardia Civil atribuye a uno de los hombres la creación de las imágenes e investiga al otro por un presunto delito contra la integridad moral, por difundirlas. Las diligencias se enviaron al juzgado. No consta ninguna resolución judicial.",
+    "consejo": "Si encuentras imágenes así, guarda capturas y enlaces, no contactes con quien las difunde y denuncia cuanto antes. Pide también su retirada a la plataforma y, si es urgente, en el canal prioritario de la AEPD.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Diario de Santiago · La Guardia Civil identifica a dos hombres por desnudos falsos con IA de 22 mujeres",
+        "https://www.diariodesantiago.es/sucesos/la-guardia-civil-identifica-a-dos-hombres-por-crear-y-difundir-desnudos-falsos-con-ia-de-22-mujeres-en-pontevedra/"
+      ],
+      [
+        "Tribuna de Segovia (EFE) · Identificados por usar IA para «desnudar» a 22 mujeres reales",
+        "https://www.tribunasegovia.com/noticias/452301/identificados-por-usar-ia-para-desnudar-a-22-mujeres-reales"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-06-01",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de alumnas hechos con IA",
+    "titulo": "Condenados varios menores en Valladolid por difundir desnudos falsos de compañeras con IA",
+    "hechos": "Según Diario de Valladolid, un menor creó en Telegram un bot que generaba desnudos falsos, y algunos compañeros lo usaron con fotos de alumnas sacadas de sus redes sociales. Los hechos se conocieron en noviembre de 2024 en un instituto de la provincia. La sentencia castiga difundir y enseñar las imágenes, no crear el bot ni unirse a él.",
+    "afectados": "Alumnas menores de edad. Las fuentes no dan una cifra. La sentencia reconoce una indemnización a una de ellas, según Diario de Valladolid.",
+    "respuesta": "La Sección de Menores del Tribunal de Instancia de Valladolid condenó a varios de los diez acusados por delitos contra la integridad moral: cinco según Diario de Valladolid, seis según elDiario.es. Las medidas son tareas socioeducativas, de seis meses en la mayoría de los casos. Los diez fueron absueltos de pornografía infantil. La sentencia no era firme cuando se publicó y no consta si hubo recurso.",
+    "consejo": "Si te pasa en clase, avisa a tu familia y al centro, y denuncia aunque los autores sean menores. Guarda pruebas sin reenviarlas y pide la retirada en el canal prioritario de la AEPD.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Diario de Valladolid · Condenan a cinco menores por difundir fotos creadas con IA de sus compañeras",
+        "https://www.diariodevalladolid.es/valladolid/260601/283394/condenan-cinco-menores-valladolid-difundir-fotos-creadas-ia-companeras-clase-desnudas.html"
+      ],
+      [
+        "elDiario.es · La Justicia condena en Valladolid a seis menores por desnudar con IA a sus compañeras",
+        "https://www.eldiario.es/castilla-y-leon/tribunales/justicia-condena-valladolid-seis-menores-desnudar-companeras-instituto-traves-ia_1_13267240.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-05-05",
+    "gravedad": "Muy alta",
+    "resumen": "Montajes sexuales con IA de su entorno",
+    "titulo": "Condenado en Almería por pornografía infantil y montajes sexuales con IA de su entorno",
+    "hechos": "Según LegalToday, un hombre difundía por Telegram y WhatsApp pornografía infantil y montajes sexuales que hacía con IA a partir de fotos reales de personas de su entorno. En su móvil había 4.130 archivos pornográficos, la mayoría de menores, y solo algunos estaban editados con IA. El condenado reconoció los hechos en el juicio.",
+    "afectados": "Personas del entorno del condenado, entre ellas menores. Las fuentes no dan una cifra total de víctimas de los montajes.",
+    "respuesta": "La Audiencia Provincial de Almería lo condenó a cinco años de prisión por distribuir pornografía infantil y a nueve meses por tres delitos contra la integridad moral. La sentencia es firme. El condenado consignó 30.000 euros para indemnizar a las víctimas.",
+    "consejo": "Si recibes o encuentras material sexual de menores, no lo guardes ni lo reenvíes: avisa a la Policía o a la Guardia Civil. Si aparece alguien de tu familia, pide además la retirada urgente en el canal prioritario de la AEPD.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": null,
+    "sancion": null,
+    "fuentes": [
+      [
+        "LegalToday · Condenado por distribuir en redes material que generaba con IA",
+        "https://www.legaltoday.com/practica-juridica/derecho-penal/penal/condenado-por-distribuir-en-redes-material-pedofilo-que-generaba-con-ia-mediante-fotos-de-allegados-2025-05-05/"
+      ],
+      [
+        "COPE Almería · Condenado en Almería por distribuir en redes material que generaba con IA",
+        "https://www.cope.es/emisoras/andalucia/almeria-provincia/almeria/noticias/condenado-almeria-distribuir-redes-material-pedofilo-generaba-ia-mediante-fotos-allegados-20250505_3143942.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "sentencia"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2025-02-15",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de cinco alumnas con IA",
+    "titulo": "Un menor detenido en Palma por crear con IA desnudos falsos de cinco compañeras",
+    "hechos": "Según la Policía Nacional, citada por Última Hora, un menor tomó fotos de compañeras de colegio de sus redes sociales y las manipuló con una aplicación de IA para que aparecieran desnudas. Según Diario de Mallorca, habría enviado las imágenes a otros chicos. La investigación empezó cuando varias afectadas denunciaron.",
+    "afectados": "Cinco compañeras de colegio, menores de edad, según la Policía Nacional.",
+    "respuesta": "La Policía detuvo al menor por un presunto delito de corrupción de menores e informó a la Fiscalía de Menores de Baleares. No consta ninguna resolución judicial.",
+    "consejo": "Si te pasa en clase, cuéntaselo a una persona adulta y denuncia, aunque el autor sea menor. Guarda pruebas sin reenviar las imágenes y pide su retirada urgente en el canal prioritario de la AEPD.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Diario de Mallorca · Detenido un menor por crear con IA imágenes de cinco compañeras desnudas",
+        "https://www.diariodemallorca.es/sucesos/sucesos-mallorca/2025/02/15/detenido-menor-palma-crear-imagenes-114332376.html"
+      ],
+      [
+        "Última Hora · Detenido un menor en Palma por crear imágenes de cinco compañeras desnudas con IA",
+        "https://www.ultimahora.es/sucesos/ultimas/2025/02/15/2326873/sucesos-mallorca-detenido-menor-palma-por-crear-imagenes-cinco-companeras-desnudas-ia.html"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-03-20",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudo falso de una menor hecho con IA",
+    "titulo": "Detenido en Albacete por crear con IA un desnudo falso de una menor y amenazarla",
+    "hechos": "Según la Policía Nacional, un conocido de la víctima manipuló con IA una fotografía suya para que apareciera desnuda y se la envió por una conversación privada en una red social. La menor lo denunció. Después, según la Policía, el hombre la abordó en la calle y amenazó de muerte a su familia para que retirara la denuncia. Las amenazas no se hicieron con IA.",
+    "afectados": "Una menor de edad y su familia. Según la Policía, la imagen se envió a la propia víctima; no consta que llegara a otras personas.",
+    "respuesta": "La Policía Nacional detuvo al hombre por dos presuntos delitos: descubrimiento y revelación de secretos, y contra la Administración de Justicia. No consta ninguna resolución judicial.",
+    "consejo": "Guarda la imagen, los mensajes y el perfil desde el que llegan, y denuncia. Si después te amenazan para que retires la denuncia, llama al 112 o vuelve a la Policía: es otro delito.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "elDiario.es · Detenido en Albacete por generar con IA la imagen desnuda de una menor y amenazarla",
+        "https://www.eldiario.es/castilla-la-mancha/provincias/albacete/detenido-albacete-varon-generar-ia-imagen-desnuda-menor-amenazarla_1_13083783.html"
+      ],
+      [
+        "esRadio Albacete · Nota de la Policía Nacional sobre la detención",
+        "https://esradioalbacete.es/la-policia-nacional-detiene-en-albacete-a-un-varon-por-desnudar-la-imagen-de-una-menor-con-inteligencia-artificial-y-despues-amenazarla-para-que-retirara-la-denuncia/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  },
+  {
+    "entidad": {
+      "id": "sinidentificar",
+      "nombre": "Herramienta sin identificar",
+      "sector": "Tecnología",
+      "ibex35": null,
+      "gran_empresa": 0,
+      "publica": null,
+      "participacion_publica": null,
+      "privacidad": null
+    },
+    "fecha": "2026-05-27",
+    "gravedad": "Muy alta",
+    "resumen": "Desnudos falsos de menores hechos con IA",
+    "titulo": "Un hombre investigado en la provincia de Cáceres por desnudos falsos de menores con IA",
+    "hechos": "Según la Guardia Civil, citada por Libertad Digital, un hombre es el presunto autor de imágenes que colocaban rostros reconocibles de menores sobre cuerpos desnudos. Las habría hecho con una aplicación de IA y fotos de los perfiles de las víctimas en redes sociales, sobre todo de Instagram, donde tenía contacto con ellas.",
+    "afectados": "Menores de edad. Hubo hasta cuatro denuncias, según la Guardia Civil. No consta el número de víctimas ni si las imágenes se difundieron.",
+    "respuesta": "La Guardia Civil investiga al hombre por varios presuntos delitos contra la libertad e indemnidad sexual. No consta ninguna resolución judicial.",
+    "consejo": "Si encuentras imágenes así de ti o de tus hijos, guarda capturas y enlaces sin reenviarlas y denuncia. Pide su retirada urgente en el canal prioritario de la AEPD y revisa quién puede ver las fotos de tus perfiles.",
+    "danos": [
+      "suplantacion"
+    ],
+    "sistema": null,
+    "ocurrido": null,
+    "supuesto": "c",
+    "ambito": "prohibida",
+    "dudosa_ia": 0,
+    "revisar": "2027-03-01",
+    "sancion": null,
+    "fuentes": [
+      [
+        "Libertad Digital · La Guardia Civil investiga al presunto creador de deepfakes sexuales de menores",
+        "https://www.libertaddigital.com/sucesos/2026-05-27/la-guardia-civil-cerca-al-creador-de-deepfakes-sexuales-de-menores-en-caceres-7410780/"
+      ]
+    ],
+    "revision": "2026-12-22",
+    "respaldo": "policial"
+  }
+]

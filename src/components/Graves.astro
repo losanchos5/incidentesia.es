@@ -1,0 +1,40 @@
+---
+import '../styles/graves.css'
+import Etiquetas from './Etiquetas.astro'
+import Gravedad from './Gravedad.astro'
+import Logo from './Logo.astro'
+import { fecha, graves, slug, type Resumen } from '../data/registro'
+
+interface Props {
+  incidentes: Resumen[]
+}
+const { incidentes } = Astro.props
+---
+
+{incidentes.length > 0 && (
+  <section class="graves" aria-labelledby="graves">
+    <h2 id="graves">
+      {incidentes.length === 1 ? 'El más grave' : 'Los más graves'} de los últimos {graves.dias} días
+    </h2>
+    <div class="tira">
+      {incidentes.map((b) => (
+        <a class="grave" href={'/incidente/' + slug(b) + '/'}>
+          <strong>
+            <Logo id={b.entidad} nombre={b.nombre} dano={b.danos[0]} size={24} fetchpriority="low" />
+            <span>
+              {b.nombre}{' '}
+              <Etiquetas porConfirmar={!!b.revisar} dudosa={!!b.dudosa_ia} iconos sprite />
+            </span>
+          </strong>
+          <span class="expuesto">
+            <span>{b.resumen}</span>
+          </span>
+          <span class="pie">
+            <Gravedad nivel={b.gravedad} />
+            <time datetime={b.fecha}>{fecha(b.fecha, true)}</time>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

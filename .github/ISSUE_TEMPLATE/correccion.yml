@@ -1,0 +1,45 @@
+name: Pedir una corrección
+description: Pide que se corrija una ficha del registro.
+title: "Corrección: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lo que escribas en GitHub es público. No incluyas nombres ni datos de personas. Para información confidencial usa el [formulario cifrado](https://incidentesia.es/avisar/).
+        Se responde en un máximo de 7 días. Se corrige lo que no se sostenga con la fuente citada, y la ficha recoge la versión de la entidad si la envía.
+  - type: input
+    id: ficha
+    attributes:
+      label: Dirección de la ficha
+      placeholder: https://incidentesia.es/incidente/…/
+    validations:
+      required: true
+  - type: textarea
+    id: correccion
+    attributes:
+      label: Qué hay que corregir
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente que respalda la corrección
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: entidad
+    attributes:
+      label: ¿Escribes en nombre de la entidad?
+      options:
+        - "No"
+        - "Sí"
+    validations:
+      required: true
+  - type: checkboxes
+    id: personas
+    attributes:
+      label: Privacidad
+      options:
+        - label: No he incluido nombres ni datos de personas.
+          required: true

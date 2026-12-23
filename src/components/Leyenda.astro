@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro'
+import type { IconName } from '../data/iconos'
+import type { Distintivos } from '../data/registro'
+
+interface Props {
+  lista: (Distintivos & { revisar?: string | null; tipo?: string; dudosa_ia?: number })[]
+  sprite?: boolean
+}
+const { lista, sprite } = Astro.props
+const hay = (f: (e: Props['lista'][number]) => unknown) => lista.some(f)
+const iconos: { clase: IconName; texto: string }[] = []
+if (hay((e) => e.revisar)) iconos.push({ clase: 'pendiente', texto: 'Pendiente de novedades' })
+if (hay((e) => e.tipo === 'prueba')) iconos.push({ clase: 'prueba', texto: 'Prueba propia' })
+if (hay((e) => e.dudosa_ia)) iconos.push({ clase: 'dudosa', texto: 'Puede no ser IA' })
+if (hay((e) => e.ibex35)) iconos.push({ clase: 'ibex', texto: 'IBEX 35' })
+if (hay((e) => e.publica)) iconos.push({ clase: 'publica', texto: 'Sector público' })
+if (hay((e) => e.gran_empresa)) iconos.push({ clase: 'factura', texto: 'Factura +1.000 M€' })
+if (hay((e) => e.participacion_publica)) iconos.push({ clase: 'participada', texto: 'Participación pública' })
+---
+
+{iconos.length > 0 && (
+  <ul class="leyenda-lista" aria-hidden="true">
+    {iconos.map(({ clase, texto }) => (
+      <li>
+        <Icon name={clase} size={15} {sprite} />
+        {texto}
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,610 @@
+@font-face {
+  font-family: RegistroSerif;
+  src: url('../fonts/RegistroSerif.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: RegistroSerifFallback;
+  src: local('Georgia');
+  size-adjust: 91.08%;
+  ascent-override: 114.18%;
+  descent-override: 37.33%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: RegistroSans;
+  src: url('../fonts/RegistroSans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: RegistroSansFallback;
+  src: local('Arial');
+  size-adjust: 106.18%;
+  ascent-override: 91.36%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+:root {
+  --ink: #19191b;
+  --muted: #656569;
+  --line: #e6e5e4;
+  --acento: #3b3fc7;
+  --serif: RegistroSerif, RegistroSerifFallback, Georgia, serif;
+  --sans: RegistroSans, RegistroSansFallback, Arial, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+/* Mantiene el icono de enlace externo en la línea de la última palabra (CSS puro sin SVG). */
+.externo {
+  white-space: nowrap;
+}
+.externo::after {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  clip-path: polygon(
+    25% 22%,
+    78% 22%,
+    78% 75%,
+    70% 75%,
+    70% 35.5%,
+    28.5% 77%,
+    23% 71.5%,
+    64.5% 30%,
+    25% 30%
+  );
+}
+/* Iconos geométricos en CSS puro (flechas, gráfico, chevron y cierre). */
+.ic {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.ic-14 {
+  width: 14px;
+  height: 14px;
+}
+.ic-16 {
+  width: 16px;
+  height: 16px;
+}
+.ic-17 {
+  width: 17px;
+  height: 17px;
+}
+.ic-arrow,
+.ic-back,
+.ic-down,
+.ic-up {
+  background: currentColor;
+  clip-path: polygon(
+    19% 46.5%,
+    67.5% 46.5%,
+    49% 28%,
+    54% 23%,
+    81% 50%,
+    54% 77%,
+    49% 72%,
+    67.5% 53.5%,
+    19% 53.5%
+  );
+}
+.ic-back {
+  rotate: 180deg;
+}
+.ic-down {
+  rotate: 90deg;
+}
+.ic-up {
+  rotate: -90deg;
+}
+.ic-chart {
+  background:
+    linear-gradient(currentColor, currentColor) left 17% bottom 16% / 10% 34% no-repeat,
+    linear-gradient(currentColor, currentColor) left 50% bottom 16% / 10% 68% no-repeat,
+    linear-gradient(currentColor, currentColor) left 83% bottom 16% / 10% 48% no-repeat;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  background: white;
+}
+button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+a:hover,
+button:hover {
+  color: var(--acento);
+}
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.frame {
+  max-width: 1000px;
+  width: calc(100% - 96px);
+  margin: auto;
+}
+header,
+.action,
+.brand,
+.update,
+.risk,
+.back,
+header nav {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  height: 88px;
+  font-size: 13px;
+}
+header nav {
+  gap: 26px;
+}
+.update {
+  gap: 9px;
+  color: var(--muted);
+}
+i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--acento);
+  flex-shrink: 0;
+}
+.action,
+.brand,
+.back,
+footer a {
+  text-decoration: none;
+}
+.action {
+  gap: 8px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.brand {
+  font: 500 27px/1 var(--serif);
+  letter-spacing: -0.06em;
+  gap: 7px;
+}
+.brand:hover {
+  color: var(--ink);
+}
+/* «IA» dentro del nombre: con el espaciado del resto, los remates de la I y la A se unen y se lee «LA». */
+.ia {
+  margin-left: 0.03em;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+.back {
+  font: 400 14px/1.55 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--muted);
+  margin-bottom: 44px;
+  gap: 8px;
+  width: fit-content;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+textarea {
+  border: 1px solid #dbdbdd;
+  border-radius: 8px;
+}
+.risk {
+  font-size: 14px;
+  gap: 9px;
+}
+/* Icono del riesgo: barras de intensidad en CSS puro (listas, criterios y <select>). */
+.risk::before,
+.niveles li::before,
+.nivel {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  /* Sin valor propio, cada barra usa el color del nivel. Declararlo aquí taparía el de .level1–3. */
+  background:
+    linear-gradient(var(--c), var(--c)) 0.5px 100% / 2.5px 4.5px no-repeat,
+    linear-gradient(var(--b2, var(--c)), var(--b2, var(--c))) 4px 100% / 2.5px 7px no-repeat,
+    linear-gradient(var(--b3, var(--c)), var(--b3, var(--c))) 7.5px 100% / 2.5px 9.5px no-repeat,
+    linear-gradient(var(--b4, var(--c)), var(--b4, var(--c))) 11px 100% / 2.5px 12px no-repeat;
+}
+.niveles li::before {
+  vertical-align: -1px;
+  margin-right: 7px;
+}
+.level0 {
+  --c: #df342b;
+}
+.level1 {
+  --c: #f17f30;
+  --b4: color-mix(in srgb, var(--c) 25%, transparent);
+}
+.level2 {
+  --c: #deab15;
+  --b3: color-mix(in srgb, var(--c) 25%, transparent);
+  --b4: var(--b3);
+}
+.level3 {
+  --c: #4f9160;
+  --b2: color-mix(in srgb, var(--c) 25%, transparent);
+  --b3: var(--b2);
+  --b4: var(--b2);
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 24px;
+  text-wrap: balance;
+}
+footer {
+  position: sticky;
+  top: 100svh;
+  margin-top: 96px;
+  overflow: hidden;
+  background: #f6f6f5;
+  color: var(--muted);
+  font-size: 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+footer > .marca-agua {
+  position: absolute;
+  top: -210px;
+  left: calc(50% - 860px);
+  width: 900px;
+  height: auto;
+  pointer-events: none;
+}
+footer .frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 72px 48px;
+  padding: 64px 0 36px;
+}
+/* La marca del logo (Marca.astro): un ojo que parpadea una vez al pasar el ratón por él o por su
+   enlace. Al salir, --mirado tarda en volver a 0 lo que dura el parpadeo: así el ojo acaba de abrirse
+   y no da un salto. Chrome repite la animación en las copias hechas con <use> (la marca de agua del
+   pie, avisar y manifiesto): como no heredan --parpadeo, les dura 0 s y se quedan quietas. */
+@property --mirado {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.ojo {
+  flex: none;
+  overflow: visible;
+  --parpadeo: 0.42s;
+  transition: --mirado 0s var(--parpadeo);
+}
+.iris {
+  stroke: var(--amarillo, #f5ae00);
+}
+.marca-agua {
+  --amarillo: #eeedeb;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  /* Safari no admite d en CSS: sin ella no se cerrarían los párpados y el iris desaparecería solo. */
+  @supports (d: path('M0 0')) and (clip-path: inset(0) view-box) {
+    .ojo path {
+      animation: var(--gesto, none);
+    }
+    .brand:hover .ojo,
+    .ojo:hover {
+      --mirado: 1;
+      transition-delay: 0s;
+    }
+    @container style(--mirado: 1) {
+      .ojo path {
+        --gesto: tapar var(--parpadeo, 0s) cubic-bezier(0.5, 0, 0.8, 0.7);
+      }
+      .ojo .parpados {
+        --gesto: cerrar var(--parpadeo, 0s) cubic-bezier(0.5, 0, 0.8, 0.7);
+      }
+    }
+  }
+}
+/* El párpado de arriba baja sobre el de abajo hasta formar una sola línea y sube más despacio.
+   Mismos trazos y en el mismo orden que en trazosMarca (iconos.ts). */
+@keyframes cerrar {
+  30%,
+  36% {
+    d: path(
+      'M2.8 38.5C18.6 51.6 40.6 54.2 59 45.1M11.5 28.7C24.9 22.7 40 21.9 54 26.3M69.2 38.5C53.4 51.6 31.4 54.2 13 45.1M60.5 52.2C47.6 59.9 31.9 61.1 18 55.5'
+    );
+    animation-timing-function: cubic-bezier(0.25, 0.5, 0.3, 1);
+  }
+}
+/* El iris y la pupila solo se ven por el hueco entre los párpados. Es un polígono porque Chrome
+   descoloca path() al animarlo; sus lados quedan bajo el trazo de los párpados. */
+@keyframes tapar {
+  from,
+  to {
+    clip-path: polygon(2.8px 38px, 19.4px 21px, 36px 17px, 52.6px 21px, 69.2px 38px, 52.6px 55px, 36px 59px, 19.4px 55px)
+      view-box;
+  }
+  30%,
+  36% {
+    clip-path: polygon(2.8px 38.5px, 19.4px 47.8px, 36px 50.5px, 52.6px 47.8px, 69.2px 38.5px, 52.6px 47.8px, 36px 50.5px, 19.4px 47.8px)
+      view-box;
+    animation-timing-function: cubic-bezier(0.25, 0.5, 0.3, 1);
+  }
+}
+footer .brand {
+  width: fit-content;
+  color: var(--ink);
+}
+.lema p {
+  max-width: 15em;
+  margin-top: 16px;
+  font: 400 19px/1.4 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+footer nav {
+  display: flex;
+  gap: 64px;
+}
+footer h2 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+}
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+footer li a {
+  display: inline-flex;
+  padding: 5px 0;
+}
+footer a[aria-current] {
+  color: var(--ink);
+}
+footer a:hover {
+  color: var(--acento);
+}
+.credito {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+.credito a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+@media (max-width: 940px) {
+  .frame {
+    width: calc(100% - 56px);
+  }
+  footer .frame {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .risk {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .frame {
+    width: calc(100% - 40px);
+  }
+  header {
+    height: 68px;
+    font-size: 12px;
+  }
+  header nav {
+    gap: 16px;
+  }
+  .resto {
+    display: none;
+  }
+  .update {
+    gap: 6px;
+    line-height: 1.35;
+  }
+  .update i {
+    width: 6px;
+    height: 6px;
+  }
+  .action {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand .ojo {
+    width: 29px;
+    height: 31px;
+  }
+  .back {
+    margin-bottom: 30px;
+  }
+  .risk {
+    grid-area: 3/1/4/3;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .risk::before {
+    width: 12px;
+    height: 12px;
+    background-size:
+      2px 4px,
+      2px 6px,
+      2px 8px,
+      2px 10px;
+    background-position:
+      0.5px 100%,
+      3.5px 100%,
+      6.5px 100%,
+      9.5px 100%;
+  }
+  footer > .marca-agua {
+    top: 60px;
+    left: auto;
+    right: -230px;
+    width: 560px;
+  }
+  footer .frame {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 48px 0 28px;
+  }
+  footer nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  footer li a {
+    padding: 8px 0;
+  }
+}
+/* En el móvil no caben los iconos ni los tres nombres junto a la marca: «Mis entidades» sigue en la portada y en el pie. */
+@media (max-width: 520px) {
+  header .action[href='/mis-entidades/'] {
+    display: none;
+  }
+  header .action > :is(svg, .ic) {
+    display: none;
+  }
+  header nav {
+    flex: none;
+    gap: 14px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .frame {
+    width: calc(100% - 28px);
+  }
+  header {
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  header nav {
+    gap: 10px;
+  }
+  header .brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 340px) {
+  header nav :is(svg, .ic) {
+    display: none;
+  }
+}
+/* Al cambiar de página, la cabecera se queda quieta y el logo de la fila viaja a la ficha. */
+@view-transition {
+  navigation: auto;
+}
+header.frame {
+  view-transition-name: cabecera;
+}
+article .meta img {
+  view-transition-name: logo;
+}
+::view-transition-group(*) {
+  animation-duration: 0.26s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.16s;
+}
+/* Respuesta al pulsar: muy leve, porque se usan a menudo. */
+:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a) {
+  transition: scale 0.16s var(--ease-out);
+}
+:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a):active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  * {
+    transition: none !important;
+  }
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+.shortdate {
+  display: none;
+}
+@media (max-width: 760px) {
+  .shortdate {
+    display: inline;
+  }
+  .longdate {
+    display: none;
+  }
+}
+.source,
+.source .externo {
+  display: inline-flex;
+  align-items: center;
+}

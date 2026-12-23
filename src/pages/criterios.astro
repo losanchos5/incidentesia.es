@@ -1,0 +1,370 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import Externo from '../components/Externo.astro'
+import Icon from '../components/Icon.astro'
+import { autor } from '../data/autor'
+import { sitio } from '../data/sitio'
+import { ambitos, supuestos, type Ambito } from '../data/registro'
+import { nombresAmbito } from '../data/estadisticas'
+---
+
+<Layout
+  title="Criterios editoriales y privacidad"
+  description="Qué incidentes de inteligencia artificial recoge el registro, cómo se contrastan, cómo se valora su gravedad y cómo se protege la privacidad de quienes escriben."
+>
+  <article>
+    <h1>Criterios y privacidad</h1>
+    <h2 id="responsable">Responsable</h2>
+    <p>
+      {sitio.nombre} es un registro independiente. Lo edita {autor.nombre}
+      {autor.linkedin || autor.github ? ', con perfil en ' : '.'}
+      {autor.linkedin && <Externo href={autor.linkedin}>LinkedIn</Externo>}
+      {autor.linkedin && autor.github && ' y '}
+      {autor.github && <Externo href={autor.github}>GitHub</Externo>}
+      {(autor.linkedin || autor.github) && '.'}
+    </p>
+    <p>
+      No tiene patrocinadores. Ninguna entidad ha colaborado en la elaboración de sus listas. El código
+      parte del de brechas.es, de midudev, con licencia MIT.
+    </p>
+
+    <h2 id="que-entra">Criterios de inclusión</h2>
+    <p>
+      Un incidente de IA es un daño causado por el funcionamiento o el uso de un sistema de inteligencia
+      artificial. Si se filtran datos sin que intervenga una IA, es una brecha de seguridad y no entra en
+      este registro.
+    </p>
+    <p>
+      Una ficha cuenta algo que ya ha ocurrido. No recoge riesgos hipotéticos ni noticias generales sobre
+      inteligencia artificial.
+    </p>
+    <ul>
+      <li>
+        <strong>Entra</strong> un caso ya ocurrido en el que un sistema de IA o de decisión automatizada
+        tiene un papel determinante en un perjuicio concreto a personas de España, o en la vulneración de
+        un derecho declarada por una autoridad. También una sanción de un tribunal o del Poder Judicial por
+        el uso que se hizo de la IA en un proceso, y un error reconocido por un organismo que afecte a la salud.
+      </li>
+      <li>
+        <strong>Fuera de España</strong> entra si una autoridad española actuó, si la decisión europea
+        obliga aquí o si consta el número de afectados en España.
+      </li>
+      <li>
+        <strong>No entran</strong> los errores de chatbots sin consecuencias, los bulos desmentidos, las
+        averías ni una denuncia que ninguna autoridad ha resuelto. Una investigación abierta por una
+        autoridad puede entrar, y se rotula así.
+      </li>
+      <li>
+        Si es dudoso que el sistema sea IA según el artículo 3.1 del Reglamento (UE) 2024/1689, por
+        ejemplo porque son reglas fijas, el caso se incluye y se marca con la etiqueta «Puede no ser IA».
+      </li>
+      <li>
+        Hay al menos una fuente pública abierta que se ha comprobado. Se prefieren las resoluciones
+        oficiales, luego los comunicados de la entidad y después los medios de comunicación conocidos.
+        Un blog comercial no basta como única fuente.
+      </li>
+    </ul>
+    <p>
+      El registro es una selección y se actualiza a mano. Que una entidad no aparezca no significa que no
+      haya tenido nunca un incidente. Que aparezca no significa que haya incumplido la ley.
+    </p>
+
+    <h2 id="personas">Personas físicas</h2>
+    <p>
+      No se publican nombres de personas físicas, ni iniciales ni datos que permitan identificarlas. Eso
+      incluye a víctimas, menores, abogados, jueces y cargos públicos. Se nombran empresas, organismos y
+      sistemas. Si el autor del incidente es una persona, la ficha habla de la aplicación o el servicio con
+      el que lo hizo.
+    </p>
+
+    <h2 id="metodo">Redacción de las fichas</h2>
+    <ul>
+      <li>
+        <strong>Fecha.</strong> Es la de la publicación o resolución citada. Si una fuente da el día
+        exacto del incidente, también se indica.
+      </li>
+      <li>
+        <strong>Un caso, una ficha.</strong> Las novedades de un mismo caso se agrupan. Los incidentes
+        distintos se cuentan por separado.
+      </li>
+      <li>
+        <strong>Atribución.</strong> La ficha dice quién afirma cada cosa: «según la AEPD», «según publicó El
+        País». Lo que no es firme se dice como es: recurrido, en investigación, denunciado.
+      </li>
+      <li>
+        <strong>Contraste.</strong> Se cotejan resoluciones, comunicados y prensa. La ficha distingue lo
+        confirmado de lo denunciado y de lo recurrido.
+      </li>
+      <li>
+        <strong>Sanciones.</strong> Solo se mencionan cuando una fuente las documenta.
+      </li>
+    </ul>
+
+    <h2 id="casos-que-nos-cuentan">Casos comunicados por particulares</h2>
+    <p>
+      En IA casi ninguna entidad avisa a las personas afectadas. Por eso la captura de una persona no
+      basta por sí sola. Se publica un caso en dos situaciones:
+    </p>
+    <ul>
+      <li>
+        Hay un documento de la propia entidad, como una carta, un correo o la respuesta a una
+        reclamación. En las fuentes figura como «Documento aportado por una persona afectada», sin
+        enlace. No se publica el documento ni quién lo aportó.
+      </li>
+      <li>
+        El registro reproduce el error. Entonces es una <a href="/pruebas/">prueba propia</a>.
+      </li>
+    </ul>
+
+    <h2 id="gravedad">Valoración de la gravedad</h2>
+    <p>
+      Es una orientación editorial sobre el daño para las personas. Puede cambiar si se conocen más
+      datos. No es una valoración oficial ni atribuye responsabilidad legal. Cada nivel se distingue por
+      su texto y por el número de barras, no solo por el color.
+    </p>
+    <ul class="niveles">
+      <li class="level0">
+        <strong>Muy alta.</strong> Muerte o daño grave a la salud, imágenes sexuales falsas, menores
+        afectados, o pérdida de la libertad o de una prestación esencial.
+      </li>
+      <li class="level1">
+        <strong>Alta.</strong> Vulneración de derechos fundamentales, discriminación, vigilancia
+        biométrica sin base legal o una pérdida económica importante.
+      </li>
+      <li class="level2">
+        <strong>Media.</strong> Información falsa o decisión errónea con efectos reales, pero limitados o
+        corregidos.
+      </li>
+      <li class="level3">
+        <strong>Baja.</strong> Un error comprobado sin daño constatado.
+      </li>
+    </ul>
+    <p>
+      La portada destaca hasta cuatro incidentes de gravedad muy alta o alta de los últimos 30
+      días. Si varios tienen el mismo nivel, van primero los más recientes.
+    </p>
+
+    <h2 id="respaldo">Respaldo de cada caso</h2>
+    <p>
+      Indica qué sostiene el caso. Se elige el más fuerte que tenga. No mide la gravedad ni significa que la
+      decisión sea firme.
+    </p>
+    <ul>
+      <li><strong>Sentencia.</strong> Un tribunal juzgó los hechos o confirmó la decisión de una autoridad.</li>
+      <li>
+        <strong>Multa</strong> o <strong>Resolución.</strong> Una autoridad, o un tribunal o el Poder
+        Judicial cuando sanciona, resolvió el caso. Se rotula «Multa» si impuso una y «Resolución» si no.
+      </li>
+      <li><strong>Auditoría.</strong> Un informe de control o auditoría constató el problema.</li>
+      <li>
+        <strong>Investigación policial.</strong> La Policía, la Guardia Civil u otro cuerpo investigó los
+        hechos y lo comunicó. No es una condena.
+      </li>
+      <li><strong>Reconocido por la entidad.</strong> La propia entidad admitió lo ocurrido.</li>
+      <li><strong>Investigación periodística.</strong> Un medio lo comprobó y publicó sus pruebas.</li>
+      <li><strong>Investigación abierta.</strong> Una autoridad lo investiga o lo analiza y no ha resuelto.</li>
+    </ul>
+
+    <h2 id="danos">Tipos de daño</h2>
+    <p>
+      Cada ficha puede indicar uno o varios tipos de daño y enlaza a su <a href="/guias/">guía</a>: daño
+      a la salud (física o mental), deepfake o voz clonada, discriminación, decisión automatizada, reconocimiento facial
+      y vigilancia, datos expuestos o alterados, estafa con IA e información inventada. El registro se basa en lo que dicen las fuentes. Si no
+      lo aclaran, no lo supone.
+    </p>
+
+    <h2 id="etiquetas">Significado de las etiquetas</h2>
+    <p>
+      Indican el tipo de entidad, si el caso es una prueba propia o si queda pendiente de novedades. No cambian la
+      gravedad ni el orden de las listas. En las listas se muestra solo el icono y en cada ficha, el
+      texto.
+    </p>
+    <ul class="leyenda">
+      <li>
+        <Icon name="prueba" />
+        <strong>Prueba propia.</strong> El caso sale de una prueba hecha por el registro con el método
+        de <a href="/pruebas/">Pruebas propias</a>. No cuenta como incidente en las cifras.
+      </li>
+      <li>
+        <Icon name="dudosa" />
+        <strong>Puede no ser IA.</strong> Es dudoso que el sistema encaje en la definición de sistema de
+        IA del artículo 3.1 del Reglamento, por ejemplo porque aplica reglas fijas. El registro lo recoge porque
+        decide sobre personas de forma automática, y la ficha explica la duda.
+      </li>
+      <li>
+        <Icon name="pendiente" />
+        <strong>Pendiente de novedades.</strong> El caso tiene un recurso, una investigación o un dato por
+        aclarar. Se revisa y la etiqueta se quita cuando se aclara. La gravedad puede cambiar con las
+        novedades.
+      </li>
+      <li>
+        <Icon name="ibex" />
+        <strong>IBEX 35.</strong> La entidad forma parte del índice de la bolsa española. Si delante
+        aparece otro nombre, quien cotiza es la matriz. Se usa la composición de diciembre de 2026, no la
+        de la fecha del incidente.
+      </li>
+      <li>
+        <Icon name="factura" />
+        <strong>Factura +1.000 M€.</strong> La empresa ingresa más de 1.000 millones de euros al año. En
+        los bancos se cuentan los ingresos totales y en las aseguradoras, las primas. En las
+        multinacionales vale la cifra mundial.
+      </li>
+      <li>
+        <Icon name="publica" />
+        <strong>Organismo público.</strong> Administraciones y centros que dependen de ellas, como
+        ministerios, ayuntamientos, hospitales, universidades e institutos públicos.
+      </li>
+      <li>
+        <Icon name="publica" />
+        <strong>Empresa pública.</strong> Sociedades con más de la mitad del capital en manos públicas.
+      </li>
+      <li>
+        <Icon name="participada" />
+        <strong>Participación pública.</strong> Una administración española tiene menos de la mitad del
+        capital de la empresa o de la matriz que la controla. La ficha indica cuál es y su porcentaje si
+        se conoce.
+      </li>
+    </ul>
+    <p>
+      Las cifras proceden de los resultados que publican las empresas y de rankings como los de
+      {' '}<Externo href="https://ranking-empresas.eleconomista.es/">elEconomista</Externo> y
+      {' '}<Externo href="https://www.duns100000.com/distribucion_empresas_ibericas/top100Espana">Duns 100.000</Externo>.
+      Si no se ha encontrado un dato fiable, no se pone la etiqueta.
+    </p>
+
+    <h2 id="reglamento">Lectura del Reglamento de IA</h2>
+    <p>
+      Cada ficha incluye una lectura editorial según el Reglamento (UE) 2024/1689. No es una opinión
+      jurídica ni una resolución de ninguna autoridad. Describe el tipo de sistema o de uso según el Reglamento de hoy, aunque el caso sea anterior. No dice que nadie lo incumpliera. El registro usa cinco categorías:
+    </p>
+    <ul>
+      {(Object.entries(ambitos) as [Ambito, string][]).map(([clave, texto]) => (
+        <li>
+          <strong>{nombresAmbito[clave]}.</strong> {texto}
+        </li>
+      ))}
+    </ul>
+    <p>
+      También se indica si el hecho encajaría en el concepto de incidente grave del artículo 3.49. Ese
+      artículo define cuatro supuestos:
+    </p>
+    <ol type="a">
+      {Object.values(supuestos).map((texto) => (
+        <li>{texto}.</li>
+      ))}
+    </ol>
+    <p>
+      Esa definición es la referencia del registro, que recoge también casos que no llegan a ese nivel.
+      Que un caso encaje en uno de los supuestos no significa que alguien tuviera la obligación de
+      notificarlo: el artículo 73 solo obliga a notificar los «incidentes graves» de sistemas de alto
+      riesgo, y el aviso va a la autoridad de vigilancia del mercado. La AESIA ha publicado una guía no
+      vinculante: <Externo href="https://aesia.digital.gob.es/storage/media/14-guia-gestion-de-incidentes.pdf">Guía 14. Notificación de incidentes graves</Externo>.
+      Se explica en el <a href="/calendario/">calendario del Reglamento</a>.
+    </p>
+
+    <h2 id="sanciones">Cómputo de las sanciones</h2>
+    <p>
+      Se muestra el importe que fijó la autoridad y, si se conoce, lo que se pagó tras las reducciones.
+      La autoridad puede ser un tribunal. Junto a cada multa se indica si está pagada, confirmada por un
+      tribunal, recurrida, con recurso anunciado, suspendida o con firmeza no indicada, y el total separa
+      unas de otras. Una multa de la Comisión Europea por hechos de toda la Unión Europea figura en la
+      lista, pero no suma en los totales ni en el número de multas. Los recursos pueden cambiar el resultado después. Quien conozca una sentencia que lo
+      haga puede <a href="/avisar/">comunicarla</a>. La página <a href="/sanciones/">Sanciones</a> enlaza la
+      resolución cuando está publicada.
+    </p>
+
+    <h2 id="mis-entidades">Privacidad de «Mis entidades»</h2>
+    <p>
+      La lista de <a href="/mis-entidades/">Mis entidades</a> se guarda en el almacenamiento local del
+      navegador, sin cookies. Para mostrar los resultados, el navegador descarga el registro y lo
+      filtra él mismo, así que al registro no le llega qué entidades se han marcado. Si se abre una ficha,
+      el servidor recibe esa visita como cualquier otra. La lista se puede borrar cuando se quiera. Quien
+      use este mismo navegador también podrá verla.
+    </p>
+
+    <h2 id="privacidad">Privacidad del formulario</h2>
+    <p>
+      Se puede <a href="/avisar/">comunicar un caso</a> sin dar nombre ni correo. El navegador cifra el
+      texto antes de enviarlo. El buzón conserva el mensaje cifrado durante un máximo de 30 días. La
+      clave para leerlo se guarda fuera del servidor y la aplicación no guarda la IP junto al mensaje.
+    </p>
+    <p>
+      Ningún canal garantiza el anonimato absoluto. El texto y los detalles del caso podrían
+      identificar a quien escribe. No deben incluirse datos personales, archivos ni documentos con datos de
+      otras personas.
+    </p>
+    <p>
+      Los mensajes sirven para investigar casos y corregir fichas. Ninguno se publica sin comprobarlo
+      con una fuente. En las listas, el buscador filtra el registro en el navegador. Si se busca desde la
+      portada o se abre un enlace con una búsqueda, la consulta llega al servidor, así que conviene no
+      escribir datos personales. Esta web no usa analítica de terceros.
+    </p>
+    <h3 id="cookies">Cookies</h3>
+    <p>
+      El registro no usa cookies propias, de publicidad ni de analítica. Solo hay una excepción: al abrir el{' '}
+      <a href="/avisar/">formulario</a>, Cloudflare guarda la cookie <code>cf_clearance</code>, que
+      distingue a las personas de los programas automáticos y evita mensajes masivos. Si detecta un
+      abuso, también puede usarla en otras páginas.
+    </p>
+    <p>
+      Al enviar un mensaje se carga además Turnstile, de Cloudflare, que analiza la conexión y el
+      navegador, pero no recibe el texto. Si se bloquea o el navegador no lo admite, se puede escribir
+      por correo.
+    </p>
+    <h3 id="correo">Mensajes por correo</h3>
+    <p>
+      Al escribir a <a href={'mailto:' + sitio.correo}>{sitio.correo}</a> se reciben la dirección del remitente y los
+      datos que incluya. El responsable del tratamiento es {autor.nombre}. Se usan solo para
+      comprobar el caso y contestar, por el interés legítimo del responsable en verificar lo que se publica.
+      Se puede pedir el acceso, la rectificación o la supresión de los datos, limitar su uso u oponerse
+      escribiendo a la misma dirección. También se puede reclamar ante la
+      {' '}<Externo href="https://www.aepd.es/">AEPD</Externo>.
+    </p>
+
+    <h2 id="proyecto-abierto">Proyecto abierto</h2>
+    <p>
+      El código y los casos tienen la misma licencia, MIT. Las fichas están en archivos JSON del propio
+      proyecto, así que cualquiera puede revisarlas, compilar la web y ver qué cambió en cada una y
+      cuándo. Parte del código de <Externo href="https://github.com/midudev/brechas.es">brechas.es</Externo>,
+      de midudev, también con licencia MIT.
+    </p>
+    <p>Puede colaborar cualquier persona o entidad, por tres vías:</p>
+    <ul>
+      {sitio.repositorio && (
+        <li>
+          Una <Externo href={sitio.repositorio + '/issues/new/choose'}>incidencia</Externo> con plantilla,
+          para proponer un incidente o pedir una corrección.
+        </li>
+      )}
+      {sitio.repositorio && (
+        <li>
+          Una propuesta de cambio sobre el <Externo href={sitio.repositorio}>código y los casos</Externo>.
+          Un script valida la ficha antes de aceptarla.
+        </li>
+      )}
+      <li>
+        El <a href="/avisar/">formulario cifrado</a>, sin cuenta ni nombre. Es la vía para lo
+        confidencial.
+      </li>
+    </ul>
+    <p>
+      Las reglas son las mismas para todos: una propuesta necesita una fuente pública y cumplir los
+      criterios de inclusión. Nadie paga por aparecer ni por no aparecer. Una entidad puede pedir una
+      corrección por la misma vía que cualquiera. Lo que se escribe en GitHub es público: no deben
+      incluirse nombres ni datos de personas.
+    </p>
+
+    <h2 id="rectificacion">Rectificación y réplica</h2>
+    <p>
+      Cualquier entidad o persona mencionada puede pedir que se corrija una ficha, desde el{' '}
+      <a href="/avisar/">formulario</a> o por correo a <a href={'mailto:' + sitio.correo}>{sitio.correo}</a>,{' '}
+      indicando la ficha y la fuente que respalda la corrección.
+    </p>
+    <ul>
+      <li>La respuesta llega en un máximo de 7 días.</li>
+      <li>Se corrige lo que no se sostenga con la fuente citada.</li>
+      <li>Si la entidad envía su versión, la ficha la recoge, atribuida a ella.</li>
+    </ul>
+  </article>
+</Layout>

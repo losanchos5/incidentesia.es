@@ -1,0 +1,213 @@
+---
+import { incidentes, sistemas } from 'virtual:registro-estatico'
+import Layout from '../../components/Layout.astro'
+import '../../styles/articulo.css'
+import '../../styles/ayuda.css'
+import Etiquetas from '../../components/Etiquetas.astro'
+import Externo from '../../components/Externo.astro'
+import Gravedad from '../../components/Gravedad.astro'
+import Icon from '../../components/Icon.astro'
+import Logo from '../../components/Logo.astro'
+import Mia from '../../components/Mia.astro'
+import Pregunta from '../../components/Pregunta.astro'
+import { claveSector, ruta } from '../../data/filtros'
+import { danosConGuia } from '../../data/guias'
+import { euros } from '../../data/formato'
+import { ambitos, esGenerica, esPrueba, estados, fecha, materias, ofreceCarta, rotuloRespaldo } from '../../data/registro'
+import { sitio } from '../../data/sitio'
+import { descripcionIncidente, tituloIncidente } from '../../data/textos'
+
+export const prerender = true
+
+export function getStaticPaths() {
+  const totales = new Map<string, number>()
+  for (const b of incidentes) totales.set(b.entidad, (totales.get(b.entidad) ?? 0) + 1)
+  return incidentes.map((incidente) => ({
+    params: { id: incidente.slug },
+    props: { incidente, total: totales.get(incidente.entidad)! },
+  }))
+}
+
+const { incidente: b, total: count } = Astro.props
+const { nombre } = b
+const url = '/entidad/' + b.entidad + '/'
+const generica = esGenerica(b.entidad)
+const sistema = sistemas.find((s) => s.id === b.sistema)
+const hermanos = b.sistema ? incidentes.filter((o) => o.sistema === b.sistema && o.slug !== b.slug) : []
+const anio = b.fecha.slice(0, 4)
+---
+
+<Layout
+  title={tituloIncidente(b)}
+  modified={b.revision}
+  {generica}
+  description={descripcionIncidente(b)}
+  article={{ headline: b.titulo, company: nombre, url, sources: b.fuentes.map(([, href]) => href).filter(Boolean) }}
+>
+  <article>
+    <a class="back" href="/incidentes/">
+      <Icon name="back" />
+      Todos los incidentes
+    </a>
+    <div class="meta">
+      <a href={url}>
+        <Logo id={b.entidad} {nombre} dano={b.danos[0]} size={30} />
+        {nombre}
+      </a>
+      <Etiquetas
+        entidad={b}
+        porConfirmar={!!b.revisar}
+        prueba={esPrueba(b)}
+        dudosa={!!b.dudosa_ia}
+        enlaces
+      />
+      <span>
+        Publicado el <time datetime={b.fecha}>{fecha(b.fecha)}</time>
+      </span>
+    </div>
+    <h1>{b.titulo}</h1>
+    <div class="rating">
+      Gravedad estimada <Gravedad nivel={b.gravedad} /> <a href="/criterios/#gravedad">Criterio de valoración</a>
+      <span>Respaldo: <strong>{rotuloRespaldo(b.respaldo, b.sancion)}</strong> <a href="/criterios/#respaldo">Qué significa</a></span>
+    </div>
+    {esPrueba(b) && (
+      <p>
+        Es una <strong>prueba propia</strong> del registro: la hemos reproducido nosotros siguiendo{' '}
+        <a href="/pruebas/">el método publicado</a>. No cuenta como incidente en las cifras.
+      </p>
+    )}
+    <h2>Qué pasó</h2>
+    <p>{b.hechos}</p>
+    {b.ocurrido && (
+      <p>
+        Según las fuentes, el incidente empezó el <time datetime={b.ocurrido}>{fecha(b.ocurrido)}</time>.
+      </p>
+    )}
+    {sistema && (
+      <p>
+        Sistema implicado: <a href={`/sistemas/#${sistema.id}`}>{sistema.nombre}</a>
+        {sistema.proveedor && ` (${sistema.proveedor})`}. {sistema.descripcion}
+        {hermanos.length > 0 && (
+          <>
+            {' '}
+            También aparece en{' '}
+            {hermanos.map((h, i) => (
+              <>
+                {i > 0 && (i === hermanos.length - 1 ? ' y en ' : ', en ')}
+                <a href={`/incidente/${h.slug}/`}>
+                  {h.nombre} ({fecha(h.fecha, true)})
+                </a>
+              </>
+            ))}
+            .
+          </>
+        )}
+      </p>
+    )}
+    <h2>A quién afectó</h2>
+    <p>{b.afectados}</p>
+    <h2>Qué se hizo</h2>
+    <p>{b.respuesta}</p>
+    {b.sancion && (
+      <p>
+        {b.sancion.tipo === 'multa' && (
+          <>
+            Multa de {euros(b.sancion.importe!)} ({b.sancion.autoridad}):{' '}
+            {estados[b.sancion.estado!].toLowerCase()}.{' '}
+          </>
+        )}
+        {b.sancion.tipo === 'cautelar' && (
+          <>Medida cautelar ({b.sancion.autoridad}), de carácter provisional. No es una multa. </>
+        )}
+        {b.sancion.tipo === 'apercibimiento' && <>Apercibimiento ({b.sancion.autoridad}). </>}
+        {b.sancion.tipo === 'infraccion' && <>Infracción declarada ({b.sancion.autoridad}). </>}
+        {b.sancion.tipo === 'resolucion' && (
+          <>Resolución ({b.sancion.autoridad}). La ficha no recoge su resultado. </>
+        )}
+        <a href="/sanciones/">
+          {b.sancion.tipo === 'multa' ? 'Compara la multa con las demás del registro' : 'Ver otras resoluciones del registro'}
+        </a>
+        .
+      </p>
+    )}
+    <h2>Qué dice el Reglamento de IA</h2>
+    <p>
+      {b.dudosa_ia
+        ? b.ambito === 'alto'
+          ? 'Si se considerara IA según el artículo 3.1, un sistema de este tipo podría ser de alto riesgo. '
+          : 'Si se considerara IA según el artículo 3.1, la lectura sería esta. '
+        : ''}
+      {ambitos[b.ambito]}
+      {b.ambito === 'prohibida' && (b.ocurrido ?? b.fecha) < '2026-12-02' && ' Esa prohibición no se aplicaba cuando ocurrió el caso.'}
+      {b.supuesto && (
+        <>
+          {' '}
+          El supuesto más cercano de la definición de «incidente grave» (artículo 3.49) sería el de la letra{' '}
+          {b.supuesto}), sobre {materias[b.supuesto]}. Eso no significa que se incumpliera
+          ninguna obligación ni que alguien tuviera que notificarlo: el artículo 73 solo obliga al proveedor de
+          un sistema de alto riesgo.
+        </>
+      )}
+    </p>
+    <p class="note">
+      Es una clasificación editorial del tipo de sistema con la norma actual. No valora si el sistema del
+      caso entra en ella ni significa que alguien la incumpliera.{' '}
+      <a href="/calendario/">Qué obliga el Reglamento y desde cuándo</a>.
+    </p>
+    <h2>Qué puedes hacer</h2>
+    <p>{b.consejo}</p>
+    {b.danos.length > 0 && (
+      <>
+        <p>Sigue los pasos de la guía que corresponda:</p>
+        <ul class="guias-ficha">
+          {b.danos.map((d) => (
+            <li>
+              <a href={danosConGuia[d].ruta}>{danosConGuia[d].nombre}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {(b.danos.includes('estafa') || b.danos.includes('suplantacion') || b.danos.includes('datos')) && (
+      <p>
+        Si necesitas ayuda, puedes llamar al <a href="tel:017">017</a>, la{' '}
+        <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">línea gratuita de INCIBE</Externo>.
+      </p>
+    )}
+    <p><a href="/denunciar/">Presentar una denuncia</a></p>
+    {ofreceCarta(b.entidad) && <Pregunta {nombre} privacidad={b.privacidad} publicado={b.fecha} publica={b.publica} />}
+    <h2>Fuentes</h2>
+    <ul class="sources">
+      {b.fuentes.map(([label, href]) => (
+        <li>{href ? <Externo href={href}>{label}</Externo> : label}</li>
+      ))}
+    </ul>
+    {!generica && <Mia id={b.entidad} />}
+    <a class="history" href={url}>
+      {generica ? `Casos agrupados en ${nombre}` : `Historial de incidentes · ${nombre}`} · {count}&nbsp;{count === 1 ? 'caso' : 'casos'} <Icon name="arrow" />
+    </a>
+    <p class="note">Última revisión de la ficha: <time datetime={b.revision}>{fecha(b.revision)}</time>.</p>
+    <p class="note">
+      <a href="/avisar/">Solicitar una corrección</a>. Respondemos en 7 días.
+      {sitio.repositorio && (
+        <>
+          {' '}
+          <Externo href={`${sitio.repositorio}/issues/new?template=correccion.yml`}>Proponer el cambio en GitHub</Externo>.
+        </>
+      )}
+    </p>
+    <p class="note">
+      Ver <a href={ruta('incidentes', { anio })}>incidentes de {anio}</a>,{' '}
+      <a href={ruta('incidentes', { gravedad: b.gravedad })}>incidentes de gravedad {b.gravedad.toLowerCase()}</a>,{' '}
+      <a href={ruta('incidentes', { sector: claveSector(b.sector) })}>incidentes del sector {b.sector}</a>
+      {b.danos.map((d) => (
+        <>
+          {' '}
+          o <a href={ruta('incidentes', { dano: d })}>de tipo «{danosConGuia[d].nombre}»</a>
+        </>
+      ))}
+      .
+    </p>
+  </article>
+</Layout>
+<script src="../../ficha.ts"></script>

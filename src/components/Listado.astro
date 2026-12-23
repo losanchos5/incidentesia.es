@@ -1,0 +1,125 @@
+---
+import '../styles/registro.css'
+import '../styles/etiquetas-iconos.css'
+import AyudaGravedad from './AyudaGravedad.astro'
+import Buscador from './Buscador.astro'
+import Etiquetas from './Etiquetas.astro'
+import Filas from './Filas.astro'
+import Icon from './Icon.astro'
+import Leyenda from './Leyenda.astro'
+import Layout from './Layout.astro'
+import Logo from './Logo.astro'
+import * as datos from '../data/consultas'
+import { ruta, textos, type Filtros, type Vista } from '../data/filtros'
+import { cifras, conteos, delGrupo, fecha, slug } from '../data/registro'
+import { sinResultados } from '../data/sin-resultados'
+
+interface Props {
+  vista: Vista
+  filtros: Filtros
+}
+const { vista, filtros } = Astro.props
+const porEntidad = vista === 'entidades'
+// Las pestañas cuentan la lista sin el grupo; la lista y las cifras, con él.
+const { grupo, ...sinGrupo } = filtros
+const [todas, anios, sectores] = await Promise.all([
+  datos.filtrar(sinGrupo),
+  datos.anios(),
+  datos.sectores(),
+])
+const incidentes = delGrupo(todas, grupo)
+const { ids, ...numeros } = cifras(incidentes)
+const entidades = porEntidad ? await datos.entidades(ids) : []
+
+const vacio = incidentes.length
+  ? ''
+  : sinResultados(
+      vista,
+      filtros,
+      await datos.entidades(),
+      (await datos.filtrar({ q: filtros.q })).length,
+    )
+
+const { titulo, total, descripcion } = textos(filtros, vista, sectores, numeros)
+---
+
+<Layout
+  title={titulo}
+  imagePath={
+    ruta(
+      vista,
+      filtros.anio
+        ? { anio: filtros.anio }
+        : filtros.gravedad
+          ? { gravedad: filtros.gravedad }
+          : filtros.dano
+            ? { dano: filtros.dano }
+            : { sector: filtros.sector },
+    )
+  }
+  description={descripcion}
+  items={
+    porEntidad ? entidades.map((e) => `/entidad/${e.id}/`) : incidentes.map((b) => `/incidente/${slug(b)}/`)
+  }
+  noindex={!!filtros.q || !incidentes.length}
+  transiciones
+  sprite
+>
+  <section aria-labelledby="titulo" class="listado">
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <span id="ancla-arriba" aria-hidden="true"></span>
+    <h1 id="titulo">{titulo}</h1>
+    <Buscador {vista} {anios} {sectores} {filtros} conteos={conteos(todas)} />
+    <div id="resultados">
+      {!incidentes.length ? (
+        <Fragment set:html={vacio} />
+      ) : porEntidad ? (
+        <div id="entidades">
+          <Leyenda lista={entidades} sprite />
+          <div class="head grid">
+            <span>Entidad</span>
+            <span>Incidentes</span>
+            <span>Último caso</span>
+          </div>
+          {entidades.map((e, i) => (
+            <a class="row grid" href={`/entidad/${e.id}/`}>
+              <strong>
+                <Logo id={e.id} nombre={e.nombre} size={28} loading={i < 6 ? 'eager' : 'lazy'} fetchpriority="low" />
+                <span class="nombre">
+                  {e.nombre}{' '}
+                  <Etiquetas entidad={e} iconos sprite />
+                </span>
+              </strong>
+              <span>
+                {e.incidentes}
+                {e.pruebas > 0 && <small> + {e.pruebas} de prueba</small>}
+              </span>
+              <time datetime={e.ultima}>{fecha(e.ultima, true)}</time>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <Filas {incidentes} {filtros} />
+      )}
+    </div>
+    <AyudaGravedad />
+    <p class="sr" aria-live="polite" id="total">
+      {total}
+    </p>
+    <p class="note">
+      Estos son los casos que tenemos documentados. No podemos garantizar que sean todos los que existen.
+      La fecha corresponde a la publicación o la resolución citada. Las pruebas propias no cuentan como
+      incidentes. En «Sin entidad identificada» están los casos cuya herramienta no consta, los de la abogacía,
+      los de la judicatura y los de particulares.{' '}
+      <a href="/criterios/">Cómo seleccionamos los casos</a> ·{' '}
+      <a href="/criterios/#etiquetas">Qué significan los iconos</a>
+    </p>
+    <button id="arriba" type="button" aria-label="Volver al inicio del listado">
+      <Icon name="up" size={18} />
+    </button>
+  </section>
+</Layout>
+<script src="../registro.ts"></script>

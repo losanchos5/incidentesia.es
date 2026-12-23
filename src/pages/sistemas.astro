@@ -1,0 +1,81 @@
+---
+import { incidentes, sistemas } from 'virtual:registro-estatico'
+import Layout from '../components/Layout.astro'
+import '../styles/cifras.css'
+import '../styles/registros.css'
+import Fila from '../components/Fila.astro'
+import Icon from '../components/Icon.astro'
+import { esPrueba, fecha } from '../data/registro'
+
+export const prerender = true
+
+const todos = sistemas
+  .map((s) => ({ ...s, casos: incidentes.filter((b) => b.sistema === s.id) }))
+  .filter((s) => s.casos.length)
+  .sort((a, b) => b.casos.length - a.casos.length || b.casos[0].fecha.localeCompare(a.casos[0].fecha))
+const ninguno = incidentes.filter((b) => !b.sistema).length
+---
+
+<Layout
+  title="Sistemas de IA con incidentes documentados"
+  description={`${todos.length} sistemas de IA con incidentes documentados en España y los casos de cada uno. Hay ${ninguno} casos en los que las fuentes no nombran el sistema.`}
+>
+  <div class="cifras registros">
+    <a class="back" href="/">
+      <Icon name="back" />
+      Portada
+    </a>
+    <h1>Sistemas con incidentes</h1>
+    <p class="entradilla">
+      Un mismo sistema puede fallar en entidades distintas. Aquí agrupamos los casos por el sistema que
+      nombran las fuentes. Que aparezca no significa que sea más peligroso que otro: depende de cuánto se
+      usa y de lo que se ha documentado.
+    </p>
+    <dl class="claves tres">
+      <div>
+        <dt>
+          sistemas con incidentes
+          <small>con ficha en el registro</small>
+        </dt>
+        <dd>{todos.length}</dd>
+      </div>
+      <div>
+        <dt>
+          casos con el sistema identificado
+          <small>por la entidad, la autoridad o la prensa</small>
+        </dt>
+        <dd>{todos.reduce((suma, s) => suma + s.casos.length, 0)}</dd>
+      </div>
+      <div>
+        <dt>
+          casos sin sistema nombrado
+          <small>las fuentes no dicen cuál fue</small>
+        </dt>
+        <dd>{ninguno}</dd>
+      </div>
+    </dl>
+
+    <section aria-labelledby="sistemas">
+      <h2 id="sistemas">Un sistema, varios casos</h2>
+      {todos.map((s) => (
+        <div class="grupo" id={s.id}>
+          <h3>{s.nombre}{s.proveedor && ` · ${s.proveedor}`}</h3>
+          <p>{s.descripcion}</p>
+          <ol class="filas">
+            {s.casos.map((b) => (
+              <Fila incidente={b}>
+                <p class="pie">
+                  {esPrueba(b) ? 'Prueba propia' : 'Publicado'} el {fecha(b.fecha, true)}
+                </p>
+              </Fila>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </section>
+    <p class="note">
+      Solo agrupamos casos cuando una fuente nombra el sistema. Para añadir uno, puedes{' '}
+      <a href="/avisar/">comunicarlo</a>.
+    </p>
+  </div>
+</Layout>

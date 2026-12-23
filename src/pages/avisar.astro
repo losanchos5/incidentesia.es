@@ -1,0 +1,177 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import '../styles/avisar.css'
+import Icon from '../components/Icon.astro'
+import { sitio } from '../data/sitio'
+const minimo = 20
+const maximo = 3000
+
+export const prerender = false
+---
+
+<Layout
+  title="Comunicar un incidente, una prueba o una corrección"
+  description="Comunica un incidente de IA, propón una prueba o pide una corrección sin dejar tu nombre ni tu correo. No envíes datos personales ni archivos."
+>
+  <article>
+    <h1>Comunicar un incidente</h1>
+    <p>
+      Puedes contarnos un incidente de inteligencia artificial, proponer una{' '}
+      <a href="/pruebas/">prueba</a> o pedir una corrección. Indica qué sistema o entidad está implicado,
+      cuándo ocurrió y qué daño causó. Si pides una corrección, indica la ficha y la fuente.
+    </p>
+    <h2 id="para-publicar">Qué hace falta para que se publique</h2>
+    <p>
+      Publicamos un caso si hay una fuente pública que podamos comprobar. En IA casi ninguna entidad
+      avisa a los afectados, así que una captura por sí sola no basta. Publicamos en dos situaciones:
+    </p>
+    <ul>
+      <li>
+        Hay un documento de la propia entidad, como una carta, un correo o la respuesta a una
+        reclamación. Figura como «Documento aportado por una persona afectada», sin enlace: no lo
+        publicamos ni decimos quién lo aportó.
+      </li>
+      <li>El registro reproduce el error y lo publica como prueba propia.</li>
+    </ul>
+    <p>
+      No publicamos nombres de personas. <a href="/criterios/#casos-que-nos-cuentan">Más detalles</a>.
+    </p>
+    <h2 id="anonimo">Sin dar tu nombre ni tu correo</h2>
+    <p>
+      El navegador cifra el mensaje antes de enviarlo. No incluyas información que te identifique,
+      contraseñas, documentos ni datos de personas afectadas.
+    </p>
+    <form id="aviso" method="post" autocomplete="off" novalidate>
+      <div class="carta" id="redaccion">
+        <label for="texto">
+          Tu mensaje
+          <span class="sello" aria-hidden="true">
+            <svg class="ondas" viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="1.2">
+              {[3, 10, 17, 24].map((y) => (
+                <path d={'M1 ' + y + ' q8 -5 16 0 t16 0 t16 0 t14 0'} />
+              ))}
+            </svg>
+            <svg
+              class="sello-marca"
+              width="46"
+              height="52"
+              viewBox="0 0 72 76"
+              fill="none"
+              stroke="#c9201f"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3.4"
+            >
+              <use href="#marca-g" />
+            </svg>
+          </span>
+        </label>
+        <textarea
+          id="texto"
+          required
+          minlength={minimo}
+          maxlength={maximo}
+          rows="5"
+          spellcheck="false"
+          placeholder="Escribe aquí lo que ha ocurrido…"
+          aria-describedby="ayuda estado"
+        ></textarea>
+        <div id="comprobacion"></div>
+        <div class="acciones">
+          <small id="ayuda">
+            <span class="cuenta">
+              <span id="usados">0</span> / {maximo.toLocaleString('es-ES', { useGrouping: 'always' })}
+            </span>
+            <span id="minimo">Mínimo {minimo} caracteres</span>
+          </small>
+          <button type="submit" disabled>
+            <span>Enviar cifrado</span>
+            <span class="enviando">Cifrando y enviando…</span>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 3 2.8 10.2l7.8 3.2 3.2 7.8L21 3Zm0 0L10.6 13.4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <section
+        class="carta recibo"
+        id="recibo"
+        tabindex="-1"
+        aria-labelledby="recibido"
+        aria-describedby="gracias"
+        hidden
+      >
+        <svg
+          class="matasellos"
+          viewBox="0 0 202 86"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          {[31, 39, 47, 55].map((y) => (
+            <path
+              d={`M2 ${y} q8 -5 16 0 t16 0 t16 0 t16 0 M136 ${y} q8 -5 16 0 t16 0 t16 0 t16 0`}
+              opacity=".55"
+              stroke-width="1.4"
+            />
+          ))}
+          <g transform="rotate(-9 101 43)">
+            <circle cx="101" cy="43" r="39" fill="#fffefa" stroke-width="2" />
+            <circle cx="101" cy="43" r="34" stroke-width="1.5" stroke-dasharray="1 4.34" />
+            <circle cx="101" cy="43" r="29" fill="#edf6ee" stroke-width="1.3" />
+            <path
+              class="marca"
+              d="M86 43l10 10 21-21"
+              stroke-width="4"
+              stroke-linejoin="round"
+              pathLength="1"
+            />
+          </g>
+        </svg>
+        <h2 id="recibido">Mensaje recibido</h2>
+        <p id="gracias">Tu mensaje se ha guardado cifrado. Gracias por ayudarnos a investigar.</p>
+        <div class="siguiente">
+          <a href="/#registro">
+            Volver al registro <Icon name="arrow" size={17} />
+          </a>
+          <button type="button" id="otro">
+            Enviar otro mensaje
+          </button>
+        </div>
+      </section>
+      <div id="sin-script">
+        El formulario necesita JavaScript para cifrar tu mensaje. Si el contador no responde, comprueba que
+        esté habilitado y recarga la página.
+      </div>
+      <div role="status" id="estado"></div>
+    </form>
+    <p class="note">
+      El buzón conserva el mensaje cifrado durante 30 días. No podemos responderte por esta vía. Ningún
+      canal garantiza anonimato absoluto. Al enviarlo, Turnstile, de Cloudflare, comprueba que no eres un
+      programa. <a href="/criterios/#privacidad">Más sobre privacidad</a>
+    </p>
+    <h2>Por correo electrónico</h2>
+    <p id="correo">
+      Escribe a <a href={'mailto:' + sitio.correo}>{sitio.correo}</a> si quieres que podamos
+      responderte. El correo revela tu dirección a <a href="/criterios/#responsable">quien gestiona la
+      web</a> y puede incluir otros datos que te identifiquen.{' '}
+      <a href="/criterios/#correo">Cómo tratamos esos datos</a>
+    </p>
+    <p id="pendiente" hidden>
+      El buzón de correo todavía no está verificado. Mientras tanto, utiliza el formulario.
+    </p>
+  </article>
+  <script src="../aviso.ts"></script>
+</Layout>

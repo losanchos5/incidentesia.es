@@ -1,0 +1,237 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import '../styles/ayuda.css'
+import '../styles/denunciar.css'
+import Externo from '../components/Externo.astro'
+import Icon from '../components/Icon.astro'
+import {
+  autoridades,
+  avisoInsuficiente,
+  casos,
+  correoAesia,
+  directrices,
+  documentacion,
+  enlaceAesia,
+  escrito,
+  herramientaOficina,
+  limites,
+  noIncluidos,
+  prohibidas,
+  reglamentoConsolidado,
+  revisionDenuncias,
+  tipos,
+} from '../data/denuncias'
+
+export const prerender = true
+---
+
+<Layout
+  title="Presentar una denuncia por incumplimiento del Reglamento de IA"
+  description="Qué se puede denunciar según el Reglamento europeo de inteligencia artificial, qué documentación reunir, un modelo de escrito y la autoridad competente en cada caso."
+  modified={revisionDenuncias}
+>
+  <article>
+    <h1>Presentar una denuncia</h1>
+    <p>
+      Toda persona que tenga motivos para considerar que se ha infringido el Reglamento de IA puede
+      presentar una reclamación ante la autoridad de vigilancia del mercado (artículo 85). No es necesario
+      ser la persona afectada. En España, el organismo que supervisa la IA es la AESIA; en algunos ámbitos
+      la competencia puede corresponder a otra autoridad.
+    </p>
+    <p>
+      Esta página resume qué se puede denunciar, qué documentación conviene reunir y ante quién se
+      presenta. Es información general, no asesoramiento jurídico.
+    </p>
+
+    <h2 id="que-denunciar">Qué se puede denunciar</h2>
+
+    <h3 id="transparencia">Obligaciones de transparencia (artículo 50)</h3>
+    <p>
+      Aplicables desde el 2 de agosto de 2026. Texto: <Externo href={reglamentoConsolidado}>Reglamento de
+      IA</Externo>.
+    </p>
+    {casos.map((caso) => (
+      <section class="caso" aria-labelledby={'caso-' + caso.id}>
+        <h4 id={'caso-' + caso.id}>
+          {caso.titulo} <span class="art">Artículo {caso.articulo}</span>
+        </h4>
+        <dl>
+          <dt>Sujeto obligado</dt>
+          <dd>{caso.sujeto}</dd>
+          <dt>Obligación</dt>
+          <dd>{caso.obligacion}</dd>
+          <dt>Excepciones</dt>
+          <dd>{caso.excepciones}</dd>
+          <dt>Autoridad</dt>
+          <dd>{caso.autoridad}</dd>
+        </dl>
+      </section>
+    ))}
+    <p>
+      Las <Externo href={directrices}>Directrices de la Comisión sobre el artículo 50</Externo>{' '}
+      (C/2026/6005) consideran insuficientes:
+    </p>
+    <ul>
+      {avisoInsuficiente.map((texto) => <li>{texto}</li>)}
+    </ul>
+
+    <h3 id="practicas-prohibidas">Prácticas prohibidas (artículo 5)</h3>
+    <p>
+      Aplicables desde el 2 de febrero de 2025, salvo las dos relativas a contenido íntimo y a abuso sexual
+      infantil, que lo son desde el 2 de diciembre de 2026.
+    </p>
+    <ul>
+      {prohibidas.map((texto) => <li>{texto}</li>)}
+    </ul>
+
+    <h3 id="alto-riesgo">Sistemas de alto riesgo (anexos I y III)</h3>
+    <p>
+      Sus obligaciones se aplican desde el 2 de diciembre de 2027 (anexo III: empleo, educación,
+      prestaciones y servicios esenciales, justicia, entre otros) y desde el 2 de agosto de 2028 (anexo I:
+      productos regulados). Hasta entonces, las decisiones que afectan a una persona se pueden reclamar por
+      las vías de protección de datos, consumo, igualdad o recurso administrativo. Las fechas figuran en el{' '}
+      <a href="/calendario/">calendario del Reglamento</a>.
+    </p>
+    <p>
+      Los sistemas que ya estaban en uso antes de esas fechas solo quedan sujetos si después cambia de forma
+      significativa su diseño. La excepción son los destinados a autoridades públicas, que deben cumplir
+      antes del 2 de agosto de 2030 (artículo 111.2).
+    </p>
+
+    <h3 id="otras-normas">Otras normas</h3>
+    <p>
+      Un mismo hecho puede infringir también la normativa de protección de datos, de consumo o de servicios
+      digitales, o constituir delito. Cada vía tiene su autoridad y se pueden utilizar a la vez. Las
+      autoridades figuran en <a href="#autoridades">la tabla de autoridades competentes</a>.
+    </p>
+
+    <h2 id="no-incluidos">Supuestos no incluidos en el artículo 50</h2>
+    <ul>
+      {noIncluidos.map((texto) => <li>{texto}</li>)}
+    </ul>
+
+    <h2 id="documentacion">Documentación recomendada</h2>
+    <ul>
+      {documentacion.map((texto) => <li>{texto}</li>)}
+    </ul>
+    <p>Se conserva para aportarla si la autoridad la solicita.</p>
+
+    <h2 id="escrito">Modelo de escrito</h2>
+    <p>
+      Se rellena lo que se sepa y el texto cambia al escribir. Todo ocurre en el navegador: no se envía ni
+      se guarda nada, y lo escrito no se incorpora a la dirección de esta página. El botón del correo abre
+      el programa de correo con el texto ya redactado, y lo envía quien lo abre.
+    </p>
+    <div class="escrito">
+      <form id="formulario" autocomplete="off" novalidate hidden>
+        <div class="campo">
+          <label for="tipo">Tipo de caso</label>
+          <select id="tipo">
+            <option value="" selected>Seleccionar el tipo de caso</option>
+            {Object.entries(tipos).map(([id, tipo]) => <option value={id}>{tipo.etiqueta}</option>)}
+          </select>
+        </div>
+        <div class="campo">
+          <label for="entidad">Entidad</label>
+          <input id="entidad" type="text" maxlength={limites.entidad} />
+        </div>
+        <div class="campo">
+          <label for="web">Dirección web</label>
+          <input id="web" type="text" inputmode="url" maxlength={limites.web} />
+        </div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="dia">Día</label>
+            <input id="dia" type="date" />
+          </div>
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <input id="hora" type="time" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="hechos">Hechos</label>
+          <textarea id="hechos" rows="5" maxlength={limites.hechos} aria-describedby="ayuda-hechos"></textarea>
+          <small id="ayuda-hechos">Solo hechos comprobados. Máximo {limites.hechos} caracteres.</small>
+        </div>
+        <div class="campo marca">
+          <input id="oficina" type="checkbox" />
+          <label for="oficina">
+            Es el asistente de la empresa que desarrolló el modelo, o va integrado en una plataforma o un
+            buscador de muy gran tamaño
+          </label>
+        </div>
+      </form>
+      <p id="sin-js" class="nota">
+        Sin JavaScript el formulario no funciona. La plantilla se puede copiar y completar a mano,
+        sustituyendo lo que está entre corchetes.
+      </p>
+
+      <h3>Texto resultante</h3>
+      <pre id="texto-escrito">{escrito()}</pre>
+      <p class="nota">Antes de enviarlo hay que sustituir lo que quede entre corchetes, también el nombre.</p>
+      <div class="botones">
+        <button class="boton" type="button" id="copiar" hidden>Copiar el texto</button>
+        <a class="boton secundario" id="abrir-correo" href={enlaceAesia()}>
+          <Icon name="mail" size={17} /> Abrir en el correo ({correoAesia})
+        </a>
+      </div>
+      <div id="via-oficina" hidden>
+        <p>
+          Este caso no corresponde a la AESIA. El texto se copia y se pega en la herramienta de la Oficina
+          de IA, que pide identificarse y admite escribir en español.
+        </p>
+        <div class="botones">
+          <Externo class="boton secundario" href={herramientaOficina}>Abrir la herramienta de la Oficina de IA</Externo>
+        </div>
+      </div>
+      <p role="status" id="estado-copia" class="nota"></p>
+      <p role="status" id="aviso-largo" class="nota"></p>
+    </div>
+
+    <h2 id="autoridades">Autoridades competentes</h2>
+    <p>
+      La reclamación ante la autoridad del Reglamento se suma a las demás vías y no las sustituye.
+    </p>
+    <table class="autoridades">
+      <caption class="sr">Autoridades competentes según el supuesto</caption>
+      <thead>
+        <tr>
+          <th scope="col">Supuesto</th><th scope="col">Autoridad o canal</th><th scope="col">Enlace</th>
+        </tr>
+      </thead>
+      <tbody>
+        {autoridades.map((a) => (
+          <tr>
+            <td data-label="Supuesto">{a.supuesto}</td>
+            <td data-label="Autoridad o canal">{a.autoridad}</td>
+            <td data-label="Enlace"><Externo href={a.url}>{new URL(a.url).host}</Externo></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="tramitacion">Tramitación</h2>
+    <p>
+      El Reglamento establece que las reclamaciones se tienen en cuenta en las actividades de vigilancia
+      del mercado y se tramitan según el procedimiento de cada autoridad (artículo 85). No fija un plazo de
+      respuesta ni garantiza una sanción.
+    </p>
+    <ul>
+      <li>
+        Cada país fija su régimen sancionador y en España falta la ley que lo desarrolla. El Reglamento
+        prevé para el artículo 50 multas de hasta 15 millones de euros o el 3&nbsp;% del volumen de negocios
+        mundial, la cifra que sea mayor; para las pymes y las pequeñas empresas de mediana capitalización,
+        la que sea menor.
+      </li>
+      <li>Presentar una denuncia no da derecho a una indemnización.</li>
+    </ul>
+    <p>Para que conste en el registro, se puede <a href="/avisar/">comunicar el caso</a>.</p>
+    <p class="nota">
+      Fuentes: <Externo href={reglamentoConsolidado}>Reglamento (UE) 2024/1689, texto consolidado</Externo>{' '}
+      y <Externo href={directrices}>Directrices de la Comisión sobre el artículo 50 (C/2026/6005)</Externo>.
+    </p>
+  </article>
+  <script src="../denunciar.ts"></script>
+</Layout>
